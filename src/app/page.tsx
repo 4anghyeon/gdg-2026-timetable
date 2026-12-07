@@ -32,10 +32,7 @@ export async function generateMetadata({
   const image = `/api/og${og.size > 0 ? `?${og}` : ""}`;
 
   const picked = getSessions(lang).filter((s) => ids.includes(s.id));
-  const title =
-    picked.length > 0
-      ? `${d.imageTitle(name)} (${d.sessionsCount(picked.length)})`
-      : d.appName;
+  const title = picked.length > 0 ? d.imageTitle(name) : d.appName;
   const description =
     picked.length > 0
       ? picked

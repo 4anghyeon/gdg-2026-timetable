@@ -85,7 +85,7 @@ export const dict = {
     shareImage: "이미지 공유",
     unofficial: "비공식",
     imageTitle: (name: string | null) =>
-      name ? `${name}님의 시간표` : "내 DevFest 시간표",
+      name ? `${name}님의 DevFest 시간표` : "내 DevFest 시간표",
     topNotice: "GDG 공식 사이트가 아닙니다.",
     preview: "미리보기",
     imageStyle: "이미지 스타일",
@@ -188,7 +188,7 @@ export const dict = {
     shareImage: "Share image",
     unofficial: "Unofficial",
     imageTitle: (name: string | null) =>
-      name ? `${name}'s schedule` : "My DevFest Schedule",
+      name ? `${name}'s DevFest Schedule` : "My DevFest Schedule",
     topNotice: "This is not an official GDG site.",
     preview: "Preview",
     imageStyle: "Image style",
