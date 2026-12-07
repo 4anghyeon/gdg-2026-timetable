@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { VercelAnalytics } from "@/components/vercel-analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-zinc-50 text-zinc-900">
         {children}
+        <VercelAnalytics />
       </body>
     </html>
   );
