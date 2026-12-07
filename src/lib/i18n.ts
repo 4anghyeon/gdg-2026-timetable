@@ -56,7 +56,6 @@ export const dict = {
     nativeShare: "다른 앱으로 공유",
     saveImage: "이미지 저장",
     shareImage: "이미지 공유",
-    storyHint: "인스타그램 스토리에 올리기 좋은 9:16 세로 이미지입니다.",
     unofficial: "비공식",
     imageTitle: (name: string | null) =>
       name ? `${name}님의 시간표` : "선택한 세션 시간표",
@@ -147,7 +146,6 @@ export const dict = {
     nativeShare: "Share via other apps",
     saveImage: "Save image",
     shareImage: "Share image",
-    storyHint: "A 9:16 portrait image, ready for Instagram Stories.",
     unofficial: "Unofficial",
     imageTitle: (name: string | null) =>
       name ? `${name}'s schedule` : "Selected sessions",

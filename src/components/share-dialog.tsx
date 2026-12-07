@@ -110,7 +110,6 @@ export function ShareDialog({
             height={1920}
             className="aspect-[9/16] w-48 rounded-xl border border-zinc-200 bg-zinc-100 shadow-sm sm:w-56"
           />
-          <p className="text-xs text-zinc-500">{d.storyHint}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
