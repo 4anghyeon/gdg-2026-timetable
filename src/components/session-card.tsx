@@ -111,6 +111,8 @@ type Props = {
   /** 시간·룸 표시 (그리드에서는 룸이 열 머리글에 있으므로 숨김) */
   showRoom?: boolean;
   showTime?: boolean;
+  /** 선택/공유 상태 테두리 강조 (내 시간표처럼 전부 선택된 목록에서는 끔) */
+  highlight?: boolean;
   className?: string;
 };
 
@@ -118,6 +120,7 @@ export function SessionCard({
   session,
   showRoom = true,
   showTime = false,
+  highlight = true,
   className = "",
 }: Props) {
   const { mine, shared, conflicts, clock, openDetail, d } = useSchedule();
@@ -141,9 +144,9 @@ export function SessionCard({
       }}
       aria-label={`${d.detail}: ${session.title}`}
       className={`group relative flex min-w-0 cursor-pointer gap-3 rounded-xl border bg-white p-3 text-left transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-blue-600 ${
-        picked
+        highlight && picked
           ? "border-blue-500 ring-1 ring-blue-500"
-          : friend
+          : highlight && friend
             ? "border-amber-400"
             : "border-zinc-200"
       } ${faded ? "opacity-50" : ""} ${className}`}

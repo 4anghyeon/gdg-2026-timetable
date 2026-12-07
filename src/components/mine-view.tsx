@@ -92,7 +92,7 @@ export function MineView({
             {i > 0 && <Transition from={picked[i - 1]} to={s} />}
             <li className="flex gap-3">
               <TimeColumn session={s} />
-              <SessionCard session={s} className="flex-1" />
+              <SessionCard session={s} highlight={false} className="flex-1" />
             </li>
           </Fragment>
         ))}
@@ -183,7 +183,7 @@ function CompareView() {
                     {tag.label}
                   </span>
                 </div>
-                <SessionCard session={s} className="flex-1" />
+                <SessionCard session={s} highlight={false} className="flex-1" />
               </li>
             );
           })}
