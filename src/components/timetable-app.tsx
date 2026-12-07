@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
 import { FriendsView } from "@/components/friends-view";
-import { ExternalIcon, WarnIcon } from "@/components/icons";
+import { ExternalIcon, GithubIcon, WarnIcon } from "@/components/icons";
 import { MineView } from "@/components/mine-view";
 import { PickedCarousel } from "@/components/picked-carousel";
 import {
@@ -341,8 +341,9 @@ export function TimetableApp() {
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 font-semibold text-zinc-700 underline underline-offset-2"
+              className="inline-flex items-center gap-1.5 font-semibold text-zinc-700 underline underline-offset-2"
             >
+              <GithubIcon className="size-4 text-zinc-900" />
               {d.sourceCode}
               <ExternalIcon />
             </a>
