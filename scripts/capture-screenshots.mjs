@@ -21,8 +21,8 @@ const PORT = 9400;
 const MOBILE = { width: 390, height: 844, mobile: true };
 const DESKTOP = { width: 1440, height: 900, mobile: false };
 
-// 친구 시간표와 겹치는 세션이 섞이도록 고른 예시 선택
-const MINE = "1.3.6.17.27.30";
+// 시간대마다 하나씩 고른 예시 선택 (시간 겹침 없음, 층 이동 포함)
+const MINE = "1.3.13.5.6.27";
 const FRIEND = "3.13.6.16";
 
 const SHOTS = [
@@ -42,8 +42,8 @@ const SHOTS = [
   },
   {
     file: "03-break-next-session.png",
-    title: "행사 당일 16:00, 쉬는 시간",
-    at: "2026-12-12T16:00:00+09:00",
+    title: "행사 당일 16:45, 쉬는 시간",
+    at: "2026-12-12T16:45:00+09:00",
     path: "/?view=mine",
     viewport: MOBILE,
     scrollY: 520,
@@ -59,7 +59,7 @@ const SHOTS = [
     file: "05-session-detail.png",
     title: "세션 상세",
     at: "2026-12-12T14:30:00+09:00",
-    path: "/?session=30",
+    path: "/?session=3",
     viewport: MOBILE,
   },
   {
