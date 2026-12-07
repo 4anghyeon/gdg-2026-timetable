@@ -293,12 +293,139 @@ export function PopStory({
   );
 }
 
-function Headline({ children }: { children: string }) {
+/** 기본 주소(세션 선택 없음)의 링크 미리보기 카드 (1200x630), 스타일 A와 같은 디자인 */
+export function HomeCard({
+  tagline,
+  stickers,
+}: {
+  tagline: string;
+  stickers: Partial<Record<StickerName, string>>;
+}) {
+  const homeBlobs = [
+    { color: G.red, size: 400, top: -190, left: 930 },
+    { color: G.yellow, size: 220, top: 470, left: -90 },
+    { color: G.green, size: 460, top: 420, left: 960 },
+  ];
+  const homeStickers: {
+    name: StickerName;
+    size: number;
+    top: number;
+    left: number;
+    rotate: number;
+  }[] = [
+    { name: "star", size: 130, top: 40, left: 1020, rotate: 14 },
+    { name: "rocket", size: 220, top: 150, left: 860, rotate: 12 },
+    { name: "heart", size: 100, top: 70, left: 780, rotate: -10 },
+    { name: "map-pin", size: 130, top: 420, left: 830, rotate: 6 },
+    { name: "chat-bubble", size: 120, top: 440, left: 1010, rotate: 10 },
+  ];
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        position: "relative",
+        padding: "56px 64px",
+        fontFamily: "Noto Sans KR",
+        color: INK,
+        background:
+          "linear-gradient(165deg, #1a73e8 0%, #4285f4 55%, #7baaf7 100%)",
+      }}
+    >
+      {homeBlobs.map((b) => (
+        <div
+          key={b.color}
+          style={{
+            position: "absolute",
+            top: b.top,
+            left: b.left,
+            width: b.size,
+            height: b.size,
+            borderRadius: b.size,
+            background: b.color,
+          }}
+        />
+      ))}
+      {homeStickers.map((st) =>
+        stickers[st.name] ? (
+          <div
+            key={st.name}
+            style={{
+              position: "absolute",
+              top: st.top,
+              left: st.left,
+              width: st.size,
+              height: st.size,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: st.size,
+              background: "#ffffff",
+              border: `5px solid ${INK}`,
+              boxShadow: `6px 6px 0 ${INK}`,
+              transform: `rotate(${st.rotate}deg)`,
+            }}
+          >
+            {/* biome-ignore lint/performance/noImgElement: Satori 이미지 */}
+            <img
+              src={stickers[st.name]}
+              alt=""
+              width={Math.round(st.size * 0.82)}
+              height={Math.round(st.size * 0.82)}
+              style={{ borderRadius: st.size }}
+            />
+          </div>
+        ) : null,
+      )}
+
+      <div style={{ display: "flex", gap: 14 }}>
+        <Tag bg="#ffffff">INCHEON 2026</Tag>
+        <Tag bg={G.yellow}>2026.12.12 SAT</Tag>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          marginTop: 28,
+          color: "#ffffff",
+          lineHeight: 0.95,
+        }}
+      >
+        <Headline size={128}>DEVFEST</Headline>
+        <Headline size={128}>PICKS</Headline>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          marginTop: 30,
+          maxWidth: 660,
+          fontSize: 30,
+          fontWeight: 800,
+          lineHeight: 1.4,
+          color: "#ffffff",
+          wordBreak: "keep-all",
+        }}
+      >
+        {tagline}
+      </div>
+    </div>
+  );
+}
+
+function Headline({
+  children,
+  size = 150,
+}: {
+  children: string;
+  size?: number;
+}) {
   return (
     <div
       style={{
         display: "flex",
-        fontSize: 150,
+        fontSize: size,
         fontFamily: DISPLAY,
         letterSpacing: -2,
         textShadow: `8px 8px 0 ${INK}`,

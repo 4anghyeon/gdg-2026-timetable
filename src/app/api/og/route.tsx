@@ -15,6 +15,7 @@ import {
 } from "@/lib/timetable";
 import { type FontSpec, loadFonts } from "./fonts";
 import {
+  HomeCard,
   POP_MAX_ROWS,
   PopStory,
   popTexts,
@@ -29,7 +30,7 @@ import {
  * - `format=pop`: MZ 스타일 스토리 (1080x1920), 앞의 세션 몇 개만 크게 보여 줌
  */
 const FORMATS = {
-  og: { width: 1200, height: 630, maxRows: 6 },
+  og: { width: 1200, height: 630, maxRows: 5 },
   story: { width: 1080, height: 1920, maxRows: 6 },
   pop: { width: 1080, height: 1920, maxRows: POP_MAX_ROWS },
 } as const;
@@ -96,17 +97,20 @@ export async function GET(request: NextRequest) {
         ? `${d.eventInfo}, ${d.sessionsCount(picked.length)}`
         : d.disclaimer,
     rows,
-    more: rest > 0 ? `+${rest}` : "",
+    more: rest > 0 ? d.moreCount(rest) : "",
     conflicts: findConflicts(picked),
   };
 
   // 폰트는 고정 글자 세트를 캐시해 재사용하고, 이름처럼 매번 다른 글자만 따로 받음
+  // 세션 선택 없는 링크 미리보기는 스타일 A 디자인의 소개 카드
+  const home = format === "og" && picked.length === 0;
+  const display = format === "pop" || home;
   const popExtra = format === "pop" ? popTexts(name, rest).join("") : "";
   const specs: FontSpec[] = [
     { family: "Noto Sans KR", weight: 800, extra: content.heading },
     { family: "Noto Sans KR", weight: 400 },
   ];
-  if (format === "pop") {
+  if (display) {
     specs.push(
       { family: "Noto Sans KR", weight: 900, extra: popExtra },
       { family: "Black Han Sans", weight: 400, extra: popExtra },
@@ -114,7 +118,7 @@ export async function GET(request: NextRequest) {
   }
   const [fonts, stickers] = await Promise.all([
     loadFonts(specs),
-    format === "pop" ? loadStickers() : {},
+    display ? loadStickers() : {},
   ]);
 
   return new ImageResponse(
@@ -126,6 +130,8 @@ export async function GET(request: NextRequest) {
         lang={lang}
         stickers={stickers}
       />
+    ) : home ? (
+      <HomeCard tagline={d.ogTagline} stickers={stickers} />
     ) : format === "story" ? (
       <Story {...content} />
     ) : (
@@ -173,7 +179,7 @@ function Brand({ size }: { size: number }) {
 }
 
 /** 링크 미리보기용 가로 카드 (공간이 좁아 제목은 한 줄로 자름) */
-function OgCard({ d, lang, heading, sub, rows, more, conflicts }: Content) {
+function OgCard({ lang, heading, sub, rows, more }: Content) {
   return (
     <div
       style={{
@@ -261,31 +267,24 @@ function OgCard({ d, lang, heading, sub, rows, more, conflicts }: Content) {
               >
                 {clip(s.title, 34)}
               </div>
-              {conflicts.has(s.id) && (
-                <div
-                  style={{
-                    display: "flex",
-                    fontSize: 18,
-                    fontWeight: 400,
-                    color: "#c2410c",
-                  }}
-                >
-                  {d.conflict}
-                </div>
-              )}
             </div>
           </div>
         ))}
         {more && (
-          <div
-            style={{
-              display: "flex",
-              fontSize: 24,
-              fontWeight: 800,
-              color: "#6b7280",
-            }}
-          >
-            {more}
+          <div style={{ display: "flex" }}>
+            <div
+              style={{
+                display: "flex",
+                fontSize: 22,
+                fontWeight: 800,
+                color: "#1a73e8",
+                background: "#e8f0fe",
+                borderRadius: 999,
+                padding: "4px 16px",
+              }}
+            >
+              {more}
+            </div>
           </div>
         )}
       </div>

@@ -36,6 +36,8 @@ const BODY_TEXT = unique(
         d.imageTitle(null),
         d.imageTitle("A"),
         ...Array.from({ length: 40 }, (_, n) => d.sessionsCount(n)),
+        d.ogTagline,
+        ...Array.from({ length: 40 }, (_, n) => d.moreCount(n)),
         d.minutes(40),
         d.minutes(90),
         ...sessions.flatMap((s) => [

@@ -87,6 +87,9 @@ export const dict = {
     imageTitle: (name: string | null) =>
       name ? `${name}님의 DevFest 시간표` : "내 DevFest 시간표",
     topNotice: "GDG 공식 사이트가 아닙니다.",
+    moreCount: (n: number) => `+${n}개 더`,
+    ogTagline:
+      "보고 싶은 세션을 미리 골라 두고 행사 당일 호수와 시간을 바로 확인합니다.",
     preview: "미리보기",
     imageStyle: "이미지 스타일",
     styleA: "스타일 A",
@@ -190,6 +193,9 @@ export const dict = {
     imageTitle: (name: string | null) =>
       name ? `${name}'s DevFest Schedule` : "My DevFest Schedule",
     topNotice: "This is not an official GDG site.",
+    moreCount: (n: number) => `+${n} more`,
+    ogTagline:
+      "Pick your sessions ahead of time and check rooms and times at a glance on the day.",
     preview: "Preview",
     imageStyle: "Image style",
     styleA: "Style A",
