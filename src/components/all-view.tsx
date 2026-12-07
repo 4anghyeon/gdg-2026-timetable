@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { SessionCard } from "@/components/session-card";
 import { track } from "@/lib/analytics";
@@ -218,7 +218,7 @@ function Select({
   value: string;
   onChange: (value: string) => void;
   label: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <span className="relative flex min-w-0 flex-1 sm:flex-none">

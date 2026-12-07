@@ -2,7 +2,14 @@
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { AllView } from "@/components/all-view";
 import { FriendsView } from "@/components/friends-view";
 import { ExternalIcon, GithubIcon, WarnIcon } from "@/components/icons";
@@ -418,7 +425,7 @@ function Tab({
 }: {
   active: boolean;
   onClick: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <button
