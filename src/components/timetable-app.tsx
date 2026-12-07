@@ -1,5 +1,6 @@
 "use client";
 
+import { GoogleTagManager } from "@next/third-parties/google";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
@@ -229,6 +230,11 @@ export function TimetableApp() {
 
   return (
     <ScheduleContext.Provider value={ctx}>
+      {/*
+        Google Tag Manager (GA4 연결은 GTM 관리 화면에서 설정).
+        공유 링크의 이름(n)이 수집되지 않도록, 주소를 내 시간표로 정리한 뒤에 불러옴
+      */}
+      {initialized && <GoogleTagManager gtmId="GTM-PTZV2WM5" />}
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-zinc-900 px-4 py-1.5 text-[11px] text-zinc-200">
         <span className="rounded bg-amber-400 px-1 py-px font-bold text-zinc-900">
           {d.unofficial}
