@@ -102,7 +102,7 @@ export function roomColor(roomId: string) {
   return ROOMS.find((r) => r.id === roomId)?.color ?? "#5f6368";
 }
 
-/** "104-105-106" → "104–106" */
+/** "104-105-106" -> "104-106" */
 export function roomShort(roomId: string) {
   const parts = roomId.split("-");
   return parts.length > 1 ? `${parts[0]}–${parts.at(-1)}` : roomId;
@@ -113,7 +113,7 @@ export function roomLabel(roomId: string, lang: Lang) {
   return lang === "ko" ? `${short}호` : `Room ${short}`;
 }
 
-/** 호수 첫 자리로 층을 추정합니다 (1xx → 1층, 2xx → 2층). */
+/** 호수 첫 자리로 층을 추정합니다 (1xx는 1층, 2xx는 2층). */
 export function roomFloor(roomId: string) {
   return Number(roomId[0]);
 }
@@ -127,7 +127,7 @@ export function overlaps(a: Session, b: Session) {
   return a.startMin < b.endMin && b.startMin < a.endMin;
 }
 
-/** 선택한 세션 중 시간이 겹치는 세션 id → 겹치는 상대 세션 목록 */
+/** 선택한 세션 중 시간이 겹치는 세션 id별 겹치는 상대 세션 목록 */
 export function findConflicts(selected: Session[]) {
   const map = new Map<string, Session[]>();
   for (const a of selected) {

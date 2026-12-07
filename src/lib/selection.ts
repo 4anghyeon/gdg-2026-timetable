@@ -1,6 +1,6 @@
 import { SESSION_IDS } from "@/lib/timetable";
 
-/** ["s1","s17"] → "1.17" */
+/** ["s1","s17"] -> "1.17" */
 export function encodeSelection(ids: Iterable<string>) {
   return [...new Set(ids)]
     .map((id) => Number(id.slice(1)))
@@ -8,7 +8,7 @@ export function encodeSelection(ids: Iterable<string>) {
     .join(".");
 }
 
-/** "1.17" → ["s1","s17"] (존재하지 않는 세션은 무시) */
+/** "1.17" -> ["s1","s17"] (존재하지 않는 세션은 무시) */
 export function decodeSelection(value: string | null | undefined): string[] {
   if (!value) return [];
   return [

@@ -96,7 +96,7 @@ export function AllView() {
         <p className="py-16 text-center text-sm text-zinc-500">{d.noResults}</p>
       ) : (
         <>
-          {/* 모바일·태블릿: 시간대별 목록 */}
+          {/* 모바일, 태블릿: 시간대별 목록 */}
           <div className="flex flex-col gap-6 lg:hidden">
             {slots.map((slot) => {
               const items = visible.filter((s) => s.startMin === slot);
@@ -126,7 +126,7 @@ export function AllView() {
             })}
           </div>
 
-          {/* 데스크톱: 룸 × 시간 그리드 */}
+          {/* 데스크톱: 룸 x 시간 그리드 */}
           <Grid sessions={visible} slots={slots} roomFilter={room} />
         </>
       )}
@@ -205,7 +205,7 @@ function Grid({
   );
 }
 
-/** 네이티브 화살표 대신 직접 그린 아이콘을 써서 브라우저마다 다른 위치·여백을 통일 */
+/** 네이티브 화살표 대신 직접 그린 아이콘을 써서 브라우저마다 다른 위치와 여백을 통일 */
 function Select({
   value,
   onChange,

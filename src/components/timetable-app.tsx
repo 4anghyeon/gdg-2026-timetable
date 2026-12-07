@@ -151,7 +151,7 @@ export function TimetableApp() {
     () => findConflicts(sessions.filter((s) => mine.has(s.id))),
     [sessions, mine],
   );
-  // 모달 열림 상태는 URL(?session=12, ?share=1)로 관리 → 뒤로가기로 닫힘
+  // 모달 열림 상태는 URL(?session=12, ?share=1)로 관리해 뒤로가기로 닫힘
   const sessionParam = params.get("session");
   const detailId =
     sessionParam && /^\d+$/.test(sessionParam)

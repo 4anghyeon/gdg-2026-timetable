@@ -14,8 +14,8 @@ import {
 
 /**
  * 공유 이미지
- * - 기본: 링크 미리보기(OG)용 1200×630
- * - `format=story`: 인스타그램 스토리 등 세로 9:16 (1080×1920), 제목을 자르지 않음
+ * - 기본: 링크 미리보기(OG)용 1200x630
+ * - `format=story`: 인스타그램 스토리 등 세로 9:16 (1080x1920), 제목을 자르지 않음
  */
 const FORMATS = {
   og: { width: 1200, height: 630, maxRows: 6 },
@@ -268,8 +268,8 @@ function OgCard({ d, lang, heading, sub, rows, more, conflicts }: Content) {
 }
 
 /**
- * 인스타그램 스토리용 세로 이미지 (1080×1920)
- * 상·하단 약 250px은 스토리 UI(프로필, 답장창)에 가려지므로 여백으로 둠
+ * 인스타그램 스토리용 세로 이미지 (1080x1920)
+ * 상단과 하단 약 250px은 스토리 UI(프로필, 답장창)에 가려지므로 여백으로 둠
  */
 function Story({ d, lang, heading, sub, rows, more, conflicts }: Content) {
   // 세션이 많으면 글자를 줄여 한 화면에 들어가게

@@ -8,7 +8,7 @@ const OUT = new URL("../src/data/timetable.json", import.meta.url);
 
 async function text(url) {
   const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
-  if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.text();
 }
 
@@ -98,5 +98,5 @@ const data = {
 
 await writeFile(OUT, `${JSON.stringify(data, null, 2)}\n`);
 console.log(
-  `✓ ${data.sessions.length}개 세션 저장 (원본 수정 ${data.updatedAt})`,
+  `${data.sessions.length}개 세션 저장 (원본 수정 ${data.updatedAt})`,
 );

@@ -108,7 +108,7 @@ export function FriendBadge() {
 
 type Props = {
   session: Session;
-  /** 시간·룸 표시 (그리드에서는 룸이 열 머리글에 있으므로 숨김) */
+  /** 시간, 룸 표시 (그리드에서는 룸이 열 머리글에 있으므로 숨김) */
   showRoom?: boolean;
   showTime?: boolean;
   /** 선택/공유 상태 테두리 강조 (내 시간표처럼 전부 선택된 목록에서는 끔) */

@@ -109,7 +109,7 @@ function TimeColumn({ session }: { session: Session }) {
   );
 }
 
-/** 두 세션 사이: 쉬는 시간·층 이동 안내 */
+/** 두 세션 사이: 쉬는 시간, 층 이동 안내 */
 function Transition({ from, to }: { from: Session; to: Session }) {
   const { d } = useSchedule();
   const gap = to.startMin - from.endMin;
