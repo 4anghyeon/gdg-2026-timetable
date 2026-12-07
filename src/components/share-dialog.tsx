@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { Sheet } from "@/components/sheet";
 import { encodeSelection, sanitizeName } from "@/lib/selection";
@@ -24,7 +24,30 @@ export function ShareDialog({
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const link = `${origin}/?${params}`;
   if (lang === "en") params.set("lang", "en");
+  params.set("format", "story");
   const imageUrl = `/api/og?${params}`;
+  const fileName = "devfest-incheon-2026.png";
+
+  // 이미지 파일 공유(인스타그램 스토리 등)는 지원하는 브라우저에서만 노출
+  const [canShareFile, setCanShareFile] = useState(false);
+  useEffect(() => {
+    const probe = new File([""], fileName, { type: "image/png" });
+    setCanShareFile(!!navigator.canShare?.({ files: [probe] }));
+  }, []);
+  const [sharingImage, setSharingImage] = useState(false);
+
+  async function shareImage() {
+    setSharingImage(true);
+    try {
+      const blob = await fetch(imageUrl).then((r) => r.blob());
+      const file = new File([blob], fileName, { type: "image/png" });
+      await navigator.share({ files: [file] });
+    } catch {
+      // 사용자가 공유 시트를 닫은 경우 등
+    } finally {
+      setSharingImage(false);
+    }
+  }
 
   async function copy() {
     try {
@@ -74,8 +97,8 @@ export function ShareDialog({
           </button>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-zinc-700">
+        <div className="flex flex-col items-center gap-2">
+          <span className="self-start text-sm font-semibold text-zinc-700">
             {d.preview}
           </span>
           {/* biome-ignore lint/performance/noImgElement: 동적으로 생성되는 공유 이미지 */}
@@ -83,21 +106,31 @@ export function ShareDialog({
             key={imageUrl}
             src={imageUrl}
             alt=""
-            width={1200}
-            height={630}
-            className="aspect-[1200/630] w-full rounded-lg border border-zinc-200 bg-zinc-100"
+            width={1080}
+            height={1920}
+            className="aspect-[9/16] w-48 rounded-xl border border-zinc-200 bg-zinc-100 shadow-sm sm:w-56"
           />
+          <p className="text-xs text-zinc-500">{d.storyHint}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <a
             href={imageUrl}
-            download="devfest-incheon-2026.png"
+            download={fileName}
             className="rounded-xl border border-zinc-200 py-3 text-center text-sm font-semibold hover:bg-zinc-50"
           >
             {d.saveImage}
           </a>
-          {canShare ? (
+          {canShareFile ? (
+            <button
+              type="button"
+              onClick={shareImage}
+              disabled={sharingImage}
+              className="rounded-xl bg-blue-600 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50"
+            >
+              {d.shareImage}
+            </button>
+          ) : canShare ? (
             <button
               type="button"
               onClick={() =>
@@ -114,6 +147,17 @@ export function ShareDialog({
               className="rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
             >
               {copied ? d.copied : d.copyLink}
+            </button>
+          )}
+          {canShareFile && (
+            <button
+              type="button"
+              onClick={() =>
+                navigator.share({ title: d.appName, url: link }).catch(() => {})
+              }
+              className="col-span-2 rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
+            >
+              {d.nativeShare}
             </button>
           )}
         </div>
