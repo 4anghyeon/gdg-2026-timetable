@@ -76,7 +76,7 @@ export function StatusBadge({ session }: { session: Session }) {
   const status = sessionStatus(clock, session.startMin, session.endMin);
   if (status === "live")
     return (
-      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-xs font-bold text-emerald-700">
+      <span className="inline-flex items-center gap-1 py-0.5 text-xs font-bold text-emerald-600">
         <span className="size-1.5 animate-pulse rounded-full bg-emerald-600" />
         {d.live}
       </span>
