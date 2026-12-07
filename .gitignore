@@ -25,6 +25,10 @@
 *.pem
 .idea
 
+# 로컬 전용 도구, 에이전트 파일
+/scripts
+AGENTS.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*
