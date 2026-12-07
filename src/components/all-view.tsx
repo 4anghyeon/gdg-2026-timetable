@@ -110,7 +110,7 @@ export function AllView() {
                   >
                     {formatMinutes(slot)}
                     {live && (
-                      <span className="size-2 animate-pulse rounded-full bg-red-600" />
+                      <span className="size-2 animate-pulse rounded-full bg-emerald-600" />
                     )}
                     <span className="text-xs font-normal text-zinc-400">
                       {d.sessionsCount(items.length)}
@@ -175,7 +175,7 @@ function Grid({
         return (
           <div
             key={slot}
-            className={`pt-2 text-sm font-bold tabular-nums ${live ? "text-red-600" : "text-zinc-700"}`}
+            className={`pt-2 text-sm font-bold tabular-nums ${live ? "text-emerald-600" : "text-zinc-700"}`}
             style={{ gridColumn: 1, gridRow: i + 2 }}
           >
             {formatMinutes(slot)}

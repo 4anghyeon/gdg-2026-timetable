@@ -170,7 +170,7 @@ function CarouselCard({
   // 상태별 그라데이션 배경
   const tone =
     status === "live"
-      ? "bg-gradient-to-r from-red-600 to-orange-500"
+      ? "bg-gradient-to-r from-emerald-600 to-green-500"
       : status === "ended"
         ? "bg-gradient-to-r from-zinc-500 to-zinc-400"
         : "bg-gradient-to-r from-blue-600 to-blue-500";
