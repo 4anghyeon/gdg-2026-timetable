@@ -120,7 +120,7 @@ function Transition({ from, to }: { from: Session; to: Session }) {
   return (
     <li className="flex gap-3" aria-hidden={!move}>
       <div className="w-12 shrink-0" />
-      <div className="flex items-center gap-2 border-l-2 border-dashed border-zinc-200 py-2 pl-4 text-xs text-zinc-500">
+      <div className="flex items-center gap-2 py-2 text-xs text-zinc-500">
         {gap > 0 && <span>{d.breakMinutes(gap)}</span>}
         {move && (
           <span className="rounded-md bg-sky-50 px-1.5 py-0.5 font-semibold text-sky-700">

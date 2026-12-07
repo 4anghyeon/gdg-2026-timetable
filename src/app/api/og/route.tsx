@@ -165,7 +165,6 @@ export async function GET(request: NextRequest) {
               background: "white",
               borderRadius: 14,
               padding: "10px 18px",
-              borderLeft: `8px solid ${roomColor(s.room)}`,
             }}
           >
             <div
