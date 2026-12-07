@@ -54,7 +54,7 @@ export function AllView() {
           value={room}
           onChange={(v) => {
             setRoom(v);
-            track("filter_change", { filter: "room", value: v });
+            track("filter_change", { filter: "room", filter_value: v });
           }}
           label={d.room}
         >
@@ -69,7 +69,7 @@ export function AllView() {
           value={level}
           onChange={(v) => {
             setLevel(v);
-            track("filter_change", { filter: "level", value: v });
+            track("filter_change", { filter: "level", filter_value: v });
           }}
           label={d.level}
         >

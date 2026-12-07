@@ -1,6 +1,6 @@
 "use client";
 
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
@@ -16,7 +16,7 @@ import {
 import { SessionDetail } from "@/components/session-detail";
 import { ShareDialog } from "@/components/share-dialog";
 import { Sheet } from "@/components/sheet";
-import { track } from "@/lib/analytics";
+import { GA_ID, initAnalytics, track } from "@/lib/analytics";
 import {
   FRIENDS_KEY,
   type Friend,
@@ -96,6 +96,8 @@ export function TimetableApp() {
   const [initialized, setInitialized] = useState(false);
   useEffect(() => {
     if (!hydrated || initialized) return;
+    // GA 설정보다 먼저 페이지 주소를 정리 (GA는 initialized 이후에 로드됨)
+    initAnalytics();
     setInitialized(true);
     const urlIds = decodeSelection(params.get("s"));
     if (urlIds.length > 0 && !sameSelection(urlIds, mineIds)) {
@@ -139,7 +141,7 @@ export function TimetableApp() {
       setMine(removing ? current.filter((x) => x !== id) : [...current, id]);
       const session = getSessions("ko").find((s) => s.id === id);
       track("session_toggle", {
-        session_id: id,
+        talk_id: id,
         action: removing ? "remove" : "add",
         room: session?.room ?? "",
         start: session?.start ?? "",
@@ -215,7 +217,7 @@ export function TimetableApp() {
 
   const openDetail = useCallback(
     (id: string) => {
-      track("session_detail_open", { session_id: id });
+      track("session_detail_open", { talk_id: id });
       openModal("session", id.slice(1));
     },
     [openModal],
@@ -245,11 +247,8 @@ export function TimetableApp() {
 
   return (
     <ScheduleContext.Provider value={ctx}>
-      {/*
-        Google Tag Manager (GA4 연결은 GTM 관리 화면에서 설정).
-        공유 링크의 이름(n)이 수집되지 않도록, 주소를 내 시간표로 정리한 뒤에 불러옴
-      */}
-      {initialized && <GoogleTagManager gtmId="GTM-PTZV2WM5" />}
+      {/* GA4. 공유 링크의 이름(n)이 수집되지 않도록 주소를 내 시간표로 정리한 뒤에 불러옴 */}
+      {initialized && <GoogleAnalytics gaId={GA_ID} />}
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-zinc-900 px-4 py-1.5 text-[11px] text-zinc-200">
         <span className="rounded bg-amber-400 px-1 py-px font-bold text-zinc-900">
           {d.unofficial}
