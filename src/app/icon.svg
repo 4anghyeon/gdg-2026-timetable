@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>DevFest Incheon 2026 내 시간표</title>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+  <circle cx="22" cy="22" r="9" fill="#4285f4"/>
+  <circle cx="42" cy="22" r="9" fill="#ea4335"/>
+  <circle cx="22" cy="42" r="9" fill="#f9ab00"/>
+  <circle cx="42" cy="42" r="9" fill="#34a853"/>
+</svg>
