@@ -275,15 +275,11 @@ export function TimetableApp() {
           </Tab>
           <Tab active={view === "mine"} onClick={() => setView("mine")}>
             {shared ? d.compareTitle : d.tabMine}
-            <span
-              className={`ml-1.5 rounded-full px-1.5 text-xs tabular-nums ${
-                conflictCount > 0
-                  ? "bg-orange-100 text-orange-700"
-                  : "bg-blue-100 text-blue-700"
-              }`}
-            >
+            <span className="ml-1 inline-flex items-center gap-0.5 tabular-nums">
               {mine.size}
-              {conflictCount > 0 && <WarnIcon className="ml-0.5 size-3" />}
+              {conflictCount > 0 && (
+                <WarnIcon className="size-3.5 text-orange-600" />
+              )}
             </span>
           </Tab>
         </nav>
