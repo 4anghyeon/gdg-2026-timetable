@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>DevFest Incheon 2026 내 시간표</title>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
-  <circle cx="22" cy="22" r="9" fill="#4285f4"/>
-  <circle cx="42" cy="22" r="9" fill="#ea4335"/>
-  <circle cx="22" cy="42" r="9" fill="#f9ab00"/>
-  <circle cx="42" cy="42" r="9" fill="#34a853"/>
+  <defs>
+    <clipPath id="card">
+      <rect x="4" y="8" width="56" height="52" rx="12"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="8" width="56" height="52" rx="12" fill="#ffffff"/>
+  <g clip-path="url(#card)">
+    <rect x="4" y="8" width="14" height="14" fill="#4285f4"/>
+    <rect x="18" y="8" width="14" height="14" fill="#ea4335"/>
+    <rect x="32" y="8" width="14" height="14" fill="#fbbc04"/>
+    <rect x="46" y="8" width="14" height="14" fill="#34a853"/>
+  </g>
+  <rect x="4" y="8" width="56" height="52" rx="12" fill="none" stroke="#dadce0" stroke-width="2.5"/>
+  <rect x="17" y="3" width="5" height="11" rx="2.5" fill="#3c4043"/>
+  <rect x="42" y="3" width="5" height="11" rx="2.5" fill="#3c4043"/>
+  <path d="M20 40.5l8 8 16-17" fill="none" stroke="#1a73e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
