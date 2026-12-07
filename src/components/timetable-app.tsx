@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
 import { ExternalIcon, WarnIcon } from "@/components/icons";
 import { MineView } from "@/components/mine-view";
-import { NextUp } from "@/components/next-up";
 import { PickedCarousel } from "@/components/picked-carousel";
 import {
   ScheduleContext,
@@ -322,8 +321,6 @@ export function TimetableApp() {
             </div>
           </div>
         )}
-
-        <NextUp />
 
         {!hydrated ? (
           <div className="py-20" />
