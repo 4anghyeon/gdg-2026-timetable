@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
 import { MineView } from "@/components/mine-view";
 import { NextUp } from "@/components/next-up";
@@ -37,6 +37,17 @@ function updateUrl(mutate: (p: URLSearchParams) => void) {
   const q = p.toString();
   window.history.replaceState(null, "", q ? `?${q}` : window.location.pathname);
 }
+
+/** searchParams를 바꾸면서 히스토리 항목을 추가합니다 (뒤로가기로 되돌릴 수 있음) */
+function pushUrl(mutate: (p: URLSearchParams) => void) {
+  const p = new URLSearchParams(window.location.search);
+  mutate(p);
+  window.history.pushState(null, "", `?${p}`);
+}
+
+/** 모달 열림 상태를 담는 searchParams 키 */
+const MODAL_KEYS = ["session", "share"] as const;
+type ModalKey = (typeof MODAL_KEYS)[number];
 
 type Shared = { ids: string[]; name: string | null };
 
@@ -140,8 +151,53 @@ export function TimetableApp() {
     () => findConflicts(sessions.filter((s) => mine.has(s.id))),
     [sessions, mine],
   );
-  const [detailId, setDetailId] = useState<string | null>(null);
-  const [shareOpen, setShareOpen] = useState(false);
+  // 모달 열림 상태는 URL(?session=12, ?share=1)로 관리 → 뒤로가기로 닫힘
+  const sessionParam = params.get("session");
+  const detailId =
+    sessionParam && /^\d+$/.test(sessionParam)
+      ? `s${Number(sessionParam)}`
+      : null;
+  const shareOpen = params.get("share") === "1" && mine.size > 0;
+
+  // 이 앱에서 pushState로 연 모달이면 닫을 때 history.back(),
+  // 링크로 바로 들어와 열린 모달이면 replaceState로 파라미터만 제거
+  const modalPushed = useRef(false);
+  const anyModalOpen = MODAL_KEYS.some((k) => params.has(k));
+  useEffect(() => {
+    if (!anyModalOpen) modalPushed.current = false;
+  }, [anyModalOpen]);
+
+  const openModal = useCallback((key: ModalKey, value: string) => {
+    const current = new URLSearchParams(window.location.search);
+    if (current.get(key) === value) return;
+    const alreadyOpen = MODAL_KEYS.some((k) => current.has(k));
+    const mutate = (p: URLSearchParams) => {
+      for (const k of MODAL_KEYS) p.delete(k);
+      p.set(key, value);
+    };
+    // 모달 위에서 다른 모달로 바꿀 때는 히스토리를 쌓지 않음
+    if (alreadyOpen) updateUrl(mutate);
+    else {
+      pushUrl(mutate);
+      modalPushed.current = true;
+    }
+  }, []);
+
+  const closeModal = useCallback((key: ModalKey) => {
+    if (!new URLSearchParams(window.location.search).has(key)) return;
+    if (modalPushed.current) {
+      modalPushed.current = false;
+      window.history.back();
+    } else {
+      updateUrl((p) => p.delete(key));
+    }
+  }, []);
+
+  const openDetail = useCallback(
+    (id: string) => openModal("session", id.slice(1)),
+    [openModal],
+  );
+  const openShare = useCallback(() => openModal("share", "1"), [openModal]);
 
   const ctx: ScheduleContextValue = {
     lang,
@@ -154,7 +210,7 @@ export function TimetableApp() {
     clock,
     toggle,
     setMine,
-    openDetail: setDetailId,
+    openDetail,
   };
 
   const conflictCount = conflicts.size;
@@ -189,7 +245,7 @@ export function TimetableApp() {
           </button>
           <button
             type="button"
-            onClick={() => setShareOpen(true)}
+            onClick={openShare}
             disabled={mine.size === 0}
             className="h-9 shrink-0 rounded-lg bg-zinc-900 px-3 text-xs font-bold whitespace-nowrap text-white hover:bg-zinc-700 disabled:opacity-30"
           >
@@ -262,10 +318,7 @@ export function TimetableApp() {
         {!hydrated ? (
           <div className="py-20 text-center text-sm text-zinc-400">…</div>
         ) : view === "mine" ? (
-          <MineView
-            onBrowse={() => setView("all")}
-            onShare={() => setShareOpen(true)}
-          />
+          <MineView onBrowse={() => setView("all")} onShare={openShare} />
         ) : (
           <AllView />
         )}
@@ -293,9 +346,9 @@ export function TimetableApp() {
 
       <SessionDetail
         session={sessions.find((s) => s.id === detailId) ?? null}
-        onClose={() => setDetailId(null)}
+        onClose={() => closeModal("session")}
       />
-      <ShareDialog open={shareOpen} onClose={() => setShareOpen(false)} />
+      <ShareDialog open={shareOpen} onClose={() => closeModal("share")} />
     </ScheduleContext.Provider>
   );
 }

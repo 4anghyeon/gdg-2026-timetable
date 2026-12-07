@@ -31,7 +31,11 @@ export function Sheet({
     // biome-ignore lint/a11y/useKeyWithClickEvents: 배경 클릭 닫기 (키보드는 Esc로 기본 지원)
     <dialog
       ref={ref}
-      onClose={onClose}
+      // 열림 상태는 URL이 결정하므로, Esc로 브라우저가 직접 닫지 않게 막고 onClose로 위임
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
