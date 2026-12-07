@@ -50,6 +50,16 @@ export function ShareDialog({
   imageParams.set("format", imageStyle === "pop" ? "pop" : "story");
   imageParams.set("v", SHARE_IMAGE_VERSION);
   const imageUrl = `/api/og?${imageParams}`;
+
+  // 다른 스타일 이미지도 미리 받아 두어 스타일 전환을 즉시 보여 줌
+  const otherParams = new URLSearchParams(imageParams);
+  otherParams.set("format", imageStyle === "pop" ? "story" : "pop");
+  const otherImageUrl = `/api/og?${otherParams}`;
+  useEffect(() => {
+    if (!open) return;
+    const img = new Image();
+    img.src = otherImageUrl;
+  }, [open, otherImageUrl]);
   const fileName = "devfest-incheon-2026.png";
 
   // 이미지 파일 공유(인스타그램 스토리 등)는 지원하는 브라우저에서만 노출

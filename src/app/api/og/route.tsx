@@ -13,6 +13,7 @@ import {
   roomLabel,
   type Session,
 } from "@/lib/timetable";
+import { type FontSpec, loadFonts } from "./fonts";
 import {
   POP_MAX_ROWS,
   PopStory,
@@ -39,30 +40,6 @@ function parseFormat(value: string | null): Format {
 }
 
 const GOOGLE_COLORS = ["#4285f4", "#ea4335", "#f9ab00", "#34a853"];
-
-/** Google Fonts에서 필요한 글자만 담은 폰트 서브셋을 받아옵니다. */
-async function loadFont(
-  text: string,
-  weight: 400 | 800 | 900,
-  family = "Noto Sans KR",
-) {
-  try {
-    const query =
-      family === "Noto Sans KR"
-        ? `family=Noto+Sans+KR:wght@${weight}`
-        : `family=${family.replaceAll(" ", "+")}`;
-    const css = await fetch(
-      `https://fonts.googleapis.com/css2?${query}&text=${encodeURIComponent(text)}`,
-    ).then((r) => r.text());
-    const url = css.match(
-      /src: url\((.+?)\) format\('(?:opentype|truetype)'\)/,
-    )?.[1];
-    if (!url) return null;
-    return await fetch(url).then((r) => r.arrayBuffer());
-  } catch {
-    return null;
-  }
-}
 
 /** 스타일 B 스티커 이미지를 data URI로 읽어 옵니다 (없는 파일은 건너뜀) */
 async function loadStickers() {
@@ -123,39 +100,22 @@ export async function GET(request: NextRequest) {
     conflicts: findConflicts(picked),
   };
 
-  // 이미지에 쓰이는 글자만 폰트 서브셋으로 받음 (번들 크기 제한 회피)
-  const boldText = [
-    "DevFest Incheon 2026",
-    content.heading,
-    ...rows.flatMap((s) => [
-      `${s.start}~${formatMinutes(s.endMin)}`,
-      roomLabel(s.room, lang),
-      s.title,
-      d.minutes(s.duration),
-    ]),
-    content.more,
-    "0123456789",
-  ].join("");
-  const blackText =
-    format === "pop" ? [...popTexts(name, rest), "0123456789:~"].join("") : "";
-  const regularText = [
-    content.sub,
-    d.conflict,
-    ...rows.map((s) => s.name ?? ""),
-  ].join("");
-  const [bold, regular, black, display, stickers] = await Promise.all([
-    loadFont(boldText + blackText, 800),
-    loadFont(regularText, 400),
-    blackText ? loadFont(blackText, 900) : null,
-    blackText ? loadFont(blackText, 400, "Black Han Sans") : null,
+  // 폰트는 고정 글자 세트를 캐시해 재사용하고, 이름처럼 매번 다른 글자만 따로 받음
+  const popExtra = format === "pop" ? popTexts(name, rest).join("") : "";
+  const specs: FontSpec[] = [
+    { family: "Noto Sans KR", weight: 800, extra: content.heading },
+    { family: "Noto Sans KR", weight: 400 },
+  ];
+  if (format === "pop") {
+    specs.push(
+      { family: "Noto Sans KR", weight: 900, extra: popExtra },
+      { family: "Black Han Sans", weight: 400, extra: popExtra },
+    );
+  }
+  const [fonts, stickers] = await Promise.all([
+    loadFonts(specs),
     format === "pop" ? loadStickers() : {},
   ]);
-  const fonts = [
-    bold && { name: "Noto Sans KR", data: bold, weight: 800 as const },
-    regular && { name: "Noto Sans KR", data: regular, weight: 400 as const },
-    black && { name: "Noto Sans KR", data: black, weight: 900 as const },
-    display && { name: "Black Han Sans", data: display, weight: 400 as const },
-  ].filter((f) => !!f);
 
   return new ImageResponse(
     format === "pop" ? (
@@ -175,9 +135,10 @@ export async function GET(request: NextRequest) {
       width,
       height,
       fonts: fonts.length > 0 ? fonts : undefined,
-      // 브라우저는 매번 확인하고 CDN만 캐시 (배포하면 CDN 캐시도 갱신됨)
+      // 주소에 버전 값(v)이 있어 디자인이 바뀌면 주소도 바뀌므로 브라우저도 캐시함.
+      // CDN 캐시는 배포할 때마다 갱신됨
       headers: {
-        "Cache-Control": "public, max-age=0, must-revalidate, s-maxage=86400",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400",
       },
     },
   );
@@ -400,7 +361,8 @@ function Story({ d, lang, heading, sub, rows, more, conflicts }: Content) {
               background: "white",
               borderRadius: 28,
               overflow: "hidden",
-              boxShadow: "0 2px 10px rgba(15, 23, 42, 0.06)",
+              // 그림자는 렌더링 비용이 커서(약 0.25초) 얇은 테두리로 카드를 구분
+              border: "2px solid #e2e8f0",
             }}
           >
             <div
