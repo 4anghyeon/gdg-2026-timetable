@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { SessionCard } from "@/components/session-card";
+import { track } from "@/lib/analytics";
 import {
   formatMinutes,
   getSlots,
@@ -49,7 +50,14 @@ export function AllView() {
           aria-label={d.search}
           className="h-10 min-w-0 flex-1 basis-full rounded-lg border border-zinc-200 bg-white px-3 text-sm focus:border-blue-500 focus:outline-none sm:basis-60"
         />
-        <Select value={room} onChange={setRoom} label={d.room}>
+        <Select
+          value={room}
+          onChange={(v) => {
+            setRoom(v);
+            track("filter_change", { filter: "room", value: v });
+          }}
+          label={d.room}
+        >
           <option value="all">{d.allRooms}</option>
           {ROOMS.map((r) => (
             <option key={r.id} value={r.id}>
@@ -57,7 +65,14 @@ export function AllView() {
             </option>
           ))}
         </Select>
-        <Select value={level} onChange={setLevel} label={d.level}>
+        <Select
+          value={level}
+          onChange={(v) => {
+            setLevel(v);
+            track("filter_change", { filter: "level", value: v });
+          }}
+          label={d.level}
+        >
           <option value="all">{d.allLevels}</option>
           {levels.map((l) => (
             <option key={l} value={l}>

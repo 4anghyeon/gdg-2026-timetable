@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { SessionCard } from "@/components/session-card";
+import { track } from "@/lib/analytics";
 import type { Friend } from "@/lib/friends";
 import { sanitizeName } from "@/lib/selection";
 
@@ -37,11 +38,13 @@ export function FriendsView({
   const rename = (friend: Friend) => {
     const name = sanitizeName(window.prompt(d.renamePrompt, friend.name));
     if (!name || name === friend.name) return;
+    track("friend_rename");
     onChange(friends.map((f) => (f.id === friend.id ? { ...f, name } : f)));
   };
 
   const remove = (friend: Friend) => {
     if (!window.confirm(d.removeConfirm(friend.name))) return;
+    track("friend_remove");
     onChange(friends.filter((f) => f.id !== friend.id));
   };
 

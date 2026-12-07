@@ -16,6 +16,7 @@ import {
 import { SessionDetail } from "@/components/session-detail";
 import { ShareDialog } from "@/components/share-dialog";
 import { Sheet } from "@/components/sheet";
+import { track } from "@/lib/analytics";
 import {
   FRIENDS_KEY,
   type Friend,
@@ -134,17 +135,22 @@ export function TimetableApp() {
     (id: string) => {
       // 연속 클릭에도 안전하도록 저장소의 최신 값을 기준으로 계산
       const current = decodeSelection(readStorage(SELECTION_KEY));
-      setMine(
-        current.includes(id)
-          ? current.filter((x) => x !== id)
-          : [...current, id],
-      );
+      const removing = current.includes(id);
+      setMine(removing ? current.filter((x) => x !== id) : [...current, id]);
+      const session = getSessions("ko").find((s) => s.id === id);
+      track("session_toggle", {
+        session_id: id,
+        action: removing ? "remove" : "add",
+        room: session?.room ?? "",
+        start: session?.start ?? "",
+      });
     },
     [setMine],
   );
 
   const setLang = (next: "ko" | "en") => {
     setStoredLang(next);
+    track("language_change", { lang: next });
     updateUrl((p) => {
       if (next === "en") p.set("lang", "en");
       else p.delete("lang");
@@ -152,6 +158,7 @@ export function TimetableApp() {
   };
 
   const setView = (next: "all" | "mine" | "friends") => {
+    track("tab_change", { tab: next });
     updateUrl((p) => {
       if (next === "all") p.delete("view");
       else p.set("view", next);
@@ -207,10 +214,18 @@ export function TimetableApp() {
   }, []);
 
   const openDetail = useCallback(
-    (id: string) => openModal("session", id.slice(1)),
+    (id: string) => {
+      track("session_detail_open", { session_id: id });
+      openModal("session", id.slice(1));
+    },
     [openModal],
   );
-  const openShare = useCallback(() => openModal("share", "1"), [openModal]);
+  const openShare = useCallback(() => {
+    track("share_open", {
+      session_count: decodeSelection(readStorage(SELECTION_KEY)).length,
+    });
+    openModal("share", "1");
+  }, [openModal]);
 
   const ctx: ScheduleContextValue = {
     lang,
@@ -375,11 +390,19 @@ export function TimetableApp() {
         onChangeName={(name) =>
           setIncoming((prev) => (prev ? { ...prev, name } : prev))
         }
-        onSkip={() => setIncoming(null)}
+        onSkip={() => {
+          if (incoming) trackImport("skip", incoming, mine);
+          setIncoming(null);
+        }}
         onAdd={() => {
           if (!incoming) return;
           const name = sanitizeName(incoming.name);
           if (!name) return;
+          trackImport(
+            friends.some((f) => f.name === name) ? "update" : "add",
+            incoming,
+            mine,
+          );
           setFriends(upsertFriend(friends, name, incoming.ids));
           setIncoming(null);
           setView("friends");
@@ -485,4 +508,16 @@ function ImportDialog({
       )}
     </Sheet>
   );
+}
+
+function trackImport(
+  action: "add" | "update" | "skip",
+  incoming: Incoming,
+  mine: Set<string>,
+) {
+  track("friend_import", {
+    action,
+    session_count: incoming.ids.length,
+    overlap_count: incoming.ids.filter((id) => mine.has(id)).length,
+  });
 }

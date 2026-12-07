@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { Sheet } from "@/components/sheet";
+import { track } from "@/lib/analytics";
 import { encodeSelection, sanitizeName } from "@/lib/selection";
 import { SHARE_IMAGE_VERSION } from "@/lib/share-image";
 import { useDebouncedValue } from "@/lib/use-debounced-value";
@@ -71,6 +72,7 @@ export function ShareDialog({
   const [sharingImage, setSharingImage] = useState(false);
 
   async function shareImage() {
+    track("share_image_share", { style: imageStyle });
     setSharingImage(true);
     try {
       const blob = await fetch(imageUrl).then((r) => r.blob());
@@ -84,6 +86,7 @@ export function ShareDialog({
   }
 
   async function copy() {
+    track("share_link_copy");
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
@@ -148,9 +151,10 @@ export function ShareDialog({
                   key={value}
                   type="button"
                   aria-pressed={imageStyle === value}
-                  onClick={() =>
-                    setStoredStyle(value === "list" ? "list" : null)
-                  }
+                  onClick={() => {
+                    setStoredStyle(value === "list" ? "list" : null);
+                    track("share_image_style", { style: value });
+                  }}
                   className={`rounded-md px-3 py-1.5 transition ${
                     imageStyle === value
                       ? "bg-white text-zinc-900 shadow-sm"
@@ -177,6 +181,7 @@ export function ShareDialog({
           <a
             href={imageUrl}
             download={fileName}
+            onClick={() => track("share_image_save", { style: imageStyle })}
             className="rounded-xl border border-zinc-200 py-3 text-center text-sm font-semibold hover:bg-zinc-50"
           >
             {d.saveImage}
@@ -193,9 +198,12 @@ export function ShareDialog({
           ) : canShare ? (
             <button
               type="button"
-              onClick={() =>
-                navigator.share({ title: d.appName, url: link }).catch(() => {})
-              }
+              onClick={() => {
+                track("share_link_native");
+                navigator
+                  .share({ title: d.appName, url: link })
+                  .catch(() => {});
+              }}
               className="rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
             >
               {d.nativeShare}
@@ -212,9 +220,12 @@ export function ShareDialog({
           {canShareFile && (
             <button
               type="button"
-              onClick={() =>
-                navigator.share({ title: d.appName, url: link }).catch(() => {})
-              }
+              onClick={() => {
+                track("share_link_native");
+                navigator
+                  .share({ title: d.appName, url: link })
+                  .catch(() => {});
+              }}
               className="col-span-2 rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
             >
               {d.nativeShare}

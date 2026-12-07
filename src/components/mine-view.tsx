@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { SessionCard } from "@/components/session-card";
+import { track } from "@/lib/analytics";
 import { downloadIcs } from "@/lib/ics";
 import { roomFloor, type Session } from "@/lib/timetable";
 import { sessionStatus } from "@/lib/use-event-clock";
@@ -38,7 +39,10 @@ export function MineView({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => downloadIcs(picked, lang)}
+          onClick={() => {
+            track("calendar_export", { session_count: picked.length });
+            downloadIcs(picked, lang);
+          }}
           title={d.calendarHint}
           className="flex h-10 items-center gap-1.5 rounded-lg bg-blue-600 px-3 text-sm font-bold text-white hover:bg-blue-700"
         >
@@ -76,7 +80,10 @@ export function MineView({
         <button
           type="button"
           onClick={() => {
-            if (window.confirm(d.clearAllConfirm)) setMine([]);
+            if (window.confirm(d.clearAllConfirm)) {
+              track("schedule_clear", { session_count: picked.length });
+              setMine([]);
+            }
           }}
           className="ml-auto h-10 px-2 text-sm text-zinc-500 hover:text-red-600"
         >
