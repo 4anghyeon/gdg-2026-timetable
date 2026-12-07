@@ -168,12 +168,14 @@ function CarouselCard({
       : null;
 
   // 상태별 그라데이션 배경
+  // 진행 중, 종료는 그라데이션 배경으로 채우고, 예정은 배경 없이 테두리만
+  const filled = status !== "upcoming";
   const tone =
     status === "live"
-      ? "bg-gradient-to-r from-emerald-600 to-green-500"
+      ? "bg-gradient-to-r from-emerald-600 to-green-500 text-white"
       : status === "ended"
-        ? "bg-gradient-to-r from-zinc-500 to-zinc-400"
-        : "bg-gradient-to-r from-slate-800 to-slate-700";
+        ? "bg-gradient-to-r from-zinc-500 to-zinc-400 text-white"
+        : "border-2 border-slate-300 bg-white text-zinc-900";
 
   return (
     <button
@@ -181,12 +183,14 @@ function CarouselCard({
       onClick={onClick}
       aria-label={label}
       aria-current={active ? "true" : undefined}
-      className={`flex w-full shrink-0 snap-center flex-col gap-1.5 rounded-2xl p-3 text-left text-white transition ${tone} ${
+      className={`flex w-full shrink-0 snap-center flex-col gap-1.5 rounded-2xl p-3 text-left transition ${tone} ${
         active ? "shadow-md" : "scale-[0.97] opacity-60 blur-[2px]"
       }`}
     >
       <span className="flex items-center gap-1.5 text-xs">
-        <span className="inline-flex items-center gap-1 font-bold">
+        <span
+          className={`inline-flex items-center gap-1 font-bold ${filled ? "" : "text-slate-600"}`}
+        >
           {status === "live" && (
             <span className="size-1.5 animate-pulse rounded-full bg-white" />
           )}
@@ -195,17 +199,25 @@ function CarouselCard({
         <span className="font-semibold tabular-nums">
           {session.start}~{formatMinutes(session.endMin)}
         </span>
-        {hint && <span className="text-white/80">{hint}</span>}
+        {hint && (
+          <span className={filled ? "text-white/80" : "text-zinc-500"}>
+            {hint}
+          </span>
+        )}
         {conflicts.has(session.id) && (
-          <WarnIcon className="ml-auto size-3.5 text-amber-200" />
+          <WarnIcon
+            className={`ml-auto size-3.5 ${filled ? "text-amber-200" : "text-orange-600"}`}
+          />
         )}
       </span>
       <span className="flex min-w-0 items-center gap-2">
         <RoomBadge
           room={session.room}
-          className="text-sm ring-1 ring-white/60"
+          className={filled ? "text-sm ring-1 ring-white/60" : "text-sm"}
         />
-        <span className="text-xs text-white/70">
+        <span
+          className={`text-xs ${filled ? "text-white/70" : "text-zinc-400"}`}
+        >
           {lang === "ko"
             ? `${roomFloor(session.room)}층`
             : `Floor ${roomFloor(session.room)}`}
