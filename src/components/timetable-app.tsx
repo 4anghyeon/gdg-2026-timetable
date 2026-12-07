@@ -33,6 +33,7 @@ import {
 import {
   findConflicts,
   getSessions,
+  REPO_URL,
   SOURCE_URL,
   UPDATED_AT,
 } from "@/lib/timetable";
@@ -335,6 +336,17 @@ export function TimetableApp() {
             <span className="text-zinc-400">({SOURCE_URL})</span>
           </p>
           <p className="text-zinc-400">{d.dataSourceNote}</p>
+          <p className="mt-2">
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-zinc-700 underline underline-offset-2"
+            >
+              {d.sourceCode}
+              <ExternalIcon />
+            </a>
+          </p>
         </div>
       </footer>
 

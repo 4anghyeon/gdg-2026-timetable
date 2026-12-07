@@ -40,6 +40,7 @@ export const EVENT_DATE = "2026-12-12";
 export const EVENT_OPEN_MIN = 13 * 60;
 export const EVENT_TZ_OFFSET = "+09:00";
 export const SOURCE_URL = raw.source;
+export const REPO_URL = "https://github.com/4anghyeon/gdg-2026-timetable";
 export const UPDATED_AT = raw.updatedAt;
 export const ROOMS: Room[] = raw.rooms;
 
