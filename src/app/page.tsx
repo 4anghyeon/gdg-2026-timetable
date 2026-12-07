@@ -32,20 +32,24 @@ export async function generateMetadata({
   const picked = getSessions(lang).filter((s) => ids.includes(s.id));
   const title =
     picked.length > 0
-      ? `${d.sharedBy(name)} (${d.sessionsCount(picked.length)})`
+      ? `${d.imageTitle(name)} (${d.sessionsCount(picked.length)})`
       : d.appName;
   const description =
     picked.length > 0
       ? picked
           .slice(0, 4)
           .map((s) => `${s.start} ${s.title}`)
-          .join(" / ")
-      : d.disclaimer;
+          .join(", ")
+      : d.metaDescription;
 
   return {
     title,
     description,
+    // openGraph는 레이아웃 값과 병합되지 않으므로 사이트 정보도 함께 지정
     openGraph: {
+      type: "website",
+      siteName: d.appName,
+      locale: lang === "ko" ? "ko_KR" : "en_US",
       title,
       description,
       images: [{ url: image, width: 1200, height: 630 }],

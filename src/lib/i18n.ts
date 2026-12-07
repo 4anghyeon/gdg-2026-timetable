@@ -4,6 +4,8 @@ export const dict = {
   ko: {
     appName: "DevFest Incheon 2026 내 시간표",
     appShort: "내 시간표",
+    metaDescription:
+      "DevFest Incheon 2026에서 보고 싶은 세션을 골라두고 호수와 시간을 바로 확인합니다. GDG 공식 사이트가 아닙니다.",
     eventInfo: "12월 12일(토) 송도컨벤시아",
     disclaimer: "GDG 공식 사이트가 아닙니다.",
     disclaimerData: (date: string) =>
@@ -88,6 +90,8 @@ export const dict = {
   en: {
     appName: "DevFest Incheon 2026 My Schedule",
     appShort: "My Schedule",
+    metaDescription:
+      "Pick the DevFest Incheon 2026 sessions you want to attend and check rooms and times at a glance. Not an official GDG site.",
     eventInfo: "Sat, Dec 12, Songdo Convensia",
     disclaimer: "This is not an official GDG site.",
     disclaimerData: (date: string) =>
