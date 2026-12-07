@@ -40,9 +40,6 @@ export function AllView() {
   });
   const filtered = q !== "" || room !== "all" || level !== "all" || pickedOnly;
 
-  const selectClass =
-    "h-10 min-w-0 flex-1 rounded-lg border border-zinc-200 bg-white px-2 text-sm text-zinc-800 focus:border-blue-500 focus:outline-none sm:flex-none";
-
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -54,32 +51,22 @@ export function AllView() {
           aria-label={d.search}
           className="h-10 min-w-0 flex-1 basis-full rounded-lg border border-zinc-200 bg-white px-3 text-sm focus:border-blue-500 focus:outline-none sm:basis-60"
         />
-        <select
-          value={room}
-          onChange={(e) => setRoom(e.target.value)}
-          aria-label={d.room}
-          className={selectClass}
-        >
+        <Select value={room} onChange={setRoom} label={d.room}>
           <option value="all">{d.allRooms}</option>
           {ROOMS.map((r) => (
             <option key={r.id} value={r.id}>
               {roomLabel(r.id, lang)}
             </option>
           ))}
-        </select>
-        <select
-          value={level}
-          onChange={(e) => setLevel(e.target.value)}
-          aria-label={d.level}
-          className={selectClass}
-        >
+        </Select>
+        <Select value={level} onChange={setLevel} label={d.level}>
           <option value="all">{d.allLevels}</option>
           {levels.map((l) => (
             <option key={l} value={l}>
               {l}
             </option>
           ))}
-        </select>
+        </Select>
         <label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-sm select-none">
           <input
             type="checkbox"
@@ -215,5 +202,45 @@ function Grid({
         );
       })}
     </div>
+  );
+}
+
+/** 네이티브 화살표 대신 직접 그린 아이콘을 써서 브라우저마다 다른 위치·여백을 통일 */
+function Select({
+  value,
+  onChange,
+  label,
+  children,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <span className="relative flex min-w-0 flex-1 sm:flex-none">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={label}
+        className="h-10 w-full min-w-0 appearance-none rounded-lg border border-zinc-200 bg-white pr-9 pl-3 text-sm text-zinc-800 focus:border-blue-500 focus:outline-none"
+      >
+        {children}
+      </select>
+      <svg
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-zinc-500"
+      >
+        <path
+          d="M5.5 7.5 10 12l4.5-4.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
   );
 }
