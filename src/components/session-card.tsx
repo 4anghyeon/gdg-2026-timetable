@@ -1,5 +1,6 @@
 "use client";
 
+import { WarnIcon } from "@/components/icons";
 import { useSchedule } from "@/components/schedule-context";
 import {
   formatMinutes,
@@ -156,7 +157,7 @@ export function SessionCard({
           {showRoom && <RoomBadge room={session.room} />}
           {showTime && (
             <span className="text-xs font-semibold text-zinc-700 tabular-nums">
-              {session.start}–{formatMinutes(session.endMin)}
+              {session.start}~{formatMinutes(session.endMin)}
             </span>
           )}
           {session.duration !== 40 && (
@@ -167,8 +168,9 @@ export function SessionCard({
           <StatusBadge session={session} />
           {friend && <FriendBadge />}
           {conflict && (
-            <span className="rounded-md bg-orange-100 px-1.5 py-0.5 text-xs font-bold text-orange-700">
-              ⚠ {d.conflict}
+            <span className="inline-flex items-center gap-0.5 rounded-md bg-orange-100 px-1.5 py-0.5 text-xs font-bold text-orange-700">
+              <WarnIcon className="size-3" />
+              {d.conflict}
             </span>
           )}
         </div>
@@ -184,7 +186,9 @@ export function SessionCard({
           <p className="truncate text-xs text-zinc-500">
             {session.name}
             {session.affiliation && (
-              <span className="text-zinc-400"> · {session.affiliation}</span>
+              <span className="ml-1.5 text-zinc-400">
+                {session.affiliation}
+              </span>
             )}
           </p>
         )}

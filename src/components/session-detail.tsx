@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalIcon, WarnIcon } from "@/components/icons";
 import { useSchedule } from "@/components/schedule-context";
 import { FriendBadge, RoomBadge, StatusBadge } from "@/components/session-card";
 import { Sheet } from "@/components/sheet";
@@ -33,7 +34,9 @@ export function SessionDetail({
             <div className="flex flex-wrap items-center gap-1.5">
               <RoomBadge room={session.room} />
               <span className="text-sm font-semibold tabular-nums text-zinc-700">
-                {session.start}–{formatMinutes(session.endMin)} ·{" "}
+                {session.start}~{formatMinutes(session.endMin)}
+              </span>
+              <span className="text-sm text-zinc-500">
                 {d.minutes(session.duration)}
               </span>
               <span className="text-xs text-zinc-400">
@@ -69,8 +72,8 @@ export function SessionDetail({
       {session && (
         <div className="flex flex-col gap-5 text-sm leading-relaxed">
           {conflict && (
-            <p className="rounded-lg bg-orange-50 px-3 py-2 text-orange-800">
-              ⚠{" "}
+            <p className="flex items-start gap-1.5 rounded-lg bg-orange-50 px-3 py-2 text-orange-800">
+              <WarnIcon className="mt-0.5 size-4" />
               {d.conflictWith(
                 [...new Set(conflict.map((c) => roomLabel(c.room, lang)))].join(
                   ", ",
@@ -149,9 +152,10 @@ export function SessionDetail({
             href={SOURCE_URL}
             target="_blank"
             rel="noreferrer"
-            className="self-start text-xs text-blue-600 underline underline-offset-2"
+            className="inline-flex items-center gap-0.5 self-start text-xs text-blue-600 underline underline-offset-2"
           >
-            {d.source} ↗
+            {d.source}
+            <ExternalIcon />
           </a>
         </div>
       )}

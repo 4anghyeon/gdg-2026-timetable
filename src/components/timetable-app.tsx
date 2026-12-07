@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
+import { ExternalIcon, WarnIcon } from "@/components/icons";
 import { MineView } from "@/components/mine-view";
 import { NextUp } from "@/components/next-up";
 import {
@@ -217,18 +218,19 @@ export function TimetableApp() {
 
   return (
     <ScheduleContext.Provider value={ctx}>
-      <div className="bg-zinc-900 px-4 py-1.5 text-center text-[11px] text-zinc-200">
-        <span className="mr-1.5 rounded bg-amber-400 px-1 py-px font-bold text-zinc-900">
+      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-zinc-900 px-4 py-1.5 text-[11px] text-zinc-200">
+        <span className="rounded bg-amber-400 px-1 py-px font-bold text-zinc-900">
           {d.unofficial}
         </span>
-        {d.topNotice} ·{" "}
+        <span>{d.topNotice}</span>
         <a
           href={SOURCE_URL}
           target="_blank"
           rel="noreferrer"
-          className="font-semibold text-white underline underline-offset-2"
+          className="inline-flex items-center gap-0.5 font-semibold text-white underline underline-offset-2"
         >
-          {d.source} ↗
+          {d.source}
+          <ExternalIcon />
         </a>
       </div>
       <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur">
@@ -242,8 +244,8 @@ export function TimetableApp() {
               </span>
             </h1>
             <p className="truncate text-[11px] text-zinc-500">
-              <span className="font-semibold text-zinc-700 sm:hidden">
-                {d.appShort} ·{" "}
+              <span className="mr-1.5 font-semibold text-zinc-700 sm:hidden">
+                {d.appShort}
               </span>
               {d.eventInfo}
             </p>
@@ -283,7 +285,7 @@ export function TimetableApp() {
               }`}
             >
               {mine.size}
-              {conflictCount > 0 && " ⚠"}
+              {conflictCount > 0 && <WarnIcon className="ml-0.5 size-3" />}
             </span>
           </Tab>
         </nav>
@@ -330,7 +332,7 @@ export function TimetableApp() {
         <NextUp />
 
         {!hydrated ? (
-          <div className="py-20 text-center text-sm text-zinc-400">…</div>
+          <div className="py-20" />
         ) : view === "mine" ? (
           <MineView onBrowse={() => setView("all")} onShare={openShare} />
         ) : (
@@ -353,7 +355,8 @@ export function TimetableApp() {
             rel="noreferrer"
             className="text-blue-600 underline underline-offset-2"
           >
-            {d.source} ↗
+            {d.source}
+            <ExternalIcon />
           </a>
         </div>
       </footer>

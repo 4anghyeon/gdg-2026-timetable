@@ -41,7 +41,7 @@ async function loadFont(text: string, weight: 400 | 800) {
 }
 
 function clip(text: string, max: number) {
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+  return text.length > max ? `${text.slice(0, max - 3)}...` : text;
 }
 
 type Content = {
@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
     heading: picked.length > 0 ? d.imageTitle(name) : d.appName,
     sub:
       picked.length > 0
-        ? `${d.eventInfo} · ${d.sessionsCount(picked.length)}`
+        ? `${d.eventInfo}, ${d.sessionsCount(picked.length)}`
         : d.disclaimer,
     rows,
     more: rest > 0 ? `+${rest}` : "",
@@ -84,7 +84,7 @@ export async function GET(request: NextRequest) {
     "DevFest Incheon 2026",
     content.heading,
     ...rows.flatMap((s) => [
-      `${s.start}–${formatMinutes(s.endMin)}`,
+      `${s.start}~${formatMinutes(s.endMin)}`,
       roomLabel(s.room, lang),
       s.title,
       d.minutes(s.duration),
@@ -95,7 +95,6 @@ export async function GET(request: NextRequest) {
   const regularText = [
     content.sub,
     d.conflict,
-    "⚠",
     ...rows.map((s) => s.name ?? ""),
   ].join("");
   const [bold, regular] = await Promise.all([
@@ -221,7 +220,7 @@ function OgCard({ d, lang, heading, sub, rows, more, conflicts }: Content) {
                   color: "#111827",
                 }}
               >
-                {`${s.start}–${formatMinutes(s.endMin)}`}
+                {`${s.start}~${formatMinutes(s.endMin)}`}
               </div>
               <RoomTag room={s.room} lang={lang} size={20} />
               <div
@@ -244,7 +243,7 @@ function OgCard({ d, lang, heading, sub, rows, more, conflicts }: Content) {
                     color: "#c2410c",
                   }}
                 >
-                  ⚠ {d.conflict}
+                  {d.conflict}
                 </div>
               )}
             </div>
@@ -356,7 +355,7 @@ function Story({ d, lang, heading, sub, rows, more, conflicts }: Content) {
                     color: "#111827",
                   }}
                 >
-                  {`${s.start}–${formatMinutes(s.endMin)}`}
+                  {`${s.start}~${formatMinutes(s.endMin)}`}
                 </div>
                 <RoomTag room={s.room} lang={lang} size={metaSize - 4} />
                 {s.duration !== 40 && (
@@ -381,7 +380,7 @@ function Story({ d, lang, heading, sub, rows, more, conflicts }: Content) {
                       color: "#c2410c",
                     }}
                   >
-                    ⚠ {d.conflict}
+                    {d.conflict}
                   </div>
                 )}
               </div>

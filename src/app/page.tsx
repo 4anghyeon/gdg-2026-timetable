@@ -32,7 +32,7 @@ export async function generateMetadata({
   const picked = getSessions(lang).filter((s) => ids.includes(s.id));
   const title =
     picked.length > 0
-      ? `${d.sharedBy(name)} · ${d.sessionsCount(picked.length)}`
+      ? `${d.sharedBy(name)} (${d.sessionsCount(picked.length)})`
       : d.appName;
   const description =
     picked.length > 0
@@ -82,7 +82,7 @@ function Fallback() {
   return (
     <div className="flex flex-1 flex-col">
       <div className="h-[6.25rem] border-b border-zinc-200 bg-white" />
-      <div className="py-20 text-center text-sm text-zinc-400">…</div>
+      <div className="py-20" />
     </div>
   );
 }

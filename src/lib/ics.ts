@@ -57,7 +57,7 @@ export function buildIcs(sessions: Session[], lang: Lang) {
       `DESCRIPTION:${icsEscape([s.name, s.affiliation, s.summary].filter(Boolean).join("\n"))}`,
       "BEGIN:VALARM",
       "ACTION:DISPLAY",
-      `DESCRIPTION:${icsEscape(`${room} · ${s.title}`)}`,
+      `DESCRIPTION:${icsEscape(`${room} ${s.title}`)}`,
       "TRIGGER:-PT10M",
       "END:VALARM",
       "END:VEVENT",

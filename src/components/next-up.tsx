@@ -90,10 +90,10 @@ function Row({
       <span className="flex flex-wrap items-center gap-1.5 text-xs text-blue-100">
         <span className="font-bold text-white">{label}</span>
         <span className="tabular-nums">{session.start}</span>
-        {hint && <span>· {hint}</span>}
+        {hint && <span>{hint}</span>}
         {move && (
           <span className="rounded bg-white/20 px-1 font-semibold text-white">
-            🚶 {move}
+            {move}
           </span>
         )}
       </span>

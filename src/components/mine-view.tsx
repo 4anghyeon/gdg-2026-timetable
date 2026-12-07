@@ -124,7 +124,7 @@ function Transition({ from, to }: { from: Session; to: Session }) {
         {gap > 0 && <span>{d.breakMinutes(gap)}</span>}
         {move && (
           <span className="rounded-md bg-sky-50 px-1.5 py-0.5 font-semibold text-sky-700">
-            🚶 {d.floorMove(fromFloor, toFloor)}
+            {d.floorMove(fromFloor, toFloor)}
           </span>
         )}
       </div>

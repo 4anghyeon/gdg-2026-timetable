@@ -105,7 +105,7 @@ export function roomColor(roomId: string) {
 /** "104-105-106" -> "104-106" */
 export function roomShort(roomId: string) {
   const parts = roomId.split("-");
-  return parts.length > 1 ? `${parts[0]}–${parts.at(-1)}` : roomId;
+  return parts.length > 1 ? `${parts[0]}-${parts.at(-1)}` : roomId;
 }
 
 export function roomLabel(roomId: string, lang: Lang) {
