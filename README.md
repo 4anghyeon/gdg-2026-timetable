@@ -12,6 +12,14 @@
 - 공유 링크 + 공유 이미지(OG), 친구 시간표 비교와 합치기
 - 한국어 / English
 
+## 데이터 출처
+
+세션, 연사, 룸 정보는 [GDG Incheon DevFest 2026 시간표](https://gdgincheon.dev/devfest2026/timetable/)에서 가져왔습니다. 세션 제목, 소개, 연사 정보와 사진의 권리는 각 권리자에게 있습니다.
+
+- 스냅샷: `src/data/timetable.json` (`source`, `updatedAt`, `syncedAt` 필드에 출처와 기준 시각 기록)
+- 갱신: `pnpm sync`
+- 연사 사진은 원본 서버의 이미지를 그대로 불러옵니다.
+
 ## 상태 저장
 
 서버 저장소는 없습니다. 선택은 브라우저 `localStorage`에만 저장되고, URL에도 그대로 반영됩니다.

@@ -349,15 +349,20 @@ export function TimetableApp() {
             )}
           </p>
           <p>{d.storage}</p>
-          <a
-            href={SOURCE_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-blue-600 underline underline-offset-2"
-          >
-            {d.source}
-            <ExternalIcon />
-          </a>
+          <p className="mt-2 flex flex-wrap items-center gap-x-1.5">
+            <span className="font-semibold text-zinc-700">{d.dataSource}</span>
+            <a
+              href={SOURCE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-0.5 text-blue-600 underline underline-offset-2"
+            >
+              {d.dataSourceName}
+              <ExternalIcon />
+            </a>
+            <span className="text-zinc-400">({SOURCE_URL})</span>
+          </p>
+          <p className="text-zinc-400">{d.dataSourceNote}</p>
         </div>
       </footer>
 

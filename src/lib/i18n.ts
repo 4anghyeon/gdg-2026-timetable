@@ -11,6 +11,10 @@ export const dict = {
     disclaimerData: (date: string) =>
       `원본 시간표 기준 ${date}. 일정과 장소는 바뀔 수 있습니다.`,
     source: "원본 시간표 보기",
+    dataSource: "데이터 출처",
+    dataSourceName: "GDG Incheon DevFest 2026 시간표",
+    dataSourceNote:
+      "세션 제목, 소개, 연사 정보와 사진은 원본 시간표의 자료이며 각 권리자에게 있습니다.",
     storage: "선택한 세션은 이 기기(브라우저)에만 저장됩니다.",
     tabAll: "전체 시간표",
     tabMine: "내 시간표",
@@ -97,6 +101,10 @@ export const dict = {
     disclaimerData: (date: string) =>
       `Based on the official timetable as of ${date}. Sessions and rooms may change.`,
     source: "View official timetable",
+    dataSource: "Data source",
+    dataSourceName: "GDG Incheon DevFest 2026 timetable",
+    dataSourceNote:
+      "Session titles, descriptions, speaker details and photos come from the official timetable and belong to their respective owners.",
     storage: "Your picks are stored only in this browser.",
     tabAll: "All sessions",
     tabMine: "My schedule",
