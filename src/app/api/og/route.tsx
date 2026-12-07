@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { type Dict, parseLang, t } from "@/lib/i18n";
 import { decodeSelection, sanitizeName } from "@/lib/selection";
+import { toPlainText } from "@/lib/share-image";
 import {
   findConflicts,
   formatMinutes,
@@ -62,14 +63,17 @@ export async function GET(request: NextRequest) {
   const d = t(lang);
   const ids = new Set(decodeSelection(sp.get("s")));
   const name = sanitizeName(sp.get("n"));
-  const picked = getSessions(lang).filter((s) => ids.has(s.id));
+  // 원본 데이터의 특수문자는 이미지에 그리기 전에 일반 문자로 변환
+  const picked = getSessions(lang)
+    .filter((s) => ids.has(s.id))
+    .map((s) => ({ ...s, title: toPlainText(s.title) }));
   const rows = picked.slice(0, maxRows);
   const rest = picked.length - rows.length;
 
   const content: Content = {
     d,
     lang,
-    heading: picked.length > 0 ? d.imageTitle(name) : d.appName,
+    heading: toPlainText(picked.length > 0 ? d.imageTitle(name) : d.appName),
     sub:
       picked.length > 0
         ? `${d.eventInfo}, ${d.sessionsCount(picked.length)}`
@@ -112,7 +116,10 @@ export async function GET(request: NextRequest) {
       width,
       height,
       fonts: fonts.length > 0 ? fonts : undefined,
-      headers: { "Cache-Control": "public, max-age=86400, immutable" },
+      // 브라우저는 매번 확인하고 CDN만 캐시 (배포하면 CDN 캐시도 갱신됨)
+      headers: {
+        "Cache-Control": "public, max-age=0, must-revalidate, s-maxage=86400",
+      },
     },
   );
 }

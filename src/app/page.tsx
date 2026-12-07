@@ -8,6 +8,7 @@ import {
   encodeSelection,
   sanitizeName,
 } from "@/lib/selection";
+import { SHARE_IMAGE_VERSION } from "@/lib/share-image";
 import { getSessions } from "@/lib/timetable";
 
 function first(value: string | string[] | undefined) {
@@ -26,6 +27,7 @@ export async function generateMetadata({
   const og = new URLSearchParams();
   if (ids.length > 0) og.set("s", encodeSelection(ids));
   if (name) og.set("n", name);
+  og.set("v", SHARE_IMAGE_VERSION);
   if (lang === "en") og.set("lang", "en");
   const image = `/api/og${og.size > 0 ? `?${og}` : ""}`;
 

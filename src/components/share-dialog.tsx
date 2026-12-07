@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSchedule } from "@/components/schedule-context";
 import { Sheet } from "@/components/sheet";
 import { encodeSelection, sanitizeName } from "@/lib/selection";
+import { SHARE_IMAGE_VERSION } from "@/lib/share-image";
 import { useLocalStorage } from "@/lib/use-local-storage";
 
 export function ShareDialog({
@@ -25,6 +26,7 @@ export function ShareDialog({
   const link = `${origin}/?${params}`;
   if (lang === "en") params.set("lang", "en");
   params.set("format", "story");
+  params.set("v", SHARE_IMAGE_VERSION);
   const imageUrl = `/api/og?${params}`;
   const fileName = "devfest-incheon-2026.png";
 
