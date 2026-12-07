@@ -72,7 +72,9 @@ export function SessionDetail({
             <p className="rounded-lg bg-orange-50 px-3 py-2 text-orange-800">
               ⚠{" "}
               {d.conflictWith(
-                conflict.map((c) => roomLabel(c.room, lang)).join(", "),
+                [...new Set(conflict.map((c) => roomLabel(c.room, lang)))].join(
+                  ", ",
+                ),
               )}
             </p>
           )}
