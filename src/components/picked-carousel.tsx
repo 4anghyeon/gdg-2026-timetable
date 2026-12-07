@@ -167,50 +167,51 @@ function CarouselCard({
           : null
       : null;
 
+  // 상태별 그라데이션 배경
+  const tone =
+    status === "live"
+      ? "bg-gradient-to-r from-red-600 to-orange-500"
+      : status === "ended"
+        ? "bg-gradient-to-r from-zinc-500 to-zinc-400"
+        : "bg-gradient-to-r from-blue-600 to-blue-500";
+
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
       aria-current={active ? "true" : undefined}
-      className={`flex w-full shrink-0 snap-center flex-col gap-1.5 rounded-2xl border p-3 text-left transition ${
-        active
-          ? "border-zinc-200 bg-white shadow-md"
-          : "scale-[0.97] border-zinc-100 bg-zinc-50 opacity-60 blur-[2px]"
-      } ${status === "ended" && today ? "opacity-50" : ""}`}
+      className={`flex w-full shrink-0 snap-center flex-col gap-1.5 rounded-2xl p-3 text-left text-white transition ${tone} ${
+        active ? "shadow-md" : "scale-[0.97] opacity-60 blur-[2px]"
+      }`}
     >
       <span className="flex items-center gap-1.5 text-xs">
-        <span
-          className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold ${
-            status === "live"
-              ? "bg-red-50 text-red-600"
-              : status === "ended"
-                ? "bg-zinc-100 text-zinc-500"
-                : "bg-blue-50 text-blue-700"
-          }`}
-        >
+        <span className="inline-flex items-center gap-1 rounded-md bg-white/20 px-1.5 py-0.5 font-bold">
           {status === "live" && (
-            <span className="size-1.5 animate-pulse rounded-full bg-red-600" />
+            <span className="size-1.5 animate-pulse rounded-full bg-white" />
           )}
           {statusLabel}
         </span>
-        <span className="font-semibold tabular-nums text-zinc-800">
+        <span className="font-semibold tabular-nums">
           {session.start}~{formatMinutes(session.endMin)}
         </span>
-        {hint && <span className="text-zinc-500">{hint}</span>}
+        {hint && <span className="text-white/80">{hint}</span>}
         {conflicts.has(session.id) && (
-          <WarnIcon className="ml-auto size-3.5 text-orange-600" />
+          <WarnIcon className="ml-auto size-3.5 text-amber-200" />
         )}
       </span>
       <span className="flex min-w-0 items-center gap-2">
-        <RoomBadge room={session.room} className="text-sm" />
-        <span className="text-xs text-zinc-400">
+        <RoomBadge
+          room={session.room}
+          className="text-sm ring-1 ring-white/60"
+        />
+        <span className="text-xs text-white/70">
           {lang === "ko"
             ? `${roomFloor(session.room)}층`
             : `Floor ${roomFloor(session.room)}`}
         </span>
       </span>
-      <span className="line-clamp-2 text-sm leading-snug font-semibold break-keep text-zinc-900">
+      <span className="line-clamp-2 text-sm leading-snug font-semibold break-keep">
         {session.title}
       </span>
     </button>
