@@ -217,6 +217,20 @@ export function TimetableApp() {
 
   return (
     <ScheduleContext.Provider value={ctx}>
+      <div className="bg-zinc-900 px-4 py-1.5 text-center text-[11px] text-zinc-200">
+        <span className="mr-1.5 rounded bg-amber-400 px-1 py-px font-bold text-zinc-900">
+          {d.unofficial}
+        </span>
+        {d.topNotice} ·{" "}
+        <a
+          href={SOURCE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-white underline underline-offset-2"
+        >
+          {d.source} ↗
+        </a>
+      </div>
       <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
           <div className="min-w-0 flex-1">

@@ -5,8 +5,7 @@ export const dict = {
     appName: "DevFest Incheon 2026 내 시간표",
     appShort: "내 시간표",
     eventInfo: "12월 12일(토) · 송도컨벤시아",
-    disclaimer:
-      "GDG 공식 사이트가 아닙니다. 보고 싶은 세션을 미리 골라두기 위한 개인 도구예요.",
+    disclaimer: "GDG 공식 사이트가 아닙니다.",
     disclaimerData: (date: string) =>
       `원본 시간표 기준 ${date} · 일정과 장소는 바뀔 수 있습니다.`,
     source: "원본 시간표 보기",
@@ -50,6 +49,8 @@ export const dict = {
     copied: "복사됨!",
     nativeShare: "다른 앱으로 공유",
     saveImage: "이미지 저장",
+    unofficial: "비공식",
+    topNotice: "GDG 공식 사이트가 아닙니다.",
     preview: "미리보기",
     calendar: "캘린더에 추가",
     calendarHint: "시작 10분 전에 알림이 울리도록 .ics 파일로 내려받습니다.",
@@ -84,8 +85,7 @@ export const dict = {
     appName: "DevFest Incheon 2026 · My Schedule",
     appShort: "My Schedule",
     eventInfo: "Sat, Dec 12 · Songdo Convensia",
-    disclaimer:
-      "Not an official GDG site. A personal tool for picking the sessions you want to attend.",
+    disclaimer: "This is not an official GDG site.",
     disclaimerData: (date: string) =>
       `Based on the official timetable as of ${date}. Sessions and rooms may change.`,
     source: "View official timetable",
@@ -130,6 +130,8 @@ export const dict = {
     copied: "Copied!",
     nativeShare: "Share via…",
     saveImage: "Save image",
+    unofficial: "Unofficial",
+    topNotice: "This is not an official GDG site.",
     preview: "Preview",
     calendar: "Add to calendar",
     calendarHint:

@@ -10,7 +10,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   title: "DevFest Incheon 2026 내 시간표",
   description:
-    "GDG 공식 사이트가 아닙니다. DevFest Incheon 2026에서 보고 싶은 세션을 미리 골라두는 개인 도구예요.",
+    "GDG 공식 사이트가 아닙니다. DevFest Incheon 2026에서 보고 싶은 세션을 미리 골라둘 수 있습니다.",
   robots: { index: false },
 };
 
