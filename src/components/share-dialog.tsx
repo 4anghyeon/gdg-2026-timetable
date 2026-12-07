@@ -34,11 +34,11 @@ export function ShareDialog({
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const link = `${origin}/?${params}`;
 
-  // 공유 이미지 스타일: 기본(전체 목록) 또는 MZ(앞의 세션 몇 개만 크게)
   const [storedStyle, setStoredStyle] = useLocalStorage(
     "devfest2026:imageStyle",
   );
-  const imageStyle = storedStyle === "mz" ? "mz" : "basic";
+  // 스타일 A(스티커, 기본값) 또는 스타일 B(전체 목록)
+  const imageStyle = storedStyle === "list" ? "list" : "pop";
 
   const imageParams = new URLSearchParams({ s: encodeSelection(mine) });
   // 입력을 시작하기 전에는 저장된 이름을 바로 사용 (처음 열 때 불필요한 요청 방지)
@@ -47,7 +47,7 @@ export function ShareDialog({
   );
   if (cleanDebouncedName) imageParams.set("n", cleanDebouncedName);
   if (lang === "en") imageParams.set("lang", "en");
-  imageParams.set("format", imageStyle === "mz" ? "pop" : "story");
+  imageParams.set("format", imageStyle === "pop" ? "pop" : "story");
   imageParams.set("v", SHARE_IMAGE_VERSION);
   const imageUrl = `/api/og?${imageParams}`;
   const fileName = "devfest-incheon-2026.png";
@@ -130,15 +130,17 @@ export function ShareDialog({
               <legend className="sr-only">{d.imageStyle}</legend>
               {(
                 [
-                  ["basic", d.styleBasic],
-                  ["mz", d.styleMz],
+                  ["pop", d.styleA],
+                  ["list", d.styleB],
                 ] as const
               ).map(([value, label]) => (
                 <button
                   key={value}
                   type="button"
                   aria-pressed={imageStyle === value}
-                  onClick={() => setStoredStyle(value === "mz" ? "mz" : null)}
+                  onClick={() =>
+                    setStoredStyle(value === "list" ? "list" : null)
+                  }
                   className={`rounded-md px-3 py-1.5 transition ${
                     imageStyle === value
                       ? "bg-white text-zinc-900 shadow-sm"
