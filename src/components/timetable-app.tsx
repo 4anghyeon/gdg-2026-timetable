@@ -6,6 +6,7 @@ import { AllView } from "@/components/all-view";
 import { ExternalIcon, WarnIcon } from "@/components/icons";
 import { MineView } from "@/components/mine-view";
 import { NextUp } from "@/components/next-up";
+import { PickedCarousel } from "@/components/picked-carousel";
 import {
   ScheduleContext,
   type ScheduleContextValue,
@@ -362,6 +363,14 @@ export function TimetableApp() {
           <p className="text-zinc-400">{d.dataSourceNote}</p>
         </div>
       </footer>
+
+      {/* 하단 고정 카드에 본문이 가려지지 않도록 여백 확보 */}
+      {hydrated && mine.size > 0 && (
+        <>
+          <div aria-hidden="true" className="h-44 shrink-0" />
+          <PickedCarousel />
+        </>
+      )}
 
       <SessionDetail
         session={sessions.find((s) => s.id === detailId) ?? null}

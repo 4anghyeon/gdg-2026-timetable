@@ -39,6 +39,11 @@ export const dict = {
     goToAll: "세션 고르러 가기",
     live: "진행 중",
     ended: "종료",
+    upcoming: "예정",
+    carouselLabel: "내 세션 카드",
+    prevSession: "이전 세션",
+    nextSession: "다음 세션",
+    goToSession: (n: number, total: number) => `${total}개 중 ${n}번째 세션`,
     upNext: "다음 세션",
     nowLive: "지금 듣는 중",
     startsIn: (m: number) =>
@@ -129,6 +134,11 @@ export const dict = {
     goToAll: "Browse sessions",
     live: "Live",
     ended: "Ended",
+    upcoming: "Upcoming",
+    carouselLabel: "My session cards",
+    prevSession: "Previous session",
+    nextSession: "Next session",
+    goToSession: (n: number, total: number) => `Session ${n} of ${total}`,
     upNext: "Up next",
     nowLive: "Happening now",
     startsIn: (m: number) =>

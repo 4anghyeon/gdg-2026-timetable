@@ -1,0 +1,257 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { WarnIcon } from "@/components/icons";
+import { useSchedule } from "@/components/schedule-context";
+import { RoomBadge } from "@/components/session-card";
+import { formatMinutes, roomFloor, type Session } from "@/lib/timetable";
+import { type EventClock, sessionStatus } from "@/lib/use-event-clock";
+
+/**
+ * 처음 보여 줄 카드
+ * - 진행 중인 세션이 있으면 그 세션
+ * - 쉬는 시간이면 다음 세션
+ * - 행사 전이면 첫 세션, 모두 끝났으면 마지막 세션
+ */
+function focusIndex(picked: Session[], clock: EventClock | null) {
+  if (!clock || clock.daysUntil > 0) return 0;
+  if (clock.daysUntil < 0) return picked.length - 1;
+  const live = picked.findIndex(
+    (s) => s.startMin <= clock.minute && clock.minute < s.endMin,
+  );
+  if (live >= 0) return live;
+  const next = picked.findIndex((s) => s.startMin > clock.minute);
+  return next >= 0 ? next : picked.length - 1;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** 화면 하단에 고정되는 내 세션 카드 (스와이프, 터치, 클릭으로 탐색) */
+export function PickedCarousel() {
+  const { d, sessions, mine, clock, openDetail } = useSchedule();
+  const picked = useMemo(
+    () => sessions.filter((s) => mine.has(s.id)),
+    [sessions, mine],
+  );
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  const scrollToIndex = useCallback((index: number, smooth = true) => {
+    const track = trackRef.current;
+    const card = track?.children[index] as HTMLElement | undefined;
+    if (!track || !card) return;
+    track.scrollTo({
+      left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+      behavior: smooth && !prefersReducedMotion() ? "smooth" : "instant",
+    });
+  }, []);
+
+  // 진행 중/다음 세션이 바뀔 때만 자동 이동 (사용자가 넘겨 보는 중에는 끼어들지 않음)
+  const target = focusIndex(picked, clock);
+  const targetKey = `${picked[target]?.id}:${clock !== null}`;
+  const lastTarget = useRef<string | null>(null);
+  useEffect(() => {
+    if (picked.length === 0 || lastTarget.current === targetKey) return;
+    const first = lastTarget.current === null;
+    lastTarget.current = targetKey;
+    scrollToIndex(target, !first);
+    setActive(target);
+  }, [picked.length, target, targetKey, scrollToIndex]);
+
+  // 스크롤 위치에서 가운데에 가장 가까운 카드를 현재 카드로
+  const onScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let best = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
+    Array.from(track.children).forEach((el, i) => {
+      const card = el as HTMLElement;
+      const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    setActive(best);
+  }, []);
+
+  if (picked.length === 0) return null;
+  const go = (i: number) =>
+    scrollToIndex(Math.max(0, Math.min(picked.length - 1, i)));
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label={d.carouselLabel}
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-zinc-200 bg-white/95 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur"
+    >
+      <div className="relative mx-auto max-w-xl">
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-[12%] [mask-image:linear-gradient(to_right,rgba(0,0,0,0.25),black_12%,black_88%,rgba(0,0,0,0.25))] sm:px-[16%] sm:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.25),black_16%,black_84%,rgba(0,0,0,0.25))]"
+        >
+          {picked.map((s, i) => (
+            <CarouselCard
+              key={s.id}
+              session={s}
+              active={i === active}
+              label={d.goToSession(i + 1, picked.length)}
+              onClick={() => (i === active ? openDetail(s.id) : go(i))}
+            />
+          ))}
+        </div>
+
+        <ArrowButton
+          side="left"
+          label={d.prevSession}
+          disabled={active === 0}
+          onClick={() => go(active - 1)}
+        />
+        <ArrowButton
+          side="right"
+          label={d.nextSession}
+          disabled={active === picked.length - 1}
+          onClick={() => go(active + 1)}
+        />
+      </div>
+
+      <div className="mx-auto mt-2 flex max-w-xl flex-wrap justify-center gap-1 px-4">
+        {picked.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={d.goToSession(i + 1, picked.length)}
+            aria-current={i === active ? "true" : undefined}
+            className="grid size-4 place-items-center"
+          >
+            <span
+              className={`block rounded-full transition-all ${
+                i === active ? "h-1.5 w-4 bg-blue-600" : "size-1.5 bg-zinc-300"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CarouselCard({
+  session,
+  active,
+  label,
+  onClick,
+}: {
+  session: Session;
+  active: boolean;
+  label: string;
+  onClick: () => void;
+}) {
+  const { d, lang, clock, conflicts } = useSchedule();
+  const status = sessionStatus(clock, session.startMin, session.endMin);
+  const today = clock?.daysUntil === 0;
+
+  const statusLabel =
+    status === "live" ? d.live : status === "ended" ? d.ended : d.upcoming;
+  const hint =
+    clock && today
+      ? status === "live"
+        ? d.endsIn(session.endMin - clock.minute)
+        : status === "upcoming"
+          ? d.startsIn(session.startMin - clock.minute)
+          : null
+      : null;
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-current={active ? "true" : undefined}
+      className={`flex w-full shrink-0 snap-center flex-col gap-1.5 rounded-2xl border p-3 text-left transition ${
+        active
+          ? "border-zinc-200 bg-white shadow-md"
+          : "scale-[0.97] border-zinc-100 bg-zinc-50 opacity-60 blur-[2px]"
+      } ${status === "ended" && today ? "opacity-50" : ""}`}
+    >
+      <span className="flex items-center gap-1.5 text-xs">
+        <span
+          className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-bold ${
+            status === "live"
+              ? "bg-red-50 text-red-600"
+              : status === "ended"
+                ? "bg-zinc-100 text-zinc-500"
+                : "bg-blue-50 text-blue-700"
+          }`}
+        >
+          {status === "live" && (
+            <span className="size-1.5 animate-pulse rounded-full bg-red-600" />
+          )}
+          {statusLabel}
+        </span>
+        <span className="font-semibold tabular-nums text-zinc-800">
+          {session.start}~{formatMinutes(session.endMin)}
+        </span>
+        {hint && <span className="text-zinc-500">{hint}</span>}
+        {conflicts.has(session.id) && (
+          <WarnIcon className="ml-auto size-3.5 text-orange-600" />
+        )}
+      </span>
+      <span className="flex min-w-0 items-center gap-2">
+        <RoomBadge room={session.room} className="text-sm" />
+        <span className="text-xs text-zinc-400">
+          {lang === "ko"
+            ? `${roomFloor(session.room)}층`
+            : `Floor ${roomFloor(session.room)}`}
+        </span>
+      </span>
+      <span className="line-clamp-2 text-sm leading-snug font-semibold break-keep text-zinc-900">
+        {session.title}
+      </span>
+    </button>
+  );
+}
+
+function ArrowButton({
+  side,
+  label,
+  disabled,
+  onClick,
+}: {
+  side: "left" | "right";
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      className={`absolute top-1/2 hidden size-8 -translate-y-1/2 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-600 shadow-sm hover:bg-zinc-50 disabled:opacity-0 sm:grid ${
+        side === "left" ? "left-1" : "right-1"
+      }`}
+    >
+      <svg
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+        className="size-4"
+      >
+        <path
+          d={side === "left" ? "M12 5l-5 5 5 5" : "M8 5l5 5-5 5"}
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  );
+}
