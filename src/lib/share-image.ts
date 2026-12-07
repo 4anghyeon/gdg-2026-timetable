@@ -2,4 +2,4 @@
  * 공유 이미지 주소에 붙이는 버전 값.
  * 이미지 디자인을 바꾸면 올려서 브라우저와 메신저에 캐시된 옛 이미지를 무효화합니다.
  */
-export const SHARE_IMAGE_VERSION = "4";
+export const SHARE_IMAGE_VERSION = "5";
