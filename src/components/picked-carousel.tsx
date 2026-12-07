@@ -186,7 +186,7 @@ function CarouselCard({
       }`}
     >
       <span className="flex items-center gap-1.5 text-xs">
-        <span className="inline-flex items-center gap-1 rounded-md bg-white/20 px-1.5 py-0.5 font-bold">
+        <span className="inline-flex items-center gap-1 font-bold">
           {status === "live" && (
             <span className="size-1.5 animate-pulse rounded-full bg-white" />
           )}
