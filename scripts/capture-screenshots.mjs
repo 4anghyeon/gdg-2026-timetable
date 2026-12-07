@@ -23,7 +23,13 @@ const DESKTOP = { width: 1440, height: 900, mobile: false };
 
 // 시간대마다 하나씩 고른 예시 선택 (시간 겹침 없음, 층 이동 포함)
 const MINE = "1.3.13.5.6.27";
-const FRIEND = "3.13.6.16";
+// 미리 넣어 두는 공유받은 시간표 (내 시간표에 "민수님 외 +1명" 등으로 표시됨)
+const FRIENDS = [
+  { id: "f1", name: "민수", s: "3.6.17", addedAt: "2026-12-05T10:00:00+09:00" },
+  { id: "f2", name: "서연", s: "6.27", addedAt: "2026-12-06T10:00:00+09:00" },
+];
+// 공유 링크로 새로 들어오는 시간표
+const INCOMING = "3.13.16.6";
 
 const SHOTS = [
   {
@@ -71,21 +77,28 @@ const SHOTS = [
     wait: 4000,
   },
   {
-    file: "07-shared-compare.png",
-    title: "공유받은 시간표 비교",
+    file: "07-shared-import.png",
+    title: "공유 링크를 열었을 때",
     at: "2026-12-07T10:00:00+09:00",
-    path: `/?s=${FRIEND}&n=%EB%AF%BC%EC%88%98&view=mine`,
+    path: `/?s=${INCOMING}&n=%ED%95%98%EB%82%98`,
     viewport: MOBILE,
   },
   {
-    file: "08-english.png",
+    file: "08-friends-tab.png",
+    title: "공유받은 시간표 탭",
+    at: "2026-12-07T10:00:00+09:00",
+    path: "/?view=friends",
+    viewport: MOBILE,
+  },
+  {
+    file: "09-english.png",
     title: "English",
     at: "2026-12-12T14:30:00+09:00",
     path: "/?lang=en",
     viewport: MOBILE,
   },
   {
-    file: "09-desktop-grid.png",
+    file: "10-desktop-grid.png",
     title: "데스크톱 그리드 (14:30)",
     at: "2026-12-12T14:30:00+09:00",
     path: "/",
@@ -95,10 +108,14 @@ const SHOTS = [
 
 const IMAGES = [
   {
-    file: "10-story-image.png",
-    path: `/api/og?format=story&s=${MINE}&n=%EB%AF%BC%EC%88%98`,
+    file: "11-story-a.png",
+    path: `/api/og?format=pop&s=${MINE}&n=%EC%A7%80%EB%AF%BC`,
   },
-  { file: "11-og-image.png", path: `/api/og?s=${MINE}` },
+  {
+    file: "12-story-b.png",
+    path: `/api/og?format=story&s=${MINE}&n=%EC%A7%80%EB%AF%BC`,
+  },
+  { file: "13-og-image.png", path: `/api/og?s=${MINE}` },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -188,7 +205,7 @@ async function main() {
       await send("Page.navigate", { url: `${BASE}/api/og` });
       await sleep(800);
       await evaluate(
-        `localStorage.clear(); localStorage.setItem("devfest2026:selection", "${MINE}"); localStorage.setItem("devfest2026:name", "민수");`,
+        `localStorage.clear(); localStorage.setItem("devfest2026:selection", "${MINE}"); localStorage.setItem("devfest2026:name", "지민"); localStorage.setItem("devfest2026:friends", ${JSON.stringify(JSON.stringify(FRIENDS))});`,
       );
       await send("Page.navigate", { url: `${BASE}${shot.path}` });
       await sleep(shot.wait ?? 2500);
