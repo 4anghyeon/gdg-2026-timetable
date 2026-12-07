@@ -10,12 +10,48 @@ import {
 export const POP_MAX_ROWS = 3;
 
 const INK = "#111111";
-const STICKERS = [
-  { color: "#4285f4", size: 120, top: 150, left: 840 },
-  { color: "#34a853", size: 70, top: 300, left: 960 },
-  { color: "#f9ab00", size: 90, top: 1730, left: 110 },
-  { color: "#ea4335", size: 56, top: 1760, left: 900 },
+/** Google 4색 */
+const G = {
+  blue: "#4285f4",
+  red: "#ea4335",
+  yellow: "#fbbc04",
+  green: "#34a853",
+};
+/** 큰 색 덩어리 (모서리에 일부만 걸쳐 Google 4색을 드러냄) */
+const BLOBS = [
+  { color: G.red, size: 560, top: -230, left: 640 },
+  { color: G.yellow, size: 300, top: 980, left: -190 },
+  { color: G.green, size: 680, top: 1560, left: -240 },
 ];
+/** 3dicons 스티커 (assets/stickers, CC0) */
+export const STICKER_FILES = [
+  "rocket",
+  "fire",
+  "star",
+  "heart",
+  "flash",
+  "map-pin",
+  "chat-bubble",
+] as const;
+export type StickerName = (typeof STICKER_FILES)[number];
+
+const STICKERS: {
+  name: StickerName;
+  size: number;
+  top: number;
+  left: number;
+  rotate: number;
+}[] = [
+  { name: "star", size: 160, top: 120, left: 880, rotate: 14 },
+  { name: "heart", size: 110, top: 200, left: 660, rotate: -10 },
+  { name: "rocket", size: 210, top: 360, left: 850, rotate: 12 },
+  { name: "fire", size: 140, top: 560, left: 890, rotate: -10 },
+  { name: "flash", size: 120, top: 1740, left: 90, rotate: -14 },
+  { name: "map-pin", size: 150, top: 1710, left: 470, rotate: 6 },
+  { name: "chat-bubble", size: 140, top: 1735, left: 850, rotate: 10 },
+];
+
+const DISPLAY = "Black Han Sans";
 const TILTS = [-2.5, 2, -1.5];
 
 /** 이미지에 쓰이는 장식 문구 (폰트 서브셋에 포함) */
@@ -41,11 +77,14 @@ export function PopStory({
   rows,
   more,
   lang,
+  stickers,
 }: {
   name: string | null;
   rows: Session[];
   more: number;
   lang: Lang;
+  /** 스티커 이름별 이미지 data URI */
+  stickers: Partial<Record<StickerName, string>>;
 }) {
   return (
     <div
@@ -59,29 +98,60 @@ export function PopStory({
         fontFamily: "Noto Sans KR",
         color: INK,
         background:
-          "linear-gradient(160deg, #3b2bff 0%, #a52bff 48%, #ff4fa3 100%)",
+          "linear-gradient(165deg, #1a73e8 0%, #4285f4 55%, #7baaf7 100%)",
       }}
     >
-      {STICKERS.map((s) => (
+      {BLOBS.map((b) => (
         <div
-          key={s.color}
+          key={b.color}
           style={{
             position: "absolute",
-            top: s.top,
-            left: s.left,
-            width: s.size,
-            height: s.size,
-            borderRadius: s.size,
-            background: s.color,
-            border: `5px solid ${INK}`,
+            top: b.top,
+            left: b.left,
+            width: b.size,
+            height: b.size,
+            borderRadius: b.size,
+            background: b.color,
           }}
         />
       ))}
 
+      {STICKERS.map((st) =>
+        stickers[st.name] ? (
+          <div
+            key={st.name}
+            style={{
+              position: "absolute",
+              top: st.top,
+              left: st.left,
+              width: st.size,
+              height: st.size,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: st.size,
+              background: "#ffffff",
+              border: `5px solid ${INK}`,
+              boxShadow: `7px 7px 0 ${INK}`,
+              transform: `rotate(${st.rotate}deg)`,
+            }}
+          >
+            {/* biome-ignore lint/performance/noImgElement: Satori 이미지 */}
+            <img
+              src={stickers[st.name]}
+              alt=""
+              width={Math.round(st.size * 0.82)}
+              height={Math.round(st.size * 0.82)}
+              style={{ borderRadius: st.size }}
+            />
+          </div>
+        ) : null,
+      )}
+
       {/* 상단 태그 */}
       <div style={{ display: "flex", gap: 14 }}>
         <Tag bg="#ffffff">INCHEON 2026</Tag>
-        <Tag bg="#d7ff3a">2026.12.12 SAT</Tag>
+        <Tag bg={G.yellow}>2026.12.12 SAT</Tag>
       </div>
 
       {/* 헤드라인 */}
@@ -97,11 +167,11 @@ export function PopStory({
         <div
           style={{
             display: "flex",
-            fontSize: 64,
-            fontWeight: 800,
-            color: "#d7ff3a",
+            fontSize: 72,
+            fontFamily: DISPLAY,
+            color: G.yellow,
             transform: "rotate(-3deg)",
-            marginBottom: 14,
+            marginBottom: 48,
           }}
         >
           {name ? `${name}'s` : "my"}
@@ -185,9 +255,9 @@ export function PopStory({
               right: -18,
               bottom: -46,
               display: "flex",
-              fontSize: 38,
-              fontWeight: 900,
-              background: "#d7ff3a",
+              fontSize: 40,
+              fontFamily: DISPLAY,
+              background: G.yellow,
               border: `5px solid ${INK}`,
               borderRadius: 999,
               padding: "6px 28px",
@@ -210,7 +280,7 @@ export function PopStory({
           justifyContent: "center",
           padding: "18px 0",
           background: INK,
-          color: "#d7ff3a",
+          color: G.yellow,
           fontSize: 34,
           fontWeight: 900,
           letterSpacing: 4,
@@ -228,9 +298,9 @@ function Headline({ children }: { children: string }) {
     <div
       style={{
         display: "flex",
-        fontSize: 156,
-        fontWeight: 900,
-        letterSpacing: -5,
+        fontSize: 150,
+        fontFamily: DISPLAY,
+        letterSpacing: -2,
         textShadow: `8px 8px 0 ${INK}`,
       }}
     >

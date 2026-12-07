@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { type Dict, parseLang, t } from "@/lib/i18n";
@@ -11,7 +13,13 @@ import {
   roomLabel,
   type Session,
 } from "@/lib/timetable";
-import { POP_MAX_ROWS, PopStory, popTexts } from "./pop-story";
+import {
+  POP_MAX_ROWS,
+  PopStory,
+  popTexts,
+  STICKER_FILES,
+  type StickerName,
+} from "./pop-story";
 
 /**
  * 공유 이미지
@@ -32,11 +40,19 @@ function parseFormat(value: string | null): Format {
 
 const GOOGLE_COLORS = ["#4285f4", "#ea4335", "#f9ab00", "#34a853"];
 
-/** Google Fonts에서 필요한 글자만 담은 Noto Sans KR 서브셋을 받아옵니다. */
-async function loadFont(text: string, weight: 400 | 800 | 900) {
+/** Google Fonts에서 필요한 글자만 담은 폰트 서브셋을 받아옵니다. */
+async function loadFont(
+  text: string,
+  weight: 400 | 800 | 900,
+  family = "Noto Sans KR",
+) {
   try {
+    const query =
+      family === "Noto Sans KR"
+        ? `family=Noto+Sans+KR:wght@${weight}`
+        : `family=${family.replaceAll(" ", "+")}`;
     const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@${weight}&text=${encodeURIComponent(text)}`,
+      `https://fonts.googleapis.com/css2?${query}&text=${encodeURIComponent(text)}`,
     ).then((r) => r.text());
     const url = css.match(
       /src: url\((.+?)\) format\('(?:opentype|truetype)'\)/,
@@ -46,6 +62,26 @@ async function loadFont(text: string, weight: 400 | 800 | 900) {
   } catch {
     return null;
   }
+}
+
+/** 스타일 B 스티커 이미지를 data URI로 읽어 옵니다 (없는 파일은 건너뜀) */
+async function loadStickers() {
+  const entries = await Promise.all(
+    STICKER_FILES.map(async (name) => {
+      try {
+        const data = await readFile(
+          join(process.cwd(), "assets/stickers", `${name}.jpg`),
+          "base64",
+        );
+        return [name, `data:image/jpeg;base64,${data}`] as const;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return Object.fromEntries(entries.filter((e) => e !== null)) as Partial<
+    Record<StickerName, string>
+  >;
 }
 
 function clip(text: string, max: number) {
@@ -107,20 +143,29 @@ export async function GET(request: NextRequest) {
     d.conflict,
     ...rows.map((s) => s.name ?? ""),
   ].join("");
-  const [bold, regular, black] = await Promise.all([
+  const [bold, regular, black, display, stickers] = await Promise.all([
     loadFont(boldText + blackText, 800),
     loadFont(regularText, 400),
     blackText ? loadFont(blackText, 900) : null,
+    blackText ? loadFont(blackText, 400, "Black Han Sans") : null,
+    format === "pop" ? loadStickers() : {},
   ]);
   const fonts = [
     bold && { name: "Noto Sans KR", data: bold, weight: 800 as const },
     regular && { name: "Noto Sans KR", data: regular, weight: 400 as const },
     black && { name: "Noto Sans KR", data: black, weight: 900 as const },
+    display && { name: "Black Han Sans", data: display, weight: 400 as const },
   ].filter((f) => !!f);
 
   return new ImageResponse(
     format === "pop" ? (
-      <PopStory name={name} rows={rows} more={rest} lang={lang} />
+      <PopStory
+        name={name}
+        rows={rows}
+        more={rest}
+        lang={lang}
+        stickers={stickers}
+      />
     ) : format === "story" ? (
       <Story {...content} />
     ) : (
