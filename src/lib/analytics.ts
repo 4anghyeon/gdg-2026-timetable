@@ -35,6 +35,7 @@ type Events = {
     session_count: number;
     overlap_count: number;
   };
+  schedule_import: { session_count: number; replaced_count: number };
   friend_rename: Params;
   friend_remove: Params;
 };

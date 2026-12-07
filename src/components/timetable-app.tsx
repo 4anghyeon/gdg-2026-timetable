@@ -413,6 +413,21 @@ export function TimetableApp() {
           setIncoming(null);
           setView("friends");
         }}
+        onSaveMine={() => {
+          if (!incoming) return;
+          if (
+            mine.size > 0 &&
+            !window.confirm(d.importSaveMineConfirm(mine.size))
+          )
+            return;
+          track("schedule_import", {
+            session_count: incoming.ids.length,
+            replaced_count: mine.size,
+          });
+          setMine(incoming.ids);
+          setIncoming(null);
+          setView("mine");
+        }}
       />
     </ScheduleContext.Provider>
   );
@@ -444,17 +459,19 @@ function Tab({
   );
 }
 
-/** 공유 링크를 열었을 때: 공유받은 시간표에 추가할지 묻기 (내 시간표는 바뀌지 않음) */
+/** 공유 링크를 열었을 때: 공유받은 시간표에 추가하거나 내 시간표로 저장할지 묻기 */
 function ImportDialog({
   incoming,
   onChangeName,
   onAdd,
   onSkip,
+  onSaveMine,
 }: {
   incoming: Incoming | null;
   onChangeName: (name: string) => void;
   onAdd: () => void;
   onSkip: () => void;
+  onSaveMine: () => void;
 }) {
   const { d, mine, friends } = useSchedule();
   const overlap = incoming
@@ -470,14 +487,7 @@ function ImportDialog({
       closeLabel={d.close}
       title={<h2 className="text-lg font-bold">{d.importTitle}</h2>}
       footer={
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={onSkip}
-            className="rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
-          >
-            {d.importSkip}
-          </button>
+        <div className="flex flex-col gap-2">
           <button
             type="button"
             onClick={onAdd}
@@ -486,6 +496,22 @@ function ImportDialog({
           >
             {exists ? d.importUpdate : d.importAdd}
           </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={onSkip}
+              className="rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
+            >
+              {d.importSkip}
+            </button>
+            <button
+              type="button"
+              onClick={onSaveMine}
+              className="rounded-xl bg-blue-50 py-3 text-sm font-bold text-blue-700 hover:bg-blue-100"
+            >
+              {d.importSaveMine}
+            </button>
+          </div>
         </div>
       }
     >
