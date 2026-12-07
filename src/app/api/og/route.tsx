@@ -11,21 +11,29 @@ import {
   roomLabel,
   type Session,
 } from "@/lib/timetable";
+import { POP_MAX_ROWS, PopStory, popTexts } from "./pop-story";
 
 /**
  * 공유 이미지
  * - 기본: 링크 미리보기(OG)용 1200x630
  * - `format=story`: 인스타그램 스토리 등 세로 9:16 (1080x1920), 제목을 자르지 않음
+ * - `format=pop`: MZ 스타일 스토리 (1080x1920), 앞의 세션 몇 개만 크게 보여 줌
  */
 const FORMATS = {
   og: { width: 1200, height: 630, maxRows: 6 },
   story: { width: 1080, height: 1920, maxRows: 6 },
+  pop: { width: 1080, height: 1920, maxRows: POP_MAX_ROWS },
 } as const;
+type Format = keyof typeof FORMATS;
+
+function parseFormat(value: string | null): Format {
+  return value === "story" || value === "pop" ? value : "og";
+}
 
 const GOOGLE_COLORS = ["#4285f4", "#ea4335", "#f9ab00", "#34a853"];
 
 /** Google Fonts에서 필요한 글자만 담은 Noto Sans KR 서브셋을 받아옵니다. */
-async function loadFont(text: string, weight: 400 | 800) {
+async function loadFont(text: string, weight: 400 | 800 | 900) {
   try {
     const css = await fetch(
       `https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@${weight}&text=${encodeURIComponent(text)}`,
@@ -56,7 +64,7 @@ type Content = {
 
 export async function GET(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
-  const format = sp.get("format") === "story" ? "story" : "og";
+  const format = parseFormat(sp.get("format"));
   const { width, height, maxRows } = FORMATS[format];
   const lang = parseLang(sp.get("lang"));
   const d = t(lang);
@@ -92,22 +100,32 @@ export async function GET(request: NextRequest) {
     content.more,
     "0123456789",
   ].join("");
+  const blackText =
+    format === "pop" ? [...popTexts(name, rest), "0123456789:~"].join("") : "";
   const regularText = [
     content.sub,
     d.conflict,
     ...rows.map((s) => s.name ?? ""),
   ].join("");
-  const [bold, regular] = await Promise.all([
-    loadFont(boldText, 800),
+  const [bold, regular, black] = await Promise.all([
+    loadFont(boldText + blackText, 800),
     loadFont(regularText, 400),
+    blackText ? loadFont(blackText, 900) : null,
   ]);
   const fonts = [
     bold && { name: "Noto Sans KR", data: bold, weight: 800 as const },
     regular && { name: "Noto Sans KR", data: regular, weight: 400 as const },
+    black && { name: "Noto Sans KR", data: black, weight: 900 as const },
   ].filter((f) => !!f);
 
   return new ImageResponse(
-    format === "story" ? <Story {...content} /> : <OgCard {...content} />,
+    format === "pop" ? (
+      <PopStory name={name} rows={rows} more={rest} lang={lang} />
+    ) : format === "story" ? (
+      <Story {...content} />
+    ) : (
+      <OgCard {...content} />
+    ),
     {
       width,
       height,

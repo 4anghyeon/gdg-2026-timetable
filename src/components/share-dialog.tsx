@@ -34,6 +34,12 @@ export function ShareDialog({
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const link = `${origin}/?${params}`;
 
+  // 공유 이미지 스타일: 기본(전체 목록) 또는 MZ(앞의 세션 몇 개만 크게)
+  const [storedStyle, setStoredStyle] = useLocalStorage(
+    "devfest2026:imageStyle",
+  );
+  const imageStyle = storedStyle === "mz" ? "mz" : "basic";
+
   const imageParams = new URLSearchParams({ s: encodeSelection(mine) });
   // 입력을 시작하기 전에는 저장된 이름을 바로 사용 (처음 열 때 불필요한 요청 방지)
   const cleanDebouncedName = sanitizeName(
@@ -41,7 +47,7 @@ export function ShareDialog({
   );
   if (cleanDebouncedName) imageParams.set("n", cleanDebouncedName);
   if (lang === "en") imageParams.set("lang", "en");
-  imageParams.set("format", "story");
+  imageParams.set("format", imageStyle === "mz" ? "pop" : "story");
   imageParams.set("v", SHARE_IMAGE_VERSION);
   const imageUrl = `/api/og?${imageParams}`;
   const fileName = "devfest-incheon-2026.png";
@@ -116,9 +122,34 @@ export function ShareDialog({
         </div>
 
         <div className="flex flex-col items-center gap-2">
-          <span className="self-start text-sm font-semibold text-zinc-700">
-            {d.preview}
-          </span>
+          <div className="flex w-full items-center justify-between">
+            <span className="text-sm font-semibold text-zinc-700">
+              {d.preview}
+            </span>
+            <fieldset className="flex rounded-lg bg-zinc-100 p-0.5 text-xs font-semibold">
+              <legend className="sr-only">{d.imageStyle}</legend>
+              {(
+                [
+                  ["basic", d.styleBasic],
+                  ["mz", d.styleMz],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={imageStyle === value}
+                  onClick={() => setStoredStyle(value === "mz" ? "mz" : null)}
+                  className={`rounded-md px-3 py-1.5 transition ${
+                    imageStyle === value
+                      ? "bg-white text-zinc-900 shadow-sm"
+                      : "text-zinc-500 hover:text-zinc-800"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </fieldset>
+          </div>
           {/* biome-ignore lint/performance/noImgElement: 동적으로 생성되는 공유 이미지 */}
           <img
             key={imageUrl}
