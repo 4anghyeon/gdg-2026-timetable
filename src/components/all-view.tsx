@@ -14,11 +14,10 @@ import {
 import { sessionStatus } from "@/lib/use-event-clock";
 
 export function AllView() {
-  const { d, lang, sessions, mine, clock } = useSchedule();
+  const { d, lang, sessions, clock } = useSchedule();
   const [query, setQuery] = useState("");
   const [room, setRoom] = useState("all");
   const [level, setLevel] = useState("all");
-  const [pickedOnly, setPickedOnly] = useState(false);
 
   const levels = useMemo(
     () => [
@@ -32,13 +31,12 @@ export function AllView() {
   const visible = sessions.filter((s) => {
     if (room !== "all" && s.room !== room) return false;
     if (level !== "all" && s.level !== level) return false;
-    if (pickedOnly && !mine.has(s.id)) return false;
     if (!q) return true;
     return [s.title, s.name, s.affiliation, s.summary, ...s.fields].some((v) =>
       v?.toLocaleLowerCase().includes(q),
     );
   });
-  const filtered = q !== "" || room !== "all" || level !== "all" || pickedOnly;
+  const filtered = q !== "" || room !== "all" || level !== "all";
 
   return (
     <div className="flex flex-col gap-4">
@@ -67,15 +65,6 @@ export function AllView() {
             </option>
           ))}
         </Select>
-        <label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-sm select-none">
-          <input
-            type="checkbox"
-            checked={pickedOnly}
-            onChange={(e) => setPickedOnly(e.target.checked)}
-            className="size-4 accent-blue-600"
-          />
-          {d.selectedOnly}
-        </label>
         {filtered && (
           <button
             type="button"
@@ -83,7 +72,6 @@ export function AllView() {
               setQuery("");
               setRoom("all");
               setLevel("all");
-              setPickedOnly(false);
             }}
             className="h-10 px-2 text-sm text-blue-600"
           >
