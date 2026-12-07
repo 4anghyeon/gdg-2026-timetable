@@ -5,6 +5,7 @@ import { useSchedule } from "@/components/schedule-context";
 import { Sheet } from "@/components/sheet";
 import { encodeSelection, sanitizeName } from "@/lib/selection";
 import { SHARE_IMAGE_VERSION } from "@/lib/share-image";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { useLocalStorage } from "@/lib/use-local-storage";
 
 export function ShareDialog({
@@ -16,18 +17,33 @@ export function ShareDialog({
 }) {
   const { d, lang, mine } = useSchedule();
   const [storedName, setStoredName] = useLocalStorage("devfest2026:name");
-  const name = storedName ?? "";
   const [copied, setCopied] = useState(false);
+
+  // 입력창은 바로 반영하고, 저장과 이미지 요청은 입력이 멈춘 뒤 한 번만
+  const [draft, setDraft] = useState<string | null>(null);
+  const name = draft ?? storedName ?? "";
+  const debouncedName = useDebouncedValue(name, 400);
+  useEffect(() => {
+    if (draft === null) return;
+    setStoredName(debouncedName || null);
+  }, [draft, debouncedName, setStoredName]);
 
   const params = new URLSearchParams({ s: encodeSelection(mine) });
   const cleanName = sanitizeName(name);
   if (cleanName) params.set("n", cleanName);
   const origin = typeof window === "undefined" ? "" : window.location.origin;
   const link = `${origin}/?${params}`;
-  if (lang === "en") params.set("lang", "en");
-  params.set("format", "story");
-  params.set("v", SHARE_IMAGE_VERSION);
-  const imageUrl = `/api/og?${params}`;
+
+  const imageParams = new URLSearchParams({ s: encodeSelection(mine) });
+  // 입력을 시작하기 전에는 저장된 이름을 바로 사용 (처음 열 때 불필요한 요청 방지)
+  const cleanDebouncedName = sanitizeName(
+    draft === null ? name : debouncedName,
+  );
+  if (cleanDebouncedName) imageParams.set("n", cleanDebouncedName);
+  if (lang === "en") imageParams.set("lang", "en");
+  imageParams.set("format", "story");
+  imageParams.set("v", SHARE_IMAGE_VERSION);
+  const imageUrl = `/api/og?${imageParams}`;
   const fileName = "devfest-incheon-2026.png";
 
   // 이미지 파일 공유(인스타그램 스토리 등)는 지원하는 브라우저에서만 노출
@@ -75,7 +91,7 @@ export function ShareDialog({
           <span className="font-semibold text-zinc-700">{d.shareName}</span>
           <input
             value={name}
-            onChange={(e) => setStoredName(e.target.value.slice(0, 20) || null)}
+            onChange={(e) => setDraft(e.target.value.slice(0, 20))}
             placeholder={d.shareNamePlaceholder}
             maxLength={20}
             className="h-11 rounded-lg border border-zinc-200 px-3 focus:border-blue-500 focus:outline-none"
