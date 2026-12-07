@@ -4,7 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { WarnIcon } from "@/components/icons";
 import { useSchedule } from "@/components/schedule-context";
 import { RoomBadge } from "@/components/session-card";
-import { formatMinutes, roomFloor, type Session } from "@/lib/timetable";
+import {
+  EVENT_OPEN_MIN,
+  formatMinutes,
+  roomFloor,
+  type Session,
+} from "@/lib/timetable";
 import { type EventClock, sessionStatus } from "@/lib/use-event-clock";
 
 /**
@@ -98,6 +103,7 @@ export function PickedCarousel() {
             <CarouselCard
               key={s.id}
               session={s}
+              fillFrom={fillStart(picked, s)}
               active={i === active}
               label={d.goToSession(i + 1, picked.length)}
               onClick={() => (i === active ? openDetail(s.id) : go(i))}
@@ -141,13 +147,26 @@ export function PickedCarousel() {
   );
 }
 
+/**
+ * 예정 카드가 차오르기 시작하는 시각: 직전에 고른 세션이 끝난 시각,
+ * 없으면 키노트와 오프닝이 시작하는 13:00
+ */
+function fillStart(picked: Session[], session: Session) {
+  const before = picked
+    .filter((s) => s.id !== session.id && s.endMin <= session.startMin)
+    .map((s) => s.endMin);
+  return before.length > 0 ? Math.max(...before) : EVENT_OPEN_MIN;
+}
+
 function CarouselCard({
   session,
+  fillFrom,
   active,
   label,
   onClick,
 }: {
   session: Session;
+  fillFrom: number;
   active: boolean;
   label: string;
   onClick: () => void;
@@ -155,6 +174,19 @@ function CarouselCard({
   const { d, lang, clock, conflicts } = useSchedule();
   const status = sessionStatus(clock, session.startMin, session.endMin);
   const today = clock?.daysUntil === 0;
+
+  // 행사 당일, 직전 쉬는 시간부터 시작 시각까지 초록이 서서히 차오름
+  const fill =
+    clock && today && status === "upcoming"
+      ? Math.min(
+          1,
+          Math.max(
+            0,
+            (clock.minute - fillFrom) /
+              Math.max(1, session.startMin - fillFrom),
+          ),
+        )
+      : 0;
 
   const statusLabel =
     status === "live" ? d.live : status === "ended" ? d.ended : d.upcoming;
@@ -183,10 +215,17 @@ function CarouselCard({
       onClick={onClick}
       aria-label={label}
       aria-current={active ? "true" : undefined}
-      className={`flex w-full shrink-0 snap-center flex-col gap-1.5 rounded-2xl p-3 text-left transition ${tone} ${
+      className={`relative isolate flex w-full shrink-0 snap-center flex-col gap-1.5 overflow-hidden rounded-2xl p-3 text-left transition ${tone} ${
         active ? "shadow-md" : "scale-[0.97] opacity-60 blur-[2px]"
       }`}
     >
+      {fill > 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 -z-10 bg-gradient-to-r from-emerald-100 to-emerald-200 transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
+          style={{ width: `${fill * 100}%` }}
+        />
+      )}
       <span className="flex items-center gap-1.5 text-xs">
         <span
           className={`inline-flex items-center gap-1 font-bold ${filled ? "" : "text-slate-600"}`}

@@ -36,6 +36,8 @@ export type Session = {
 };
 
 export const EVENT_DATE = "2026-12-12";
+/** 키노트와 오프닝 시작 시각 (분). 첫 세션의 예정 카드는 이때부터 채워짐 */
+export const EVENT_OPEN_MIN = 13 * 60;
 export const EVENT_TZ_OFFSET = "+09:00";
 export const SOURCE_URL = raw.source;
 export const UPDATED_AT = raw.updatedAt;
