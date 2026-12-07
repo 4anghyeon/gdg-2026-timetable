@@ -166,24 +166,32 @@ export function TimetableApp() {
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-sm font-black sm:text-base">
               <span className="text-blue-600">DevFest</span> Incheon 2026
-              <span className="ml-1.5 font-semibold text-zinc-500">
+              {/* 모바일에서는 공간이 부족해 아래 줄로 이동 */}
+              <span className="ml-1.5 hidden font-semibold text-zinc-500 sm:inline">
                 {d.appShort}
               </span>
             </h1>
-            <p className="truncate text-[11px] text-zinc-500">{d.eventInfo}</p>
+            <p className="truncate text-[11px] text-zinc-500">
+              <span className="font-semibold text-zinc-700 sm:hidden">
+                {d.appShort} ·{" "}
+              </span>
+              {d.eventInfo}
+            </p>
           </div>
           <button
             type="button"
             onClick={() => setLang(lang === "ko" ? "en" : "ko")}
-            className="h-9 rounded-lg px-2.5 text-xs font-semibold text-zinc-600 hover:bg-zinc-100"
+            aria-label={d.language}
+            className="h-9 shrink-0 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap text-zinc-600 hover:bg-zinc-100"
           >
-            {d.language}
+            <span className="sm:hidden">{lang === "ko" ? "EN" : "KO"}</span>
+            <span className="hidden sm:inline">{d.language}</span>
           </button>
           <button
             type="button"
             onClick={() => setShareOpen(true)}
             disabled={mine.size === 0}
-            className="h-9 rounded-lg bg-zinc-900 px-3 text-xs font-bold text-white hover:bg-zinc-700 disabled:opacity-30"
+            className="h-9 shrink-0 rounded-lg bg-zinc-900 px-3 text-xs font-bold whitespace-nowrap text-white hover:bg-zinc-700 disabled:opacity-30"
           >
             {d.share}
           </button>
