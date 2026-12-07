@@ -3,15 +3,26 @@
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AllView } from "@/components/all-view";
+import { FriendsView } from "@/components/friends-view";
 import { ExternalIcon, WarnIcon } from "@/components/icons";
 import { MineView } from "@/components/mine-view";
 import { PickedCarousel } from "@/components/picked-carousel";
 import {
   ScheduleContext,
   type ScheduleContextValue,
+  useSchedule,
 } from "@/components/schedule-context";
 import { SessionDetail } from "@/components/session-detail";
 import { ShareDialog } from "@/components/share-dialog";
+import { Sheet } from "@/components/sheet";
+import {
+  FRIENDS_KEY,
+  type Friend,
+  friendsBySession,
+  parseFriends,
+  serializeFriends,
+  upsertFriend,
+} from "@/lib/friends";
 import { parseLang, t } from "@/lib/i18n";
 import {
   decodeSelection,
@@ -50,7 +61,7 @@ function pushUrl(mutate: (p: URLSearchParams) => void) {
 const MODAL_KEYS = ["session", "share"] as const;
 type ModalKey = (typeof MODAL_KEYS)[number];
 
-type Shared = { ids: string[]; name: string | null };
+type Incoming = { ids: string[]; name: string };
 
 export function TimetableApp() {
   const params = useSearchParams();
@@ -60,22 +71,37 @@ export function TimetableApp() {
 
   const lang = parseLang(params.get("lang") ?? storedLang);
   const d = t(lang);
-  const view = params.get("view") === "mine" ? "mine" : "all";
+  const viewParam = params.get("view");
+  const view =
+    viewParam === "mine" || viewParam === "friends" ? viewParam : "all";
   const clock = useEventClock(params.get("now"));
 
   const mineIds = useMemo(() => decodeSelection(stored), [stored]);
   const mine = useMemo(() => new Set(mineIds), [mineIds]);
 
-  // 공유 링크로 들어왔는지는 첫 로드 때 한 번만 판단합니다.
-  const [shared, setShared] = useState<Shared | null>(null);
+  const [storedFriends, setStoredFriends] = useLocalStorage(FRIENDS_KEY);
+  const friends = useMemo(() => parseFriends(storedFriends), [storedFriends]);
+  const friendNames = useMemo(() => friendsBySession(friends), [friends]);
+  const setFriends = useCallback(
+    (next: Friend[]) =>
+      setStoredFriends(next.length > 0 ? serializeFriends(next) : null),
+    [setStoredFriends],
+  );
+
+  // 공유 링크로 들어오면 공유받은 시간표에 추가할지 묻고, URL은 내 시간표로 되돌림
+  const [incoming, setIncoming] = useState<Incoming | null>(null);
   const [initialized, setInitialized] = useState(false);
   useEffect(() => {
     if (!hydrated || initialized) return;
     setInitialized(true);
     const urlIds = decodeSelection(params.get("s"));
     if (urlIds.length > 0 && !sameSelection(urlIds, mineIds)) {
-      setShared({ ids: urlIds, name: sanitizeName(params.get("n")) });
-      return;
+      setIncoming({
+        ids: urlIds,
+        name:
+          sanitizeName(params.get("n")) ??
+          d.defaultFriendName(friends.length + 1),
+      });
     }
     updateUrl((p) => {
       p.delete("n");
@@ -83,7 +109,7 @@ export function TimetableApp() {
       else p.delete("s");
       if (!p.has("lang") && storedLang === "en") p.set("lang", "en");
     });
-  }, [hydrated, initialized, params, mineIds, storedLang]);
+  }, [hydrated, initialized, params, mineIds, storedLang, d, friends.length]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -94,15 +120,12 @@ export function TimetableApp() {
     (ids: string[]) => {
       const encoded = encodeSelection(ids);
       setStored(encoded || null);
-      // 공유받은 시간표를 보는 중에는 URL(상대 시간표)을 건드리지 않음
-      if (!shared) {
-        updateUrl((p) => {
-          if (encoded) p.set("s", encoded);
-          else p.delete("s");
-        });
-      }
+      updateUrl((p) => {
+        if (encoded) p.set("s", encoded);
+        else p.delete("s");
+      });
     },
-    [setStored, shared],
+    [setStored],
   );
 
   const toggle = useCallback(
@@ -118,19 +141,6 @@ export function TimetableApp() {
     [setMine],
   );
 
-  const leaveShared = useCallback(
-    (ids: string[]) => {
-      setStored(encodeSelection(ids) || null);
-      setShared(null);
-      updateUrl((p) => {
-        p.delete("n");
-        if (ids.length > 0) p.set("s", encodeSelection(ids));
-        else p.delete("s");
-      });
-    },
-    [setStored],
-  );
-
   const setLang = (next: "ko" | "en") => {
     setStoredLang(next);
     updateUrl((p) => {
@@ -139,10 +149,10 @@ export function TimetableApp() {
     });
   };
 
-  const setView = (next: "all" | "mine") => {
+  const setView = (next: "all" | "mine" | "friends") => {
     updateUrl((p) => {
-      if (next === "mine") p.set("view", "mine");
-      else p.delete("view");
+      if (next === "all") p.delete("view");
+      else p.set("view", next);
     });
     window.scrollTo({ top: 0 });
   };
@@ -205,8 +215,8 @@ export function TimetableApp() {
     d,
     sessions,
     mine,
-    shared: shared ? new Set(shared.ids) : null,
-    sharedName: shared?.name ?? null,
+    friends,
+    friendNames,
     conflicts,
     clock,
     toggle,
@@ -273,7 +283,7 @@ export function TimetableApp() {
             {d.tabAll}
           </Tab>
           <Tab active={view === "mine"} onClick={() => setView("mine")}>
-            {shared ? d.compareTitle : d.tabMine}
+            {d.tabMine}
             <span className="ml-1 inline-flex items-center gap-0.5 tabular-nums">
               {mine.size}
               {conflictCount > 0 && (
@@ -281,49 +291,20 @@ export function TimetableApp() {
               )}
             </span>
           </Tab>
+          <Tab active={view === "friends"} onClick={() => setView("friends")}>
+            {d.tabFriends}
+            {friends.length > 0 && (
+              <span className="ml-1 tabular-nums">{friends.length}</span>
+            )}
+          </Tab>
         </nav>
       </header>
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 py-4 [--header-h:6.25rem]">
-        {shared && (
-          <div className="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm sm:flex-row sm:items-center">
-            <p className="flex-1 text-amber-900">
-              <strong className="block">{d.sharedBy(shared.name)}</strong>
-              {d.sharedBanner(shared.name, shared.ids.length)}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  if (mineIds.length === 0 || window.confirm(d.replaceConfirm))
-                    leaveShared(shared.ids);
-                }}
-                className="rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-white hover:bg-amber-600"
-              >
-                {d.saveAsMine}
-              </button>
-              {mineIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => leaveShared([...mineIds, ...shared.ids])}
-                  className="rounded-lg border border-amber-400 bg-white px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100"
-                >
-                  {d.merge}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => leaveShared(mineIds)}
-                className="rounded-lg px-3 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100"
-              >
-                {d.backToMine}
-              </button>
-            </div>
-          </div>
-        )}
-
         {!hydrated ? (
           <div className="py-20" />
+        ) : view === "friends" ? (
+          <FriendsView onChange={setFriends} />
         ) : view === "mine" ? (
           <MineView onBrowse={() => setView("all")} onShare={openShare} />
         ) : (
@@ -370,6 +351,21 @@ export function TimetableApp() {
         onClose={() => closeModal("session")}
       />
       <ShareDialog open={shareOpen} onClose={() => closeModal("share")} />
+      <ImportDialog
+        incoming={incoming}
+        onChangeName={(name) =>
+          setIncoming((prev) => (prev ? { ...prev, name } : prev))
+        }
+        onSkip={() => setIncoming(null)}
+        onAdd={() => {
+          if (!incoming) return;
+          const name = sanitizeName(incoming.name);
+          if (!name) return;
+          setFriends(upsertFriend(friends, name, incoming.ids));
+          setIncoming(null);
+          setView("friends");
+        }}
+      />
     </ScheduleContext.Provider>
   );
 }
@@ -397,5 +393,77 @@ function Tab({
         <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-blue-600" />
       )}
     </button>
+  );
+}
+
+/** 공유 링크를 열었을 때: 공유받은 시간표에 추가할지 묻기 (내 시간표는 바뀌지 않음) */
+function ImportDialog({
+  incoming,
+  onChangeName,
+  onAdd,
+  onSkip,
+}: {
+  incoming: Incoming | null;
+  onChangeName: (name: string) => void;
+  onAdd: () => void;
+  onSkip: () => void;
+}) {
+  const { d, mine, friends } = useSchedule();
+  const overlap = incoming
+    ? incoming.ids.filter((id) => mine.has(id)).length
+    : 0;
+  const exists = incoming
+    ? friends.some((f) => f.name === incoming.name.trim())
+    : false;
+  return (
+    <Sheet
+      open={incoming !== null}
+      onClose={onSkip}
+      closeLabel={d.close}
+      title={<h2 className="text-lg font-bold">{d.importTitle}</h2>}
+      footer={
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={onSkip}
+            className="rounded-xl border border-zinc-200 py-3 text-sm font-semibold hover:bg-zinc-50"
+          >
+            {d.importSkip}
+          </button>
+          <button
+            type="button"
+            onClick={onAdd}
+            disabled={!incoming?.name.trim()}
+            className="rounded-xl bg-blue-600 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-40"
+          >
+            {exists ? d.importUpdate : d.importAdd}
+          </button>
+        </div>
+      }
+    >
+      {incoming && (
+        <div className="flex flex-col gap-4 text-sm">
+          <p className="text-zinc-700">{d.importDesc(incoming.ids.length)}</p>
+          <label className="flex flex-col gap-1">
+            <span className="font-semibold text-zinc-700">{d.importName}</span>
+            <input
+              value={incoming.name}
+              onChange={(e) => onChangeName(e.target.value.slice(0, 20))}
+              placeholder={d.importNamePlaceholder}
+              maxLength={20}
+              className="h-11 rounded-lg border border-zinc-200 px-3 focus:border-blue-500 focus:outline-none"
+            />
+          </label>
+          <p className="font-semibold text-emerald-700">
+            {d.importOverlap(overlap)}
+          </p>
+          {exists && (
+            <p className="text-xs text-zinc-500">
+              {d.importExists(incoming.name.trim())}
+            </p>
+          )}
+        </div>
+      )}
+    </Sheet>
   );
 }

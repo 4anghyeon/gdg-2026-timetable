@@ -14,7 +14,7 @@ import {
 import { sessionStatus } from "@/lib/use-event-clock";
 
 export function AllView() {
-  const { d, lang, sessions, mine, shared, clock } = useSchedule();
+  const { d, lang, sessions, mine, clock } = useSchedule();
   const [query, setQuery] = useState("");
   const [room, setRoom] = useState("all");
   const [level, setLevel] = useState("all");
@@ -32,7 +32,7 @@ export function AllView() {
   const visible = sessions.filter((s) => {
     if (room !== "all" && s.room !== room) return false;
     if (level !== "all" && s.level !== level) return false;
-    if (pickedOnly && !mine.has(s.id) && !shared?.has(s.id)) return false;
+    if (pickedOnly && !mine.has(s.id)) return false;
     if (!q) return true;
     return [s.title, s.name, s.affiliation, s.summary, ...s.fields].some((v) =>
       v?.toLocaleLowerCase().includes(q),

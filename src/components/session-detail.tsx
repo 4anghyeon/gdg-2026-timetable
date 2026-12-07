@@ -2,7 +2,11 @@
 
 import { ExternalIcon, WarnIcon } from "@/components/icons";
 import { useSchedule } from "@/components/schedule-context";
-import { FriendBadge, RoomBadge, StatusBadge } from "@/components/session-card";
+import {
+  FriendsLabel,
+  RoomBadge,
+  StatusBadge,
+} from "@/components/session-card";
 import { Sheet } from "@/components/sheet";
 import {
   formatMinutes,
@@ -19,7 +23,7 @@ export function SessionDetail({
   session: Session | null;
   onClose: () => void;
 }) {
-  const { d, lang, mine, shared, conflicts, toggle } = useSchedule();
+  const { d, lang, mine, conflicts, toggle } = useSchedule();
   const picked = session ? mine.has(session.id) : false;
   const conflict = session && picked ? conflicts.get(session.id) : undefined;
 
@@ -45,7 +49,7 @@ export function SessionDetail({
                   : `Floor ${roomFloor(session.room)}`}
               </span>
               <StatusBadge session={session} />
-              {shared?.has(session.id) && <FriendBadge />}
+              <FriendsLabel sessionId={session.id} />
             </div>
             <h2 className="text-lg leading-snug font-bold break-keep">
               {session.title}

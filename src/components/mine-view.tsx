@@ -13,10 +13,8 @@ export function MineView({
   onBrowse: () => void;
   onShare: () => void;
 }) {
-  const { d, lang, sessions, mine, shared, setMine } = useSchedule();
+  const { d, lang, sessions, mine, setMine } = useSchedule();
   const picked = sessions.filter((s) => mine.has(s.id));
-
-  if (shared) return <CompareView />;
 
   if (picked.length === 0) {
     return (
@@ -92,7 +90,12 @@ export function MineView({
             {i > 0 && <Transition from={picked[i - 1]} to={s} />}
             <li className="flex gap-3">
               <TimeColumn session={s} />
-              <SessionCard session={s} highlight={false} className="flex-1" />
+              <SessionCard
+                session={s}
+                highlight={false}
+                showFriends
+                className="flex-1"
+              />
             </li>
           </Fragment>
         ))}
@@ -129,74 +132,5 @@ function Transition({ from, to }: { from: Session; to: Session }) {
         )}
       </div>
     </li>
-  );
-}
-
-function CompareView() {
-  const { d, sessions, mine, shared, sharedName } = useSchedule();
-  const items = sessions.filter((s) => mine.has(s.id) || shared?.has(s.id));
-  const together = items.filter(
-    (s) => mine.has(s.id) && shared?.has(s.id),
-  ).length;
-
-  return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <div className="flex flex-wrap gap-2 text-xs">
-        <Legend
-          className="bg-emerald-100 text-emerald-800"
-          label={`${d.together} ${together}`}
-        />
-        <Legend className="bg-blue-100 text-blue-800" label={d.onlyMe} />
-        <Legend
-          className="bg-amber-100 text-amber-800"
-          label={d.onlyFriend(sharedName)}
-        />
-      </div>
-      {items.length === 0 ? (
-        <p className="py-16 text-center text-sm text-zinc-500">{d.mineEmpty}</p>
-      ) : (
-        <ol className="flex flex-col gap-2">
-          {items.map((s) => {
-            const me = mine.has(s.id);
-            const them = shared?.has(s.id);
-            const tag =
-              me && them
-                ? {
-                    label: d.together,
-                    className: "bg-emerald-100 text-emerald-800",
-                  }
-                : me
-                  ? { label: d.onlyMe, className: "bg-blue-100 text-blue-800" }
-                  : {
-                      label: d.onlyFriend(sharedName),
-                      className: "bg-amber-100 text-amber-800",
-                    };
-            return (
-              <li key={s.id} className="flex gap-3">
-                <div className="flex w-14 shrink-0 flex-col items-end gap-1 pt-3">
-                  <span className="text-sm font-bold tabular-nums">
-                    {s.start}
-                  </span>
-                  <span
-                    className={`rounded px-1 py-0.5 text-[10px] font-bold ${tag.className}`}
-                  >
-                    {tag.label}
-                  </span>
-                </div>
-                <SessionCard session={s} highlight={false} className="flex-1" />
-              </li>
-            );
-          })}
-        </ol>
-      )}
-    </div>
-  );
-}
-
-function Legend({ className, label }: { className: string; label: string }) {
-  return (
-    <span className={`rounded-md px-2 py-1 font-semibold ${className}`}>
-      {label}
-    </span>
   );
 }

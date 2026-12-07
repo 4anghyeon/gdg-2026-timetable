@@ -90,10 +90,16 @@ export function StatusBadge({ session }: { session: Session }) {
   return null;
 }
 
-export function FriendBadge() {
-  const { sharedName, d } = useSchedule();
+/** 이 세션을 고른 공유받은 시간표의 이름 ("민수님", "민수님 외 +1명") */
+export function FriendsLabel({ sessionId }: { sessionId: string }) {
+  const { friendNames, d } = useSchedule();
+  const names = friendNames.get(sessionId);
+  if (!names || names.length === 0) return null;
   return (
-    <span className="inline-flex max-w-32 items-center gap-1 truncate rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">
+    <span
+      title={names.join(", ")}
+      className="inline-flex max-w-40 items-center gap-1 truncate text-xs font-semibold text-amber-700"
+    >
       <svg
         viewBox="0 0 16 16"
         className="size-3 shrink-0"
@@ -102,7 +108,7 @@ export function FriendBadge() {
       >
         <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6a5 5 0 0 1 10 0H3z" />
       </svg>
-      {sharedName ?? d.sharedBy(null)}
+      {d.friendsLabel(names)}
     </span>
   );
 }
@@ -114,6 +120,8 @@ type Props = {
   showTime?: boolean;
   /** 선택/공유 상태 테두리 강조 (내 시간표처럼 전부 선택된 목록에서는 끔) */
   highlight?: boolean;
+  /** 이 세션을 고른 공유받은 시간표 이름 표시 */
+  showFriends?: boolean;
   className?: string;
 };
 
@@ -122,11 +130,11 @@ export function SessionCard({
   showRoom = true,
   showTime = false,
   highlight = true,
+  showFriends = false,
   className = "",
 }: Props) {
-  const { mine, shared, conflicts, clock, openDetail, d } = useSchedule();
+  const { mine, conflicts, clock, openDetail, d } = useSchedule();
   const picked = mine.has(session.id);
-  const friend = shared?.has(session.id) ?? false;
   const conflict = picked && conflicts.has(session.id);
   const status = sessionStatus(clock, session.startMin, session.endMin);
   const faded = status === "ended" && clock?.daysUntil === 0;
@@ -147,9 +155,7 @@ export function SessionCard({
       className={`group relative flex min-w-0 cursor-pointer gap-3 rounded-xl border bg-white p-3 text-left transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-blue-600 ${
         highlight && picked
           ? "border-blue-500 ring-1 ring-blue-500"
-          : highlight && friend
-            ? "border-amber-400"
-            : "border-zinc-200"
+          : "border-zinc-200"
       } ${faded ? "opacity-50" : ""} ${className}`}
     >
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -166,7 +172,7 @@ export function SessionCard({
             </span>
           )}
           <StatusBadge session={session} />
-          {friend && <FriendBadge />}
+          {showFriends && <FriendsLabel sessionId={session.id} />}
           {conflict && (
             <span className="inline-flex items-center gap-0.5 rounded-md bg-orange-100 px-1.5 py-0.5 text-xs font-bold text-orange-700">
               <WarnIcon className="size-3" />
