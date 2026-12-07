@@ -268,10 +268,7 @@ export function TimetableApp() {
             {d.share}
           </button>
         </div>
-        <nav
-          className="mx-auto flex max-w-7xl gap-1 px-4"
-          aria-label={d.appShort}
-        >
+        <nav className="mx-auto flex max-w-7xl gap-1" aria-label={d.appShort}>
           <Tab active={view === "all"} onClick={() => setView("all")}>
             {d.tabAll}
           </Tab>
