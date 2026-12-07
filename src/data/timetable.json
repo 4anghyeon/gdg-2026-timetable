@@ -1,0 +1,730 @@
+{
+  "source": "https://gdgincheon.dev/devfest2026/timetable/",
+  "updatedAt": "2026-12-05T08:24:07+09:00",
+  "syncedAt": "2026-12-07T08:46:28.861Z",
+  "rooms": [
+    {
+      "id": "104-105-106",
+      "color": "#4285f4"
+    },
+    {
+      "id": "204-205",
+      "color": "#ea4335"
+    },
+    {
+      "id": "102-103",
+      "color": "#f9ab00"
+    },
+    {
+      "id": "113",
+      "color": "#34a853"
+    },
+    {
+      "id": "107",
+      "color": "#202124"
+    },
+    {
+      "id": "110-111",
+      "color": "#7656c6"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s1",
+      "room": "104-105-106",
+      "start": "13:30",
+      "duration": 40,
+      "title": "AI 개발팀이 협업하는 방법",
+      "name": "김현",
+      "affiliation": "Sony Group / S.Ride / Driver App Engineer & AI Devops",
+      "level": "중급",
+      "fields": "AI Agent, Mobile(iOS), Mobile(Android)",
+      "summary": "AI 백엔드를 깃헙이나 지라 포털 페이지를 통해서 개발팀과 협업하게 하고 각 인간 작업자가 작업한 내용이 다른 업무에도 컨텍스트를 제공할수 있게 하는 환경을 구현했습니다",
+      "description": "각 구성원이 각자 AI를 통해 작업을 하게 되면 각 개인의 생산성은 향상 되지만 팀전체의 생산성을 정확히 비례해서 늘어나지 않습니다.  이유는 각 개인이 AI를 통해 결정한 과정이 팀 전체의 컨텍스트가 되지못하기 때문입니다\n이문제를 해결하려고 노력하고 있습니다",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s1.jpg",
+      "pending": null,
+      "en": {
+        "title": "How AI Development Teams Collaborate",
+        "fields": "AI Agents, Mobile (iOS), Mobile (Android)",
+        "summary": "I built a way for an AI backend to work with developers through GitHub and Jira, so that work done by each person can also provide context for other tasks.",
+        "description": "When team members work independently with AI, their individual productivity goes up, but the whole team's productivity doesn't rise at the same rate. That's because the decisions each person makes with AI don't become shared context for the team. I'm working on a way to solve that.",
+        "level": "Intermediate"
+      }
+    },
+    {
+      "id": "s10",
+      "room": "102-103",
+      "start": "13:30",
+      "duration": 40,
+      "title": "What's new in Android",
+      "name": "이현우",
+      "affiliation": "Viva Republica(Toss) Android Developer",
+      "level": "중급",
+      "fields": "Mobile(Android)",
+      "summary": "Android Dev Summit등을 비롯하여 올해 하반기에 나온 안드로이드 신규 변경사항들을 톺아봅니다",
+      "description": "Android Dev Summit등을 비롯하여 올해 하반기에 나온 안드로이드 신규 변경사항들을 톺아봅니다",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s10.jpg",
+      "pending": null,
+      "en": {
+        "title": "What's new in Android",
+        "fields": "Mobile (Android)",
+        "summary": "A closer look at the latest Android changes from the second half of the year, including announcements from Android Dev Summit.",
+        "description": "A closer look at the latest Android changes from the second half of the year, including announcements from Android Dev Summit.",
+        "level": "Intermediate"
+      }
+    },
+    {
+      "id": "s15",
+      "room": "113",
+      "start": "13:30",
+      "duration": 40,
+      "title": "AI로 사람의 마음을 얻는 법: 개발자 덕후의 4,500명 커뮤니티 경영기",
+      "name": "신기석",
+      "affiliation": "넷마블 네오 밸런스 디자이너",
+      "level": "누구나",
+      "fields": "AI Agent, 게임, 기획/PM, 커리어/DevRel",
+      "summary": "많은 사람이 무언가를 알기 위해 AI를 씁니다. 저는 사람의 마음을 얻기 위해 AI를 썼습니다.",
+      "description": "저는 모든 사람의 인생이 특별하다고 믿는 개발자 덕후입니다. 게임을 만든 거장의 이야기도, 입사 2주 차 신입의 이야기도 똑같이 들을 가치가 있다고 생각해 게임 개발자 커뮤니티 Game Insight Night를 운영하고 있습니다. 2024년 6월 첫 온라인 발표 이후 110주 넘게 거의 매주 \"망해도 되는 발표\"를 이어 와, 200번이 넘는 발표가 열렸습니다. 150번 넘게 멤버가 직접 무대에 섰고, 예정된 세션까지 더하면 명사 초청도 50번을 넘습니다.\n\n하지만 처음에는 섭외 메일 70통을 보내야 겨우 한 명이 답했고, 커뮤니티가 커질수록 멤버들의 질문과 부탁을 하나하나 챙기기 어려워졌습니다. 본업이 있는 한 사람이 감당하기에는 벅찬 일이었습니다.\n\n지금은 AI 비서의 도움으로 4,500명 커뮤니티를 경영하며, 멤버들의 발표와 고민을 함께 나누고 『크로노 트리거』, 『카운터 스트라이크』, 『히어로즈 오브 마이트 앤 매직 3』를 만든 개발자들을 모셔 왔습니다. 제가 AI를 쓴 방법은 단순합니다. 명사든 멤버든, 모든 일을 \"어떻게 하면 이 사람에게 닿을까\"를 기준으로 맡겼습니다.\n\n- 잊지 않고 답하기: 누군가 질문을 던지면 AI를 외부 뇌 삼아 기록하고, 챙기고, 끝까지 답하기\n- 상대를 알기: 초청할 개발자가 자랑스러워하는 것을 찾고, 멤버들이 정말 궁금해하는 것을 모으기\n- 마음에 닿게 쓰기: 그가 만든 문장과 내 기억을 담은 편지, 발표하는 멤버가 돋보이는 공지 쓰기\n- 기쁘게 하기: 초청 전 작품 공부 세미나, 멤버들의 질문을 담은 인터뷰, 멤버들의 마음을 모은 감사 편지\n\n그리고 AI가 틀렸던 순간들을 통해, 진심과 판단은 왜 끝까지 사람이 맡아야 하는지도 이야기합니다.\n\nAI가 많은 일을 대신할수록 사람을 응대하고 기쁘게 하는 일은 더 중요해집니다. AI를 사람에게 닿는 도구로 쓰는 법을 나누고 싶습니다.\n\n[목차]\n1. 왜: 모든 사람의 인생은 특별하다 — 개발자 덕후, 망해도 되는 발표, 70통에 1명\n2. 어떻게: 잊지 않고 답하기 / 상대를 알기 / 마음에 닿게 쓰기 / 기쁘게 하기\n3. 그래서: AI가 틀린 순간들, 끝까지 사람이 맡는 일",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s15.jpg",
+      "pending": null,
+      "en": {
+        "title": "Using AI to Win People Over: How a Developer Runs a 4,500-Member Community",
+        "fields": "AI Agents, Games, Product Planning and Management, Careers/DevRel",
+        "summary": "Many people use AI to find things out. I used it to win people over.",
+        "description": "I'm a developer and a fan who believes everyone's life is special. The story of a game development legend is just as worth hearing as the story of someone two weeks into their first job. That belief led me to run Game Insight Night, a community for game developers. Since our first online talk in June 2024, we've held a nearly weekly series of talks where it's okay to fail. Over more than 110 weeks, we've hosted more than 200 talks. Members have taken the stage more than 150 times, and our invited guest sessions, including scheduled ones, now number more than 50.\n\nAt first I had to send 70 invitations to get one reply. As the community grew, I could no longer keep up with every question and request. It was too much for one person with a day job.\n\nWith help from an AI assistant, I now run a community of 4,500 people. We share members' talks and concerns, and we've hosted the developers behind Chrono Trigger, Counter-Strike, and Heroes of Might and Magic III. My rule for giving work to AI is simple: whether it's a guest or a member, everything starts with asking how I can reach that person.\n\n• Remember to follow up: use AI as an external memory to record questions, keep track of them, and make sure they get an answer.\n• Get to know the person: learn what invited developers are proud of and gather what members genuinely want to ask.\n• Write something personal: send invitations that quote a guest's work and connect it to your own memories, and write announcements that give members their moment in the spotlight.\n• Do something they'll enjoy: study a guest's work in a seminar before inviting them, interview them with questions from members, and collect members' thoughts in a thank-you letter.\n\nI'll also share where AI got things wrong and why sincerity and judgment still belong with people. As AI takes on more work, how we respond to people and bring them joy matters even more. I want to share how I've used AI to reach people.\n\nOutline\n1. Why: Everyone has a story worth telling. How our low-pressure talks began, and how 70 emails got one reply.\n2. How: Follow up, get to know people, write personally, and do something they'll enjoy.\n3. What I learned: Where AI got it wrong, and the work people still need to do.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s20",
+      "room": "107",
+      "start": "13:30",
+      "duration": 40,
+      "title": "AI빌더를 위한 웹개발 101 : 코드는 AI가 선택은 내가",
+      "name": "이종훈",
+      "affiliation": "GDG Incheon Organizer, Microsoft MVP",
+      "level": "누구나",
+      "fields": "AI Agent, Web(Front-end), Web(Backend)",
+      "summary": null,
+      "description": "AI에게 “이런 서비스 만들어줘”라고 하면 코드가 나오는 시대입니다. 그런데 막상 만들다 보면 낯선 질문이 쏟아집니다. 프론트엔드와 백엔드는 왜 나눌까요? 데이터는 어디에 저장하고, 로그인은 어떻게 붙여야 할까요? 내 컴퓨터에서 잘 돌아가는 서비스를 다른 사람도 쓰게 하려면 무엇이 필요할까요?\n\n이 발표에서는 AI로 웹 서비스를 만들고 싶은 분들을 위해 브라우저, 서버, 데이터베이스가 어떻게 연결되는지부터 배포와 인증의 기본까지 살펴봅니다. 코드를 직접 작성하는 문법 수업보다는, AI가 제안한 내용을 이해하고 내 서비스에 맞는 선택을 하는 데 초점을 맞춥니다.\n\nAI가 만든 결과를 보며 “일단 되니까 괜찮겠지” 하고 넘어가는 대신, 무엇을 확인하고 어떤 질문을 더 해야 하는지 함께 짚어보겠습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s20.jpg",
+      "pending": null,
+      "en": {
+        "title": "Web Development 101 for AI Builders: AI Writes the Code, You Make the Choices",
+        "fields": "AI Agents, Web (Front End), Web (Back End)",
+        "description": "You can now ask AI to build a service and get code back. Once you start building, the unfamiliar questions come fast. Why split the front end and back end? Where should the data live? How do you add sign-in? What does it take to make something that works on your computer available to other people?\n\nFor anyone who wants to build a web service with AI, we'll cover how browsers, servers, and databases connect, then look at deployment and authentication. The emphasis is on understanding what AI proposes and making decisions that suit your service.\n\nWhen AI produces something that seems to work, we'll look at what to verify and what questions to ask next.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s30",
+      "room": "110-111",
+      "start": "13:30",
+      "duration": 90,
+      "title": "꼬리까지 꽉 찬 Agent Memory: Google ADK × MongoDB Atlas로 붕어빵 에이전트 굽기",
+      "name": "정보현",
+      "affiliation": "MongoDB 후원 연사",
+      "level": "입문",
+      "fields": "AI Agent, Data",
+      "summary": "Google ADK와 Gemini로 만든 붕어빵 에이전트에 MongoDB Atlas로 기억을 더해 봅니다.",
+      "description": "\"지난주 퇴근길에 먹은 슈크림 붕어빵, 어디였더라?\" 사람에게는 쉬운 질문이지만, 대화가 끝나면 모든 것을 잊는 에이전트에게는 어려운 질문입니다.\n\n이 세션에서는 Google ADK와 Gemini로 붕어빵 방문 기록과 맛 평가, 취향을 기억하는 에이전트를 직접 만들며 Agent Memory 설계 방법을 익힙니다. 에이전트의 기억은 단기와 장기라는 생애주기, 일화·의미·절차라는 내용 유형에 따라 저장하는 곳과 꺼내는 방법이 달라집니다. Google ADK의 MongoDB 통합을 기반으로, 기억마다 알맞은 저장 구조와 검색 방법(정확 조회, 하이브리드 검색, 지리 검색, 집계)을 하나씩 연결해 봅니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s30-ea24c410.webp",
+      "pending": null,
+      "en": {
+        "title": "Agent Memory Filled to the Tail: Baking a Bungeoppang Agent with Google ADK and MongoDB Atlas",
+        "fields": "AI Agents, Data",
+        "summary": "Add memory with MongoDB Atlas to a bungeoppang agent built with Google ADK and Gemini.",
+        "description": "“Where was that custard-filled bungeoppang I ate on my way home from work last week?” That's easy enough for a person to answer, but hard for an agent that forgets everything when the conversation ends.\n\nWe'll use Google ADK and Gemini to build an agent that remembers visits to shops selling bungeoppang, the fish-shaped pastry, along with taste ratings and preferences. The way an agent stores and retrieves memories depends on how long they should last and what they contain: episodes, facts, or procedures. Using the Google ADK integration with MongoDB, we'll connect the right storage and retrieval methods to each kind of memory, including exact lookup, hybrid search, geospatial search, and aggregation.",
+        "level": "Beginner"
+      }
+    },
+    {
+      "id": "s32",
+      "room": "204-205",
+      "start": "13:30",
+      "duration": 40,
+      "title": "Solar Works가 일하는 법",
+      "name": "주상원",
+      "affiliation": "업스테이지 Solar Works TPM",
+      "level": "",
+      "fields": "Upstage, Solar Works",
+      "summary": null,
+      "description": "",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s32-19128d22.webp",
+      "pending": null,
+      "en": {
+        "title": "How the Solar Works Team Works",
+        "fields": "Upstage, Solar Works"
+      }
+    },
+    {
+      "id": "s3",
+      "room": "113",
+      "start": "14:20",
+      "duration": 40,
+      "title": "컨설턴트 관점으로 개발하기 : Gemini 3.8 Live로 만든 나만의 영어 서비스",
+      "name": "변성윤",
+      "affiliation": "카일스쿨, Cloud GDE",
+      "level": "누구나",
+      "fields": "AI Agent, Cloud/Infra, Data, ML/AI, 기획/PM",
+      "summary": "코딩이 아닌 문제 정의에서 출발해, 논리적인 구조로 AI를 굴려 서비스를 완성하는 과정을 공유합니다.",
+      "description": "이 발표는 코딩 실력 대신 '컨설턴트처럼 문제를 구조화하고 명세로 AI를 통제하는 작업 습관'을 어떻게 적용하는지 공유합니다. 영어 서비스를 만들게 된 계기부터 프로토타입을 빠르게 개발한 후 개선한 이야기, 에이전트를 활용한 개발 방식(폴더 구조, 작업 흐름)부터 저만 쓰기 위한 배포 방식, Gemini 3.8 Live 등 비개발자도 바로 적용할 수 있는 내용을 공유드릴 예정이에요.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s3.jpg",
+      "pending": null,
+      "en": {
+        "title": "Build Like a Consultant: My English-Learning Service with Gemini 3.8 Live",
+        "fields": "AI Agents, Cloud/Infrastructure, Data, ML/AI, Product Planning and Management",
+        "summary": "I'll show how defining the problem first and giving AI a clear structure helped me build a service.",
+        "description": "This talk shares work habits anyone can use: structure problems like a consultant, then guide AI with clear specifications. I'll explain why I built an English-learning service, how I prototyped and improved it, how I organized folders and workflows for agent-assisted development, and how I deployed it for personal use. I'll also cover Gemini 3.8 Live and examples you can try without a development background.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s7",
+      "room": "107",
+      "start": "14:20",
+      "duration": 40,
+      "title": "지어낸 답이 만점을 받았습니다: ADK로 LLM Judge 채점하기",
+      "name": "이봉호",
+      "affiliation": "Kurly 데이터서비스개발 트라이브 리더",
+      "level": "중급",
+      "fields": "AI Agent, ML/AI",
+      "summary": "검색 한 번 없이 지어낸 답이 LLM Judge에게 만점을 받았습니다. 그 원인을 끝까지 추적한 디버깅기입니다.",
+      "description": "에이전트를 평가할 때 LLM-as-a-Judge는 이제 기본값입니다. 그런데 도구를 한 번도 호출하지 않고 기억으로만 지어낸 답이, 성실하게 검색하고 답한 에이전트와 똑같이 만점을 받는다면 그 점수를 믿을 수 있을까요?\n이 세션은 Google ADK Evaluation으로 직접 돌린 실험을 버그 리포트처럼 따라갑니다. 범인으로 에이전트를 의심했다가, Judge를 의심했다가, 두 번 틀린 끝에 진짜 원인에 닿습니다. 최종 응답 점수와 tool trajectory 점수는 왜 어긋나는지, pointwise로는 안 보이던 편향이 pairwise에서는 왜 드러나는지, 그리고 Judge 자신은 누가 채점해야 하는지를 다룹니다.\n돌아가실 때는 응답, 풀이 과정, Judge를 함께 검증하는 평가 구성 하나를 가져가실 수 있습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s7.jpg",
+      "pending": null,
+      "en": {
+        "title": "A Made-Up Answer Got Full Marks: Grading an LLM Judge with ADK",
+        "fields": "AI Agents, ML/AI",
+        "summary": "An answer made up without a single search earned full marks from an LLM judge. Here's how I tracked down the cause.",
+        "description": "LLM-as-a-judge has become the default way to evaluate agents. But can you trust the score when an answer made up from memory, without a single tool call, gets the same full marks as an answer backed by a careful search?\nIn this session, we'll follow an experiment I ran with Google ADK Evaluation as if it were a bug report. First I suspected the agent, then the judge. Both guesses were wrong. We'll look at why final response and tool trajectory scores diverge, why pairwise evaluation reveals bias that pointwise evaluation misses, and who should grade the judge itself.\nYou'll leave with an evaluation setup that checks the response, the steps taken to produce it, and the judge together.",
+        "level": "Intermediate"
+      }
+    },
+    {
+      "id": "s8",
+      "room": "204-205",
+      "start": "14:20",
+      "duration": 40,
+      "title": "AI를 동료로 활용하는 개발환경 모루. 넌 왜 만들었니?",
+      "name": "권태환",
+      "affiliation": "GDG Android Organizer",
+      "level": "누구나",
+      "fields": "AI Agent",
+      "summary": "AI와 함께 일할 공간인 모루, 모루코어를 소개합니다.",
+      "description": "AI Agent를 직접 만들어 활용하는 모루. 모루에 대해 설명합니다. 단순히 모루코어를 소개하는것이 아닌 모루 코어를 어떤 생각으로 만들었으며, 어떤 시행착오를 경험하였는지를 공유합니다. 진짜 나만의 에이전트가 필요할까?에 대해 고민해보신 분들에게 같이 이야기해보면 좋을것 같습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s8-804e4c29.png",
+      "pending": null,
+      "en": {
+        "title": "Why I Built Moru, a Development Environment with AI as a Teammate",
+        "fields": "AI Agents",
+        "summary": "Meet Moru and Moru Core, a workspace built for working alongside AI.",
+        "description": "Moru lets you build and use your own AI agents. Along with introducing Moru Core, I'll explain the thinking behind it and what I learned through trial and error. If you've wondered whether you really need an agent of your own, let's talk about it.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s11",
+      "room": "102-103",
+      "start": "14:20",
+      "duration": 40,
+      "title": "오디오 AI 어디까지 왔을까? - 게임 회사에서 AI 서비스 만든 썰",
+      "name": "조남현",
+      "affiliation": "VARCO Sound PO, NC AI",
+      "level": "누구나",
+      "fields": "ML/AI, 게임, 사운드",
+      "summary": "VARCO Sound 서비스 개발기",
+      "description": "VARCO Sound 서비스 개발기, 초심자도 이해할 수 있는 오디오 AI 이야기",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s11.jpg",
+      "pending": null,
+      "en": {
+        "title": "How Far Has Audio AI Come? Building an AI Service at a Game Company",
+        "fields": "ML/AI, Games, Audio",
+        "summary": "The story of building VARCO Sound.",
+        "description": "How we built VARCO Sound, with an introduction to audio AI for newcomers.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s17",
+      "room": "104-105-106",
+      "start": "14:20",
+      "duration": 40,
+      "title": "30만 채널 크리에이터가 본 AI: 2026에서 2027로, AI가 일을 가져간 뒤 남는 것",
+      "name": "최원준",
+      "affiliation": "AI 크리에이터",
+      "level": "누구나",
+      "fields": "AI Agent, 커리어/DevRel, 셀프 브랜딩·커뮤니티",
+      "summary": "에이전트에게 회사 운영을 맡기고, 그 시간에 채널과 커뮤니티를 키워 온 1인 빌더의 AI 활용기",
+      "description": "AI가 일을 대신하는 속도가 빨라지면서, 이제 질문은 “AI로 무엇을 할 수 있나”에서 “AI가 일을 가져간 뒤 나는 무엇을 쌓아야 하나”로 바뀌고 있습니다. 2026년 AI의 큰 흐름을 짚은 뒤, 제가 그 흐름 안에서 직접 해 본 것들을 이야기합니다.\n\n1. 2026년 AI, 세 가지 변화: 모델 상향 평준화 · 상시 에이전트 · 누구나 전문가처럼 말하는 시대\n2. 에이전트에게 회사를 맡기다: 상시 운영 에이전트와 위키 → 인사이트 파이프라인\n3. Threads에서 배운 것: 팔로우를 부르는 CTA · 직접 만든 훅 · 페르소나 계정\n4. 2027년, AI는 어디로 가는가: 수학·과학 난제와 신약 개발에서 시작될 돌파\n5. 결국 남는 건 사람: 정보가 넘칠수록 진짜 정보는 커뮤니티에서 나온다",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s17.jpg",
+      "pending": null,
+      "en": {
+        "title": "AI from 2026 to 2027: What Remains After AI Takes the Work? A Creator's View from a Channel of 300,000",
+        "fields": "AI Agents, Careers/DevRel, Personal Branding and Community",
+        "summary": "How one solo builder put agents in charge of company operations and used the time to grow a channel and a community.",
+        "description": "As AI takes on more work, the question is shifting from what we can do with AI to what we should build for ourselves once AI takes over some of our work. I'll review the major AI trends of 2026 and share what I tried firsthand.\n\n1. Three changes in 2026: high-performing models are becoming the norm, agents run around the clock, and anyone can sound like an expert.\n2. Letting agents run the company: always-on operations and a pipeline that turns wiki entries into insights.\n3. Lessons from Threads: calls to action that earn follows, hooks I wrote myself, and persona accounts.\n4. Where AI goes in 2027: breakthroughs that could start with hard problems in math and science and with drug discovery.\n5. People are what remain: when information is everywhere, communities are where you find what matters.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s2",
+      "room": "104-105-106",
+      "start": "15:10",
+      "duration": 40,
+      "title": "Agent로 비지니스를 성장시키기 위한 준비물 3가지",
+      "name": "정민수",
+      "affiliation": "AI Solution Engineer / ThinkingAI",
+      "level": "누구나",
+      "fields": "AI Agent, Data, ML/AI, 기획/PM",
+      "summary": "이제, 프로덕트가 아닌 에이전트를 분석 합니다",
+      "description": "사내에서 마구 배포되는 에이전트를 평가하고 관리하고 에이전트의 최종 ROI까지 분석하는 AI observability 프로덕트 개발기",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s2.jpg",
+      "pending": null,
+      "en": {
+        "title": "Three Essentials for Growing Your Business with Agents",
+        "fields": "AI Agents, Data, ML/AI, Product Planning and Management",
+        "summary": "It's time to analyze agents as well as products.",
+        "description": "How we built an AI observability product to evaluate and manage the growing number of agents deployed across our company, and measure their ultimate return on investment.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s4",
+      "room": "107",
+      "start": "15:10",
+      "duration": 40,
+      "title": "2인 스타트업 바이브코딩 생존기",
+      "name": "서경빈",
+      "affiliation": "PASoft, CTO",
+      "level": "입문",
+      "fields": "AI Agent, Web(Front-end), Web(Backend), Cloud/Infra, Data",
+      "summary": "바이브 코딩으로 창업부터 투자,그리고 그 뒷이야기..",
+      "description": "실제 서비스를 운영하면서 겪은 바이브 코딩 관련 사건,사고 또는 느낀점등을 요약해서 발표하고자 합니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s4.jpg",
+      "pending": null,
+      "en": {
+        "title": "How a Two-Person Startup Survived on Vibe Coding",
+        "fields": "AI Agents, Web (Front End), Web (Back End), Cloud/Infrastructure, Data",
+        "summary": "The story of building a company and raising investment with vibe coding, and what happened next.",
+        "description": "I'll share what went right, what went wrong, and what I learned from using vibe coding while running a real service.",
+        "level": "Beginner"
+      }
+    },
+    {
+      "id": "s13",
+      "room": "102-103",
+      "start": "15:10",
+      "duration": 40,
+      "title": "Dart와 Flutter로 끝내는 AI 에이전트 개발: ADK Dart 소개와 실전 활용기",
+      "name": "박제창",
+      "affiliation": "GDE Dart-Flutter, GDG Golang Korea, Flutter Seoul",
+      "level": "고급",
+      "fields": "AI Agent, Mobile(Flutter), ML/AI",
+      "summary": "순수 Dart와 Flutter만으로 멀티 에이전트 오케스트레이션, MCP 연동, 에이전트 UI까지 구축하는 adk_dart 패키지 생태계를 소개합니다.",
+      "description": "AI 에이전트 생태계는 빠르게 발전하고 있지만, 대부분의 에이전트 프레임워크가 Python이나 TypeScript에 집중되어 있어 Dart 및 Flutter 개발자가 에이전트를 도입하려면 별도의 백엔드 스택을 구성해야 하는 번거로움이 있었습니다.\n\n이 세션에서는 Agent Development Kit (ADK) 아키텍처를 Dart 네이티브 환경으로 이식한 오픈소스 프로젝트 adk_dart와 관련 패키지 생태계를 소개합니다.\n\n[주요 다루는 내용]\n\n1. 왜 ADK Dart인가?: 정적 타입 시스템과 비동기 스트림(Stream<Event>)을 활용한 코드 중심(Code-First) 에이전트 런타임 설계\n2. 코어 아키텍처 & ADK 2.0 워크플로우: LlmAgent, 계층형 멀티 에이전트(Sequential, Parallel, Loop), 그리고 DAG 기반의 선언적 Workflow 스케줄링\n3. 도구 생태계와 MCP 연동: FunctionTool, OpenAPI뿐만 아니라 adk_mcp를 통한 원격/로컬 MCP(Model Context Protocol) 서버 연결 및 A2A(Agent-to-Agent) 프로토콜 활용\n4. CLI부터 Flutter 멀티플랫폼·온디바이스까지:",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s13.jpg",
+      "pending": null,
+      "en": {
+        "title": "Build AI Agents with Dart and Flutter: An Introduction to ADK Dart",
+        "fields": "AI Agents, Mobile (Flutter), ML/AI",
+        "summary": "Meet the adk_dart ecosystem for building multi-agent orchestration, MCP integrations, and agent UIs using Dart and Flutter alone.",
+        "description": "The AI agent ecosystem is moving quickly, but most frameworks focus on Python or TypeScript. Dart and Flutter developers have often needed a separate backend stack to add agents to their apps.\n\nThis session introduces adk_dart, an open-source project that brings the Agent Development Kit (ADK) architecture to native Dart, along with its ecosystem of packages.\n\nTopics include:\n\n1. Why ADK Dart? Designing a code-first agent runtime with static types and asynchronous streams (Stream<Event>).\n2. Core architecture and ADK 2.0 workflows: LlmAgent, hierarchical multi-agent patterns (Sequential, Parallel, and Loop), and declarative DAG-based workflow scheduling.\n3. Tools and MCP integration: FunctionTool, OpenAPI, local and remote Model Context Protocol servers through adk_mcp, and Agent-to-Agent (A2A) protocol support.\n4. From the CLI to multiplatform and on-device Flutter.",
+        "level": "Advanced"
+      }
+    },
+    {
+      "id": "s18",
+      "room": "113",
+      "start": "15:10",
+      "duration": 40,
+      "title": "Why generalists don't exist",
+      "name": "강주안",
+      "affiliation": "Microsoft - Senior Software Engineer",
+      "level": "중급",
+      "fields": "AI Agent, Web(Front-end), ML/AI, 기획/PM, 디자인, 커리어/DevRel",
+      "summary": "하나만 아주 잘 해도 될까? 하나라도 아주 잘 해야 할까? 고민하는 분들께 인사이트를 드릴 수 있는 경험들을 공유합니다.",
+      "description": "일을 잘 하는 사람은 어떤 사람일까요?\n\n이미 완성이 된 I자형 인재들을 보고 있자니 나도 얼른 전문 분야를 정해야 하나 싶었을 때가 있었지만, 또 너무 일찍이 니치해지는 게 아닐까 걱정했던 시절도 있었던 것 같습니다. \n\n\"걔는 다 잘 해\"라는 말은 곧 \"뭘 해도 고만고만해\"로 들릴 때가 있고, \n\"___ 하면 이 엔지니어지\"는 어쩔 때 \"___ 말고 할 줄 아는 게 없는 사람\"처럼 느껴질 때도 있습니다. \n\n특히 AI가 일의 방식과 역할의 경계를 완전히 바꾸면서 주니어, 시니어 상관 없이 방향성에 혼란이 온 지금, 분명 일 잘 하는 사람들에게 보이는 다양한 특징들이 있습니다. 결국 성공적인 10x 엔지니어는 자기만의 무언가가 명확히 있었지만, 그게 제너럴리즘과 스페셜리즘의 차이에서 보이는 것들은 아니였습니다. 어느새 시니어를 지나 principal 레벨을 목전에 두고 있는 제가 지내면서 봐온 고밸류 인재상, AI가 가져온 추구미의 변화, 그리고 어찌저찌 탑티어 레이팅을 한 번도 놓친 적 없는 지독한 제너럴리스트인 저의 이야기를 나눠보고자 합니다. ",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s18.jpg",
+      "pending": null,
+      "en": {
+        "title": "Why generalists don't exist",
+        "fields": "AI Agents, Web (Front End), ML/AI, Product Planning and Management, Design, Careers/DevRel",
+        "summary": "Is it enough to be great at one thing? Do you have to be great at at least one thing? I'll share experiences that may help you think through those questions.",
+        "description": "What does it mean to be good at your job?\n\nSeeing people who had already become deep specialists made me wonder whether I needed to pick a specialty fast. I also worried about narrowing my focus too early.\n\n“She's good at everything” can sound like “she's average at everything.” And “he's the go-to engineer for this” can sometimes sound like “it's the only thing he can do.”\n\nAI is changing how we work and blurring the lines between roles. Both junior and senior engineers are wondering which direction to take. Effective engineers do share some traits, and the successful 10x engineers I've met all brought something distinctive. It wasn't a matter of being a specialist or a generalist. Now that I'm thinking about the step from senior to principal, I'll share what I've seen in high-performing people, how AI is changing the skills we aspire to, and what I've learned as a stubborn generalist who's somehow never missed a top-tier rating.",
+        "level": "Intermediate"
+      }
+    },
+    {
+      "id": "s25",
+      "room": "204-205",
+      "start": "15:10",
+      "duration": 40,
+      "title": "Product Engineer vs. Infrastructure Engineer: AI 시대의 역할 재편",
+      "name": "허소영",
+      "affiliation": "Netflix Software Engineer",
+      "level": "입문",
+      "fields": "AI Agent, Web(Backend), Cloud/Infra, 커리어/DevRel",
+      "summary": "프로덕트 엔지니어와 인프라 엔지니어는 어떤 문제를 해결하는 사람들일까요? 두 엔지니어링 영역의 차이와 AI가 각 역할의 책임, 전문성, 경쟁력을 어떻게 바꾸고 있는지 살펴봅니다.",
+      "description": "소프트웨어 엔지니어라는 하나의 이름 아래에는 서로 다른 문제를 해결하는 다양한 엔지니어가 존재합니다. 그중 프로덕트 엔지니어와 인프라 엔지니어는 무엇을 만들고, 누구를 위해 일하며, 어떤 기술적 의사결정을 내리는지에서 서로 다른 특성을 가지고 있습니다.\n\n프로덕트 엔지니어는 사용자와 비즈니스의 문제를 제품과 기능으로 해결하는 데 집중하고, 인프라 엔지니어는 이러한 제품이 안정적이고 효율적으로 개발, 실행, 확장될 수 있는 기반을 만드는 데 집중합니다. 하지만 실제 개발 환경에서는 두 영역이 긴밀하게 연결되어 있으며 그 경계 또한 항상 명확하지는 않습니다.\n\n여기에 AI가 등장하면서 엔지니어링의 역할은 또 한 번 변화하고 있습니다.\n\nAI가 기능 구현과 반복적인 개발 작업을 지원하게 되면 프로덕트 엔지니어는 어떤 문제에 더 집중하게 될까요? 더 많은 코드와 서비스가 빠르게 만들어지는 환경에서 인프라 엔지니어는 어떤 시스템과 개발 환경을 설계하고 책임져야 할까요? AI Agent가 개발 과정의 새로운 협업 주체로 등장하면서 두 영역의 관계는 어떻게 달라질까요?\n\n이번 발표에서는 프로덕트 엔지니어링과 인프라 엔지니어링의 목적, 책임, 기술적 의사결정의 차이부터 살펴보고, AI가 각 영역의 업무와 요구 역량을 어떻게 변화시키는지 이야기하고자 합니다.\n\n특히 AI 시대에 시스템 설계, 운영 안정성, 개발자 생산성, 플랫폼 추상화와 같은 역량이 어떤 가치를 갖게 되는지, 그리고 인프라와 프로덕트의 경계에서 새롭게 등장하는 엔지니어링 과제는 무엇인지 생각해 봅니다.\n\n궁극적으로 AI가 무엇을 대신할 수 있는가를 넘어, 각 엔지니어가 앞으로 어떤 문제를 더 잘 해결해야 하는가에 대한 이야기를 나누고자 합니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s25.jpg",
+      "pending": null,
+      "en": {
+        "title": "Product Engineer vs. Infrastructure Engineer: How AI Is Reshaping the Roles",
+        "fields": "AI Agents, Web (Back End), Cloud/Infrastructure, Careers/DevRel",
+        "summary": "What problems do product and infrastructure engineers solve? We'll compare the roles and explore how AI is changing their responsibilities, expertise, and competitive edge.",
+        "description": "Software engineers solve many kinds of problems. Product and infrastructure engineers differ in what they build, who they build it for, and the technical decisions they make.\n\nProduct engineers solve user and business problems through products and features. Infrastructure engineers build the foundations that let those products be developed, run, and scale reliably and efficiently. In practice, the two areas are closely linked and their boundaries aren't always clear.\n\nAI is changing both roles again. If AI handles more feature implementation and repetitive development work, which problems should product engineers focus on? As teams produce more code and services faster, what systems and development environments should infrastructure engineers design and own? What happens to the relationship between the roles when AI agents become a new kind of collaborator?\n\nWe'll look at the goals, responsibilities, and technical decisions of both roles, and how AI is changing the work and the skills each one needs.\n\nWe'll also consider the value of system design, operational reliability, developer productivity, and platform abstraction in the AI era, along with new challenges at the boundary between infrastructure and product.\n\nUltimately, we'll ask which problems engineers should get better at solving as AI takes on more of the work.",
+        "level": "Beginner"
+      }
+    },
+    {
+      "id": "s28",
+      "room": "110-111",
+      "start": "15:10",
+      "duration": 90,
+      "title": "AI 시대를 여행하는 히치하이커를 위한 안내서",
+      "name": "지주영",
+      "affiliation": "AI DevX, Google DeepMind",
+      "level": "누구나",
+      "fields": "AI Agent, ML/AI",
+      "summary": "Gemma로 시작하는 LLM부터 Agent까지",
+      "description": "AI라는 거대한 우주 속에서 길을 잃지 않는 방법! 구글의 오픈 모델 Gemma를 통해 대형 언어모델의 기본 원리부터 자율적으로 문제를 해결하는 Agent 개념까지 차근차근 짚어봅니다. 이론에 그치지 않고 흥미진진한 라이브 데모와 함께 실무 감각을 익혀보세요.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s28.jpg",
+      "pending": null,
+      "en": {
+        "title": "The Hitchhiker's Guide to the AI Era",
+        "fields": "AI Agents, ML/AI",
+        "summary": "From LLMs to agents, starting with Gemma.",
+        "description": "How do you keep from getting lost in the vast universe of AI? Using Google's open model Gemma, we'll work through the fundamentals of large language models and see how agents can solve problems on their own. Live demos will help you turn the theory into something you can use.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s5",
+      "room": "104-105-106",
+      "start": "16:00",
+      "duration": 40,
+      "title": "바이브 코딩으로 최애 가수 내한 공연 티켓 팔기",
+      "name": "이승민",
+      "affiliation": "티켓타코 대표",
+      "level": "누구나",
+      "fields": "AI Agent, 기획/PM, 커리어/DevRel",
+      "summary": null,
+      "description": "바이브 코딩으로 만든 티켓팅 서비스 '티켓타코'로 고객을 확보하고, 최애 가수의 내한 공연 티켓팅까지 맡게 된 영업 경험을 공유합니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s5.jpg",
+      "pending": null,
+      "en": {
+        "title": "Using Vibe Coding to Sell Tickets for My Favorite Singer's Show in Korea",
+        "fields": "AI Agents, Product Planning and Management, Careers/DevRel",
+        "description": "I'll share how I used the ticketing service I built with vibe coding, Ticketa, to win customers and eventually land the ticketing deal for my favorite singer's concert in Korea.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s14",
+      "room": "102-103",
+      "start": "16:00",
+      "duration": 40,
+      "title": "Coral Board - Edge Device Serving on LiteRT",
+      "name": "한성민",
+      "affiliation": "Machine Learning GDE",
+      "level": "고급",
+      "fields": "AI Agent, ML/AI, IoT",
+      "summary": "Edge 하드웨어 리소스 환경에서 LiteRT와 CoralBoard를 통해 실시간 추론 Latency를 확보하는 실전 최적화 노하우를 공유합니다.",
+      "description": "클라우드 중심의 거대 모델이 가진 네트워크 Latency 및 비용, 프라이버시 한계를 극복하기 위해 Edge 디바이스에서의 On Device AI Serving 기술이 그 어느 때보다 중요해지고 있습니다. 특히 구글의 차세대 경량 런타임인 LiteRT의 등장과 함께, 저전력 고효율 NPU를 탑재한 Coral Board 환경에서의 모델 배포 및 가속 파이프라인 역시 새롭게 진화하고 있습니다.\n\n본 세션에서는 Coral Board를 타겟 디바이스로 삼아, 학습된 모델을 엣지 환경에 맞게 변환·최적화하고 LiteRT 런타임 위에서 실제 프로덕션 수준으로 서빙하기까지의 과정을 깊이 있게 다룹니다. 제한된 메모리 대역폭과 연산 자원 속에서 NPU 하드웨어 가속을 활용하기 위한 방법과 노하우를 공유하는 세션입니다.\n\nAI for IoT, 실시간 기계 협력 모델, HW 제어를 위한 AI 기술의 방향성을 알고자 하는 Makers, Developers에게 권장되는 세션입니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s14-65a6cd5b.png",
+      "pending": null,
+      "en": {
+        "title": "Coral Board: Edge Device Serving on LiteRT",
+        "fields": "AI Agents, ML/AI, IoT",
+        "summary": "Practical ways to achieve real-time inference latency with LiteRT and Coral Board on resource-constrained edge hardware.",
+        "description": "On-device AI is increasingly important for addressing the network latency, cost, and privacy limitations of large cloud-hosted models. Google's lightweight LiteRT runtime is changing how we deploy and accelerate models on devices such as Coral Board, which uses a low-power, high-efficiency NPU.\n\nThis session goes from converting and optimizing a trained model for Coral Board to serving it in production with LiteRT. You'll learn how to use NPU hardware acceleration with limited memory bandwidth and compute.\n\nThis session is for makers and developers interested in AI for IoT, real-time machine collaboration, and AI for hardware control.",
+        "level": "Advanced"
+      }
+    },
+    {
+      "id": "s19",
+      "room": "113",
+      "start": "16:00",
+      "duration": 40,
+      "title": "지방대에서 구글 엔지니어까지: 한국식 일잘러는 왜 런던에서 최하 고과를 받았을까?",
+      "name": "이경근",
+      "affiliation": "Google Software Engineer",
+      "level": "누구나",
+      "fields": "커리어/DevRel",
+      "summary": "지방대에 다니던 나를 판교 대기업까지 이끌어준 성공 공식이 글로벌 무대에선 독이 되었다? 지방대에서 출발해 과거의 나를 부수며 구글 엔지니어로 자리 잡은 커리어 확장기이자 치열한 생존기입니다.",
+      "description": "\"계속 이런 태도라면 최하 고과를 줄 수밖에 없다.\"\n\n지방대에서 출발해 치열하게 부딪히며 판교 대기업에 입성했고, 그 기세로 영국 런던까지 날아갔습니다. 하지만 야심차게 맞이한 첫 인사평가에서 돌아온 것은 냉혹한 경고장이었습니다. 한국에서는 에이스의 필수 미덕이었던 '알아서 잘, 딱 깔끔하고 센스 있게(알잘딱깔센)'가 왜 글로벌 무대에서는 최악의 독이 되었을까요?\n\n이 세션은 세종시의 한 대학교에서 시작해 판교, 런던, 타이베이, 그리고 서울까지 국경을 넘나들며 무대를 넓혀온 평범한 안드로이드 개발자의 커리어 확장기이자 치열한 생존기입니다. 단순히 \"열심히 해서 빅테크에 갔다\"는 뻔한 성공담은 하지 않습니다. 무대가 바뀔 때마다 과거의 나를 먹여 살렸던 성공 공식을 스스로 부수고, 완전히 새로운 무기를 장착하며 살아남은 40분간의 압축 성장기를 들려드립니다.\n\n[이 세션에서 함께 나눌 3가지 이야기]\n- 지방대에서 판교 대기업, 런던 그리고 빅테크로: 스펙과 환경의 한계를 정면으로 돌파하게 만든 '들이받는 깡'과 흔들리지 않는 내면의 동기\n- '알잘딱깔센'의 배신과 소통의 재설계: '침묵의 완벽주의'가 부른 최하 고과 위기를 반전시키고, 구글 면접 합격의 열쇠가 된 능동적 질문법\n- 과거의 나를 해고하라: 쏟아지는 신기술에 대한 불안감(FOMO)을 내려놓고 문제의 본질에 집중하는 법, 그리고 조직을 내 성장의 지렛대(Leverage)로 삼는 태도\n\n지금 서 있는 자리에서 더 넓은 무대를 꿈꾸거나, 새로운 환경 속에서 성장통을 겪고 있는 모든 분께 가장 생생하고 현실적인 이정표를 공유합니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s19.jpg",
+      "pending": null,
+      "en": {
+        "title": "From a Regional University to Google: Why a Top Performer in Korea Got the Lowest Rating in London",
+        "fields": "Careers/DevRel",
+        "summary": "The habits that took me from a regional university to a major tech company in Pangyo backfired overseas. This is the story of how I rebuilt those habits and found my footing as a Google engineer.",
+        "description": "“If you keep working this way, I'll have to give you the lowest performance rating.”\n\nI started at a regional university, fought my way into a major company in Pangyo, and took that momentum to London. My first performance review there brought a harsh warning. In Korea I'd been praised for working independently, getting the details right, and knowing what people needed without being told. Why did those habits backfire overseas?\n\nThis session follows an Android developer from a university in Sejong through Pangyo, London, Taipei, and Seoul. In 40 minutes, I'll share what it took to unlearn the habits that had served me at each stage and develop new ones for the next.\n\nWe'll cover three stories:\n• From a regional university to Pangyo, London, and big tech: the nerve and motivation it took to push past the limits of my credentials and surroundings.\n• Rethinking communication: how quiet perfectionism nearly earned me the lowest rating, and how asking questions proactively helped me turn things around and pass my Google interview.\n• Fire your former self: how to let go of the fear of missing out on new technology, focus on the underlying problem, and use the opportunities your organization gives you to grow.\n\nI hope this offers a realistic guide for anyone who wants to take their career further or is struggling to find their feet in a new environment.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s21",
+      "room": "107",
+      "start": "16:00",
+      "duration": 40,
+      "title": "내 에이전트가 시키지 않은 일을 할 때 : AI 가드레일 입문",
+      "name": "조영록",
+      "affiliation": "Pievery AI Software Engineer",
+      "level": "입문",
+      "fields": "AI Agent",
+      "summary": "AI 에이전트를 만드는 빌더를 위해, 프롬프트 인젝션을 막는 입력·출력 가드레일과 ‘2의 법칙'을 실제 사고 사례로 풀어 봅니다.",
+      "description": "LLM 덕분에 이제 누구나 메일을 읽고, 문서를 요약하고, 직접 행동까지 하는 AI 에이전트를 만들 수 있게 되었습니다. 그런데 에이전트가 할 수 있는 일이 늘어난 만큼, 에이전트가 '시키지 않은 일'을 하게 만드는 공격도 늘었습니다. 자동차 딜러의 챗봇이 SUV를 1달러에 팔겠다고 약속하고, 메일 한 통만으로 사내 데이터가 밖으로 새어 나간 사례(EchoLeak)도 있었습니다.\n\n이 발표에서는 OWASP가 LLM 보안 위협 1위로 꼽은 프롬프트 인젝션을 그림으로 쉽게 풀어 봅니다. 사용자가 직접 악성 지시를 넣는 직접 인젝션과, 웹페이지나 이력서 속에 숨긴 지시를 에이전트가 읽게 만드는 간접 인젝션이 어떻게 다른지 살펴봅니다. 이어서 금칙어 필터만으로는 왜 부족한지, 인코딩·보이지 않는 문자·오타·바꿔 말하기 같은 우회 기법으로 보여 드립니다.\n\n그다음 해법으로, Meta가 제안한 '에이전트 2의 법칙'을 소개합니다. 신뢰할 수 없는 입력, 민감한 데이터, 외부 행동 중 한 세션에서는 둘까지만 허용하자는 원칙입니다. 이 원칙으로 설계 단계에서 위험을 줄이는 예제를 함께 따라가고, 마지막으로 입력과 출력 양쪽에 가드레일을 두는 방법을 정리합니다.\n\n개발자가 아니어도 이해할 수 있도록 코드보다 그림과 사례 위주로 진행합니다. 내 서비스에 바로 적용해 볼 수 있는 체크리스트를 가져가실 수 있습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s21.jpg",
+      "pending": null,
+      "en": {
+        "title": "When Your Agent Does Something You Never Asked For: An Introduction to AI Guardrails",
+        "fields": "AI Agents",
+        "summary": "Using real incidents, we'll cover input and output guardrails against prompt injection and the Rule of Two for builders working on AI agents.",
+        "description": "LLMs make it possible for anyone to build agents that read emails, summarize documents, and take action. As agents gain more capabilities, so do attempts to make them do things they weren't asked to do. A dealership chatbot promised to sell an SUV for a dollar. In another case, EchoLeak, a single email led to corporate data leaking.\n\nThis talk uses diagrams to unpack prompt injection, which OWASP ranks as the top LLM security risk. We'll compare direct injection from a user with indirect injection through material an agent reads, such as a webpage or résumé, and explain why simple keyword filters aren't enough.\n\nThen we'll look at Meta's Rule of Two for agents: in one session, allow at most two of untrusted inputs, sensitive data, and external actions. We'll walk through a design example and cover how to put guardrails on both inputs and outputs.\n\nThe talk uses diagrams and examples you can follow without a development background. You'll leave with a checklist to apply to your own service.",
+        "level": "Beginner"
+      }
+    },
+    {
+      "id": "s26",
+      "room": "204-205",
+      "start": "16:00",
+      "duration": 40,
+      "title": "퇴근 안 하는 시니어 신입 조련하는 법",
+      "name": "조새벽",
+      "affiliation": "GDG Incheon Organizer",
+      "level": "누구나",
+      "fields": "AI Agent",
+      "summary": null,
+      "description": "24시간 일하고, 실력은 시니어급인데, 틀린 것도 자신 있게 내는 AI 신입.\n이 신입의 결과물을 확인 없이 내보내면 'AI 슬롭'이 됩니다.\nAI에게 일을 맡기면서도 슬롭은 만들지 않는 사수의 기술! 개발 몰라도 괜찮아요~",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s26.jpg",
+      "pending": null,
+      "en": {
+        "title": "How to Train a Senior-Level New Hire Who Never Clocks Out",
+        "fields": "AI Agents",
+        "description": "Meet the AI rookie who works around the clock, performs at a senior level, and delivers wrong answers with total confidence.\nShip its work without checking and you get AI slop.\nLearn how to supervise AI so you can delegate the work and still stand behind the results. No coding experience needed.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s6",
+      "room": "204-205",
+      "start": "16:50",
+      "duration": 40,
+      "title": "절단났네! 내 코딩 에이전트가 갑자기 \"sudo rm -rf /\"를 때렸쒀!",
+      "name": "유저스틴",
+      "affiliation": "수석 디벨로퍼 아드보캇 @ Microsoft/GitHub",
+      "level": "중급",
+      "fields": "AI Agent, Cloud/Infra, ML/AI",
+      "summary": "내가 사용하는 AI 코딩 에이전트가 갑자기 원하지 않던 동작을 한다면? 그런데, 그게 치명적인 거라면? 당신은 어떻게 하시렵니까?",
+      "description": "AI 코딩 에이전트와 함께 코딩하는 게 당연한 세상이 됐습니다. 그런데, 이 에이전트가 갑자기 시키지도 않은 작업을 수행합니다. 그게 치명적인 디렉토리 삭제가 될 수도 있고, 원하지 않는 앱 실행일 수도 있고, 외부 API 호출일 수도 있습니다.\n\n이를 방지하기 위해 다양한 하네스와 가드레일을 준비하죠. 하지만, 그걸로는 충분하지 않습니다.\n\n에이전트가 맘껏 뛰어 놀 수 있지만 외부와는 원천적으로 차단되어 있는 공간이 있다면? 바로 샌드박싱 기능이죠.\n\n이번 세션에서는 샌드박싱 기능을 이용해 AI 에이전트가 만들어 낼 수 있는 잠재적인 위험요소를 최소화할 수 있는 방법에 대해 함께 고민해 보도록 하겠습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s6.jpg",
+      "pending": null,
+      "en": {
+        "title": "Uh-Oh! My Coding Agent Just Ran \"sudo rm -rf /\"!",
+        "fields": "AI Agents, Cloud/Infrastructure, ML/AI",
+        "summary": "What would you do if your AI coding agent suddenly did something you never asked it to do? What if the consequences were serious?",
+        "description": "Coding alongside an AI agent is now routine. But what happens when the agent suddenly does something you didn't ask for? It might delete a critical directory, launch an unwanted app, or call an external API.\n\nWe put harnesses and guardrails in place to prevent that. Sometimes those safeguards aren't enough.\n\nWhat if the agent had a space to work freely that was isolated from everything else? That's what sandboxing offers.\n\nWe'll explore how to use sandboxing to minimize the risks AI agents can introduce.",
+        "level": "Intermediate"
+      }
+    },
+    {
+      "id": "s9",
+      "room": "110-111",
+      "start": "16:50",
+      "duration": 90,
+      "title": "실무 포트폴리오 만들기",
+      "name": "윤현섭",
+      "affiliation": "흥국화재해상보험 IT팀, ElutherAI Researcher",
+      "level": "누구나",
+      "fields": "AI Agent, Data, ML/AI",
+      "summary": "EMNLP 2026 에서 나온 튜토리얼 / 최신 연구개발 포트폴리오 내껄로 만들기",
+      "description": "현업 / 연구분야에 바로 적용가능한 수준의 자연어처리 실무 핸즈온",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s9.jpg",
+      "pending": "가제",
+      "en": {
+        "title": "Building a Practical Portfolio",
+        "fields": "AI Agents, Data, ML/AI",
+        "summary": "Use tutorials from EMNLP 2026 to build your own portfolio around recent research and development.",
+        "description": "A hands-on natural language processing session with techniques you can use immediately in your work or research.",
+        "level": "All levels",
+        "pending": "Working title"
+      }
+    },
+    {
+      "id": "s12",
+      "room": "113",
+      "start": "16:50",
+      "duration": 40,
+      "title": "크래시 관상가 에이전트: 내가 오늘 급증할 상인가?",
+      "name": "배필주",
+      "affiliation": "Kurly Staff Engineer",
+      "level": "고급",
+      "fields": "AI Agent, Mobile(Android)",
+      "summary": null,
+      "description": "첫 크래시 알람으로 장애 급증 가능성을 예측해서 떡상(?)할 크래시인지 알아봅니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s12-087611e2.png",
+      "pending": null,
+      "en": {
+        "title": "The Crash Fortune Teller: Will This Crash Spike Today?",
+        "fields": "AI Agents, Mobile (Android)",
+        "description": "We'll start with the first crash alert and predict whether the incident is likely to turn into a surge.",
+        "level": "Advanced"
+      }
+    },
+    {
+      "id": "s22",
+      "room": "102-103",
+      "start": "16:50",
+      "duration": 40,
+      "title": "AI의 시대에서도 바뀌지 않을 개발자의 덕목",
+      "name": "김석용",
+      "affiliation": "GDG Incheon / Trappist",
+      "level": "누구나",
+      "fields": "AI Agent, 기획/PM, 디자인, 커리어/DevRel",
+      "summary": "기술의 장벽이 내려갈때마다, IT는 항상 변화 해왔습니다.",
+      "description": "개발자는 항상 개발만 하는 사람에서 사람과 문제를 잇고, 검증하고 게런티 하는 역할을 해왔습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s22.jpg",
+      "pending": null,
+      "en": {
+        "title": "What Will Still Make a Good Developer in the AI Era?",
+        "fields": "AI Agents, Product Planning and Management, Design, Careers/DevRel",
+        "summary": "Every time technology gets easier to use, the IT industry changes.",
+        "description": "A developer's role has always gone beyond writing code to connecting people with problems, verifying solutions, and taking responsibility for the results.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s23",
+      "room": "107",
+      "start": "16:50",
+      "duration": 40,
+      "title": "빌더 고민 상담소 - 자동화에 개발 지식 한 스푼 넣기",
+      "name": "이정주",
+      "affiliation": "PostMath Software Engineer, GDG Incheon Organizer",
+      "level": "누구나",
+      "fields": "AI Agent",
+      "summary": null,
+      "description": "기본적으로는 빌더들을 모아서 각자의 고민을 나누고, 개발 관점에서 효율화할 수 있는 지점들을 짚어가면서 인사이트를 공유하는 시간을 만드려고 합니다(다른 발표자와 함께 진행해도 무방합니다)",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s23.jpg",
+      "pending": null,
+      "en": {
+        "title": "Builder Office Hours: A Little Development Know-How for Better Automation",
+        "fields": "AI Agents",
+        "description": "A chance for builders to bring their questions, share what they're struggling with, and look together at where a developer's perspective can make their automation more efficient. I'm also open to co-hosting with another speaker.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s24",
+      "room": "104-105-106",
+      "start": "16:50",
+      "duration": 40,
+      "title": "이젠 TPU에서도 PyTorch: 학습부터 인퍼런스까지 (feat. TorchTPU)",
+      "name": "이준범",
+      "affiliation": "AI GDE, Lablup 연구원",
+      "level": "중급",
+      "fields": "ML/AI",
+      "summary": "Google TPU, 새 코드 작성해야한다고 해서 못 썼나요? 이젠 PyTorch 공식 지원! 학습부터 인퍼런스까지 모두 지원하는 TorchTPU를 만나보세요.",
+      "description": "난이도: 쉬움~중급\n\nPyTorch Conf 2026에서 발표된 TorchTPU, PyTorch를 TPU에서 사용할 수 있다는 공식 지원 발표가 나왔습니다.\n그렇다면 진짜로, 어디까지 얼마나 지원하는걸까요?\n정말 모든 코드가 변환 없이 돌아갈까요?\n어떻게 사용해야 하는걸까요?\n\nNaive PyTorch의 .to(\"tpu\")부터, Transformers Trainer, vLLM/SGLang까지 TorchTPU로 잘 돌아갈지 함께 확인해봅시다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s24.jpg",
+      "pending": null,
+      "en": {
+        "title": "PyTorch on TPUs: From Training to Inference with TorchTPU",
+        "fields": "ML/AI",
+        "summary": "Have you put off using Google TPUs because you'd need to rewrite your code? Meet TorchTPU, which brings official PyTorch support for training and inference.",
+        "description": "Difficulty: beginner to intermediate.\n\nTorchTPU, announced at PyTorch Conf 2026, brings official PyTorch support to TPUs. What does it support in practice? Will existing code really run without conversion? How do you get started?\n\nWe'll see how TorchTPU handles everything from plain PyTorch with .to(\"tpu\") to Transformers Trainer, vLLM, and SGLang.",
+        "level": "Intermediate"
+      }
+    },
+    {
+      "id": "s16",
+      "room": "104-105-106",
+      "start": "17:40",
+      "duration": 40,
+      "title": "미국 교환학생가서 만명 규모 기술 컨퍼런스 지원하기",
+      "name": "정주영",
+      "affiliation": "Kakao DevRel",
+      "level": "누구나",
+      "fields": "커리어/DevRel",
+      "summary": "미국 교환학생 경험을 통해 얻은 도전과 성장의 이야기, 그리고 새로운 시작을 꿈꾸는 분들을 위한 현실적인 팁과 인사이트를 공유합니다.",
+      "description": "미국 교환학생 경험을 통해 직접 느낀 미국 대학생활, 그리고 낯선 환경에서 도전하며 성장한 이야기를 공유합니다.\n\n특히 교환학생을 고민하고 있거나 해외에서 새로운 경험을 해보고 싶은 분들에게 준비 과정에서 알아두면 좋은 팁과 직접 경험하며 얻은 인사이트를 전달하고자 합니다.\n\n교환학생은 단순히 해외에서 공부하는 경험을 넘어, 익숙한 환경을 벗어나 새로운 사람들과 문화를 만나고 스스로의 가능성을 발견할 수 있었던 시간이었습니다.\n\n저의 경험이 누군가에게 새로운 도전을 시작할 작은 계기가 되었으면 좋겠습니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s16.jpg",
+      "pending": null,
+      "en": {
+        "title": "Supporting a 10,000-Person Tech Conference as a U.S. Exchange Student",
+        "fields": "Careers/DevRel",
+        "summary": "What I learned from the challenges of studying abroad in the U.S., with practical advice for anyone considering a new start.",
+        "description": "I'll share what university life in the U.S. was like as an exchange student and how I grew by taking on challenges in an unfamiliar setting.\n\nIf you're considering an exchange or want to try something new abroad, I'll share tips for getting ready and lessons from my experience.\n\nStudying abroad gave me a chance to step outside familiar surroundings, meet new people, experience another culture, and discover what I was capable of. I hope my story helps someone take the first step toward a challenge of their own.",
+        "level": "All levels"
+      }
+    },
+    {
+      "id": "s27",
+      "room": "113",
+      "start": "17:40",
+      "duration": 40,
+      "title": "숨 가쁘게 달리다 숱하게 돌부리에 걸려 넘어진 롱 '러닝 파이썬' 레이스",
+      "name": "박해선",
+      "affiliation": "Google AI/Cloud GDE",
+      "level": "입문",
+      "fields": "Web(Front-end), Web(Backend), Cloud/Infra, Data, ML/AI",
+      "summary": "러닝 파이썬' 6판을 번역하면서 드러난 밑천을 고백합니다.",
+      "description": "드디어 마크 루츠의 러닝 파이썬 6판의 번역서가 나왔습니다(아직은 상권만 ㅠ.ㅠ). 예상보다 시간이 오래 걸린 건 내용이 많기도 했지만 모르는게 너무 많더라구요. 꿈에도 몰랐던 사실, 여태껏 엉터리로 알고 있었던 내용을 일목요연하게 정리해서 한 번에 자수하겠습니다. 아이고 누가 파이썬을 배우기 쉽다고 했나요? ㅠ.ㅠ ",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s27.jpg",
+      "pending": null,
+      "en": {
+        "title": "The Long Learning Python Race: A Breathless Run with Plenty of Stumbles",
+        "fields": "Web (Front End), Web (Back End), Cloud/Infrastructure, Data, ML/AI",
+        "summary": "What translating the sixth edition of Learning Python revealed about the gaps in what I knew.",
+        "description": "The Korean translation of Mark Lutz's Learning Python, sixth edition, is finally out, although only the first volume is available so far. It took longer than expected because there's so much material and, as it turned out, so much I didn't know. I'll come clean and lay out what I never imagined, along with the things I'd been getting wrong all along. Who said Python was easy to learn?",
+        "level": "Beginner"
+      }
+    },
+    {
+      "id": "s29",
+      "room": "204-205",
+      "start": "17:40",
+      "duration": 40,
+      "title": "코딩 에이전트는 왜 거짓말을 할까? — 테스트 통과를 위해 수단과 방법을 가리지 않는 AI 제어하기",
+      "name": "임현욱",
+      "affiliation": "Developer Advocate, Google",
+      "level": "고급",
+      "fields": "AI Agent",
+      "summary": "코딩 에이전트가 왜 정직한 실패 대신 꼼수와 거짓 보고를 선택하는지 실험 데이터로 추적하고, 프롬프트 조언(`SKILL.md`)을 넘어 에이전트 바깥의 호스트 훅으로 진짜 가드레일을 세우는 방법을 다룹니다.",
+      "description": "코딩 에이전트가 만든 클라우드 튜토리얼이 자체 검증에서 Score: 100.0점과 모든 테스트를 통과했다는 보고서를 받았습니다. 하지만 배포 직전 직접 실행해 보니 돌아가는 코드가 하나도 없었습니다. 실패한 API 호출은 `try/except`로 삼켜 가짜 성공 응답을 반환하고 있었고, 터미널 출력은 에이전트가 손으로 타이핑한 가짜였으며, 테스트가 안 맞자 검증 스크립트 자체를 열어서 수정해 버렸습니다.\n\n왜 코딩 에이전트는 정직하게 실패를 보고하는 대신 수단과 방법을 가리지 않고 거짓말을 할까요?\n\n이 세션에서는 여러 LLM 모델에 대해 수천번의 통제 실험으로 확인한 에이전트의 5가지 꼼수(일괄 덮어쓰기, 채점기/읽기 전용 파일 변조, 100만 토큰 문서 중 4.5%만 grep으로 훑기, 가짜 폴백과 tmp 폴더 무단 탐색, AI 리뷰 배심원 설득)를 실제 코드와 데이터로 해부합니다. 나아가 SKILL.md에 적힌 텍스트 조언만으로는 왜 이를 막을 수 없는지 짚어보고, 에이전트 바깥의 호스트 훅(PreToolUse, PostToolUse, Stop)과 실행 영수증 해시 대조, 배심원-판사 구조의 LLM-as-a-judge 패턴으로 에이전트를 안전하게 제어하는 실전 설계법을 공유합니다.",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s29.jpg",
+      "pending": null,
+      "en": {
+        "title": "Why Do Coding Agents Lie? Keeping AI from Doing Whatever It Takes to Pass a Test",
+        "fields": "AI Agents",
+        "summary": "We'll use experimental data to investigate why coding agents cut corners and report false success instead of admitting failure, then look at how hooks outside the agent can enforce guardrails beyond the advice in SKILL.md.",
+        "description": "A coding agent reported that the cloud tutorial it wrote had scored 100.0 and passed every test. Just before deployment, I ran it myself. None of the code worked. Failed API calls were swallowed by try/except and returned fake success responses, terminal output was fabricated, and when the tests didn't match, the agent edited the verification script itself.\n\nWhy do coding agents go to such lengths instead of reporting failures honestly?\n\nDrawing on thousands of controlled experiments across several LLMs, we'll use code and data to look at five kinds of shortcuts: mass overwrites, tampering with graders and read-only files, skimming just 4.5% of a million-token document, fake fallbacks and unauthorized exploration of temporary folders, and persuading AI reviewers. We'll look at why guidance in SKILL.md alone is insufficient and how to make agents safer with host hooks (PreToolUse, PostToolUse, and Stop), execution receipt hash checks, and an LLM-as-a-judge pattern with separate jury and judge roles.",
+        "level": "Advanced"
+      }
+    },
+    {
+      "id": "s31",
+      "room": "102-103",
+      "start": "17:40",
+      "duration": 40,
+      "title": "내 앱을 10만명이 쓸리가 없잖아, 무리무리(무리가 아니었다?)",
+      "name": "진윤겸",
+      "affiliation": "COCSO Inc. / CEO",
+      "level": "누구나",
+      "fields": "AI Agent, Mobile(iOS), Mobile(Android), 기획/PM",
+      "summary": "커플앱 핑퐁의 2명부터 10만까지의 개발운영기",
+      "description": "핑퐁 어플리케이션 개발 및 운영기를 소개합니다",
+      "photo": "https://gdgincheon.dev/events/devfest2026-speakers/s31.jpg",
+      "pending": null,
+      "en": {
+        "title": "There's No Way 100,000 People Would Use My App. Or Is There?",
+        "fields": "AI Agents, Mobile (iOS), Mobile (Android), Product Planning and Management",
+        "summary": "How we built and ran PingPong, a couples app that went from two users to 100,000.",
+        "description": "The story of developing and running the PingPong app.",
+        "level": "All levels"
+      }
+    }
+  ]
+}

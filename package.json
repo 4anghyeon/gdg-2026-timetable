@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "biome check",
+    "format": "biome format --write",
+    "lint:fix": "biome check --write",
+    "sync": "node scripts/sync-timetable.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -14,12 +17,12 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
+    "acorn": "8.19.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

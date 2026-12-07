@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevFest Incheon 2026 · 내 시간표
 
-## Getting Started
+> **GDG 공식 사이트가 아닙니다.** [원본 시간표](https://gdgincheon.dev/devfest2026/timetable/)에서 보고 싶은 세션을 미리 골라두고, 행사 당일 호수·시간을 바로 확인하기 위한 개인 도구입니다.
 
-First, run the development server:
+## 기능
+
+- 전체 시간표: 모바일은 시간대별 목록, 데스크톱은 룸 × 시간 그리드 (검색 · 룸 · 난이도 필터)
+- 내 시간표: 고른 세션만 시간순으로, 세션 사이 쉬는 시간과 **층 이동** 안내
+- 시간 겹침 경고 (90분 핸즈온 포함)
+- 지금 진행 중 / 다음 세션 배너, 끝난 세션은 흐리게
+- 캘린더(.ics) 내보내기 — 시작 10분 전 알림
+- 공유 링크 + 공유 이미지(OG), 친구 시간표 비교 · 합치기
+- 한국어 / English
+
+## 상태 저장
+
+서버 저장소는 없습니다. 선택은 브라우저 `localStorage`에만 저장되고, URL에도 그대로 반영됩니다.
+
+| 파라미터 | 예시 | 설명 |
+| --- | --- | --- |
+| `s` | `s=1.3.17` | 고른 세션 번호 (`s1`, `s3`, `s17`) |
+| `n` | `n=민수` | 공유할 때 붙는 이름 (선택) |
+| `lang` | `lang=en` | 영어 표시 |
+| `view` | `view=mine` | 내 시간표 탭 |
+| `now` | `now=15:20` | 행사 당일 해당 시각으로 미리보기 (테스트용) |
+
+URL의 `s`가 내 저장값과 다르면 "공유받은 시간표" 모드로 열립니다. 이 모드에서 체크하면 내 시간표에만 저장되고, 공유받은 URL은 바뀌지 않습니다.
+
+## 개발
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev        # 개발 서버
+pnpm lint       # Biome 검사 (lint:fix 로 자동 수정)
+pnpm sync       # 원본 시간표 데이터 갱신 → src/data/timetable.json
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm sync`는 원본 사이트의 정적 데이터 파일을 받아 **실행하지 않고** AST로 파싱해 리터럴 값만 추출합니다. 일정이 바뀌면 다시 실행하고 커밋하세요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel에 배포합니다. 공유 이미지(`/api/og`)는 Noto Sans KR 서브셋을 Google Fonts에서 받아 그립니다.

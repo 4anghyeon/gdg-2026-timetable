@@ -1,0 +1,319 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AllView } from "@/components/all-view";
+import { MineView } from "@/components/mine-view";
+import { NextUp } from "@/components/next-up";
+import {
+  ScheduleContext,
+  type ScheduleContextValue,
+} from "@/components/schedule-context";
+import { SessionDetail } from "@/components/session-detail";
+import { ShareDialog } from "@/components/share-dialog";
+import { parseLang, t } from "@/lib/i18n";
+import {
+  decodeSelection,
+  encodeSelection,
+  sameSelection,
+  sanitizeName,
+} from "@/lib/selection";
+import {
+  findConflicts,
+  getSessions,
+  SOURCE_URL,
+  UPDATED_AT,
+} from "@/lib/timetable";
+import { useEventClock } from "@/lib/use-event-clock";
+import { readStorage, useLocalStorage } from "@/lib/use-local-storage";
+
+const SELECTION_KEY = "devfest2026:selection";
+const LANG_KEY = "devfest2026:lang";
+
+/** 현재 URL의 searchParams를 바꿉니다 (히스토리 항목은 추가하지 않음) */
+function updateUrl(mutate: (p: URLSearchParams) => void) {
+  const p = new URLSearchParams(window.location.search);
+  mutate(p);
+  const q = p.toString();
+  window.history.replaceState(null, "", q ? `?${q}` : window.location.pathname);
+}
+
+type Shared = { ids: string[]; name: string | null };
+
+export function TimetableApp() {
+  const params = useSearchParams();
+  const [stored, setStored] = useLocalStorage(SELECTION_KEY);
+  const [storedLang, setStoredLang] = useLocalStorage(LANG_KEY);
+  const hydrated = stored !== undefined;
+
+  const lang = parseLang(params.get("lang") ?? storedLang);
+  const d = t(lang);
+  const view = params.get("view") === "mine" ? "mine" : "all";
+  const clock = useEventClock(params.get("now"));
+
+  const mineIds = useMemo(() => decodeSelection(stored), [stored]);
+  const mine = useMemo(() => new Set(mineIds), [mineIds]);
+
+  // 공유 링크로 들어왔는지는 첫 로드 때 한 번만 판단합니다.
+  const [shared, setShared] = useState<Shared | null>(null);
+  const [initialized, setInitialized] = useState(false);
+  useEffect(() => {
+    if (!hydrated || initialized) return;
+    setInitialized(true);
+    const urlIds = decodeSelection(params.get("s"));
+    if (urlIds.length > 0 && !sameSelection(urlIds, mineIds)) {
+      setShared({ ids: urlIds, name: sanitizeName(params.get("n")) });
+      return;
+    }
+    updateUrl((p) => {
+      p.delete("n");
+      if (mineIds.length > 0) p.set("s", encodeSelection(mineIds));
+      else p.delete("s");
+      if (!p.has("lang") && storedLang === "en") p.set("lang", "en");
+    });
+  }, [hydrated, initialized, params, mineIds, storedLang]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = d.appName;
+  }, [lang, d]);
+
+  const setMine = useCallback(
+    (ids: string[]) => {
+      const encoded = encodeSelection(ids);
+      setStored(encoded || null);
+      // 공유받은 시간표를 보는 중에는 URL(상대 시간표)을 건드리지 않음
+      if (!shared) {
+        updateUrl((p) => {
+          if (encoded) p.set("s", encoded);
+          else p.delete("s");
+        });
+      }
+    },
+    [setStored, shared],
+  );
+
+  const toggle = useCallback(
+    (id: string) => {
+      // 연속 클릭에도 안전하도록 저장소의 최신 값을 기준으로 계산
+      const current = decodeSelection(readStorage(SELECTION_KEY));
+      setMine(
+        current.includes(id)
+          ? current.filter((x) => x !== id)
+          : [...current, id],
+      );
+    },
+    [setMine],
+  );
+
+  const leaveShared = useCallback(
+    (ids: string[]) => {
+      setStored(encodeSelection(ids) || null);
+      setShared(null);
+      updateUrl((p) => {
+        p.delete("n");
+        if (ids.length > 0) p.set("s", encodeSelection(ids));
+        else p.delete("s");
+      });
+    },
+    [setStored],
+  );
+
+  const setLang = (next: "ko" | "en") => {
+    setStoredLang(next);
+    updateUrl((p) => {
+      if (next === "en") p.set("lang", "en");
+      else p.delete("lang");
+    });
+  };
+
+  const setView = (next: "all" | "mine") => {
+    updateUrl((p) => {
+      if (next === "mine") p.set("view", "mine");
+      else p.delete("view");
+    });
+    window.scrollTo({ top: 0 });
+  };
+
+  const sessions = getSessions(lang);
+  const conflicts = useMemo(
+    () => findConflicts(sessions.filter((s) => mine.has(s.id))),
+    [sessions, mine],
+  );
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
+
+  const ctx: ScheduleContextValue = {
+    lang,
+    d,
+    sessions,
+    mine,
+    shared: shared ? new Set(shared.ids) : null,
+    sharedName: shared?.name ?? null,
+    conflicts,
+    clock,
+    toggle,
+    setMine,
+    openDetail: setDetailId,
+  };
+
+  const conflictCount = conflicts.size;
+
+  return (
+    <ScheduleContext.Provider value={ctx}>
+      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-sm font-black sm:text-base">
+              <span className="text-blue-600">DevFest</span> Incheon 2026
+              <span className="ml-1.5 font-semibold text-zinc-500">
+                {d.appShort}
+              </span>
+            </h1>
+            <p className="truncate text-[11px] text-zinc-500">{d.eventInfo}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLang(lang === "ko" ? "en" : "ko")}
+            className="h-9 rounded-lg px-2.5 text-xs font-semibold text-zinc-600 hover:bg-zinc-100"
+          >
+            {d.language}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            disabled={mine.size === 0}
+            className="h-9 rounded-lg bg-zinc-900 px-3 text-xs font-bold text-white hover:bg-zinc-700 disabled:opacity-30"
+          >
+            {d.share}
+          </button>
+        </div>
+        <nav
+          className="mx-auto flex max-w-7xl gap-1 px-4"
+          aria-label={d.appShort}
+        >
+          <Tab active={view === "all"} onClick={() => setView("all")}>
+            {d.tabAll}
+          </Tab>
+          <Tab active={view === "mine"} onClick={() => setView("mine")}>
+            {shared ? d.compareTitle : d.tabMine}
+            <span
+              className={`ml-1.5 rounded-full px-1.5 text-xs tabular-nums ${
+                conflictCount > 0
+                  ? "bg-orange-100 text-orange-700"
+                  : "bg-blue-100 text-blue-700"
+              }`}
+            >
+              {mine.size}
+              {conflictCount > 0 && " ⚠"}
+            </span>
+          </Tab>
+        </nav>
+      </header>
+
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 py-4 [--header-h:6.25rem]">
+        {shared && (
+          <div className="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm sm:flex-row sm:items-center">
+            <p className="flex-1 text-amber-900">
+              <strong className="block">{d.sharedBy(shared.name)}</strong>
+              {d.sharedBanner(shared.name, shared.ids.length)}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (mineIds.length === 0 || window.confirm(d.replaceConfirm))
+                    leaveShared(shared.ids);
+                }}
+                className="rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-white hover:bg-amber-600"
+              >
+                {d.saveAsMine}
+              </button>
+              {mineIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => leaveShared([...mineIds, ...shared.ids])}
+                  className="rounded-lg border border-amber-400 bg-white px-3 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100"
+                >
+                  {d.merge}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => leaveShared(mineIds)}
+                className="rounded-lg px-3 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+              >
+                {d.backToMine}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <NextUp />
+
+        {!hydrated ? (
+          <div className="py-20 text-center text-sm text-zinc-400">…</div>
+        ) : view === "mine" ? (
+          <MineView
+            onBrowse={() => setView("all")}
+            onShare={() => setShareOpen(true)}
+          />
+        ) : (
+          <AllView />
+        )}
+      </main>
+
+      <footer className="mt-8 border-t border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6 text-xs text-zinc-500">
+          <p className="font-semibold text-zinc-700">{d.disclaimer}</p>
+          <p>
+            {d.disclaimerData(
+              `${UPDATED_AT.slice(0, 10)} ${UPDATED_AT.slice(11, 16)} KST`,
+            )}
+          </p>
+          <p>{d.storage}</p>
+          <a
+            href={SOURCE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-blue-600 underline underline-offset-2"
+          >
+            {d.source} ↗
+          </a>
+        </div>
+      </footer>
+
+      <SessionDetail
+        session={sessions.find((s) => s.id === detailId) ?? null}
+        onClose={() => setDetailId(null)}
+      />
+      <ShareDialog open={shareOpen} onClose={() => setShareOpen(false)} />
+    </ScheduleContext.Provider>
+  );
+}
+
+function Tab({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      className={`relative flex h-11 items-center px-3 text-sm font-semibold transition-colors ${
+        active ? "text-blue-600" : "text-zinc-500 hover:text-zinc-800"
+      }`}
+    >
+      {children}
+      {active && (
+        <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-blue-600" />
+      )}
+    </button>
+  );
+}
