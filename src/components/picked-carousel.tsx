@@ -173,7 +173,7 @@ function CarouselCard({
       ? "bg-gradient-to-r from-emerald-600 to-green-500"
       : status === "ended"
         ? "bg-gradient-to-r from-zinc-500 to-zinc-400"
-        : "bg-gradient-to-r from-blue-600 to-blue-500";
+        : "bg-gradient-to-r from-slate-800 to-slate-700";
 
   return (
     <button
