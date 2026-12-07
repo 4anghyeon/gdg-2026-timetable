@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { type Dict, parseLang, t } from "@/lib/i18n";
 import { decodeSelection, sanitizeName } from "@/lib/selection";
-import { toPlainText } from "@/lib/share-image";
 import {
   findConflicts,
   formatMinutes,
@@ -63,17 +62,14 @@ export async function GET(request: NextRequest) {
   const d = t(lang);
   const ids = new Set(decodeSelection(sp.get("s")));
   const name = sanitizeName(sp.get("n"));
-  // 원본 데이터의 특수문자는 이미지에 그리기 전에 일반 문자로 변환
-  const picked = getSessions(lang)
-    .filter((s) => ids.has(s.id))
-    .map((s) => ({ ...s, title: toPlainText(s.title) }));
+  const picked = getSessions(lang).filter((s) => ids.has(s.id));
   const rows = picked.slice(0, maxRows);
   const rest = picked.length - rows.length;
 
   const content: Content = {
     d,
     lang,
-    heading: toPlainText(picked.length > 0 ? d.imageTitle(name) : d.appName),
+    heading: picked.length > 0 ? d.imageTitle(name) : d.appName,
     sub:
       picked.length > 0
         ? `${d.eventInfo}, ${d.sessionsCount(picked.length)}`
