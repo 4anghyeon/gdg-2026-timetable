@@ -517,7 +517,7 @@ function ImportDialog({
     >
       {incoming && (
         <div className="flex flex-col gap-4 text-sm">
-          <p className="text-zinc-700">{d.importDesc(incoming.ids.length)}</p>
+          <p className="text-zinc-700">{d.importDesc}</p>
           <label className="flex flex-col gap-1">
             <span className="font-semibold text-zinc-700">{d.importName}</span>
             <input

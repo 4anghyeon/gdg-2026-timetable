@@ -21,8 +21,8 @@ export const dict = {
     tabMine: "내 시간표",
     tabFriends: "공유받은 시간표",
     importTitle: "공유받은 시간표",
-    importDesc: (n: number) =>
-      `${n}개 세션이 담긴 시간표입니다. 공유받은 시간표에 추가하면 내 시간표와 겹치는 세션을 확인할 수 있고, 추가해도 내 시간표는 바뀌지 않습니다. 내 시간표로 저장하면 이 시간표를 그대로 내 시간표로 씁니다.`,
+    importDesc:
+      "겹치는 세션을 확인한 뒤 추가할 수 있습니다. 내 시간표는 변경되지 않습니다.",
     importName: "이름",
     importNamePlaceholder: "예: 민수",
     importOverlap: (n: number) => `내 시간표와 같이 듣는 세션 ${n}개`,
@@ -132,8 +132,8 @@ export const dict = {
     tabMine: "My schedule",
     tabFriends: "Shared with me",
     importTitle: "Shared schedule",
-    importDesc: (n: number) =>
-      `This schedule has ${n} sessions. Add it to see which sessions overlap with yours without changing your own schedule, or save it as your schedule to use it as is.`,
+    importDesc:
+      "Check overlapping sessions before adding it. Your schedule will not change.",
     importName: "Name",
     importNamePlaceholder: "e.g. Alex",
     importOverlap: (n: number) => `${n} sessions in common with you`,
